@@ -1,25 +1,20 @@
 {
   "noteBasicMap": {
-    "extLink": "🔗",
+    "extLink": "",
     "contentMark":"🌐",
     "space": " ",
-    "dateFormat": "YYYY-MM-DD",
-    "durabilityPrintValue": "Gültigkeitsdauer",
-    "consistencyValue": "Wähle die Beständigkeit"
+    "dateFormat": "YYYY-MM-DD"
   },
 
   "docTitleMap": {
-    "active": true,
     "titleFieldInsert": "Trage den Notiz Name ein (verpflichtend)"
   },
 
   "noteDateMap":{
-    "active": true,
     "createdOn": "Erstellt am:"
   },
 
   "durabilityMap" : {
-    "active": true,
     "noteTemporaryLabel": "Befristet",
     "notePermanentlyLabel": "Dauerhaft",
     "noteTemporaryValue": "Befristet",
@@ -29,77 +24,63 @@
   },
 
   "durabilityDateMap" : {
-    "active": true,
     "prompt": "Trage ein Enddatum im Format 'YYYY-MM-DD' ein oder benutze das Standartdatum heute + 3 Monate",
     "printValue": "Gültigkeitsdauer:"
   },
 
   "durabilitySignMap" : {
-    "active": true,
     "noteSignTemporary": "~",
     "noteSignPermanently": "-"
   },
 
   "noteTitleMap": {
-    "active": true,
-    "docTitleFieldInsert": "Trage einen sprechenden Notiz Titel ein (verpflichtend)"
+    "prompt": "Trage einen sprechenden Notiz Titel ein (verpflichtend)"
   },
 
   "noteSubTitleMap": {
-    "active": true,
-    "shortDescriptionTitle": "Inhaltliche Kurzbeschreibung",
     "detailDescriptionTitle": "Ausführliche Informationen",
     "advancedInfoTitle": "Erweiterte Informationen:",
-    "sourceTitle": "Externe Quellen und Nachweise:",
     "internalSourceTitle": "Interne Verweise:"
   },
 
   "noteAliasMap": {
-    "active": true,
+    "mandatory": false,
     "alias": "aliases",
-    "aliasTitleFieldInsert0": "Trage ein sprechender Alias Titel ein (verpflichtend)",
-    "aliasTitleFieldInsert1": "Trage ein weiterer sprechender Alias Titel ein (optional - Abbruch mit Enter)"
+    "prompt0": "Trage ein sprechender Alias Titel ein (verpflichtend)",
+    "prompt1": "Trage ein sprechender Alias Titel ein (optional - Abbruch mit Enter)"
   },
 
   "noteTagsMap": {
-    "active": true,
     "tags": "Tags"
   },
   "noteSourcesMap": {
-    "active": true,
-    "sourcesTitleFieldInsert0": "Trage den Titel der Quelle ein (verpflichtend)",
-    "sourcesUrlFieldInsert0": "Trage die URL in Form von http://www.quelle-deiner-notiz.com ein (verpflichtend)",
-    "sourcesTitleFieldInsert1": "Trage den Titel der Quelle ein (optional - Abbruch mit Enter)",
-    "sourcesUrlFieldInsert1": "Trage die URL in Form von http://www.quelle-deiner-notiz.com ein (verpflichtend)"
+    "mandatory": false,
+    "sourceSubTitle": "Externe Quellen und Nachweise:",
+    "sourceNameFieldInsert0": "Trage den Titel der Quelle ein (verpflichtend)",
+    "sourceNameFieldInsert1": "Trage den Titel der Quelle ein (optional - Abbruch mit Enter)",
+    "sourceUrlFieldInsert": "Trage die URL in Form von http://www.quelle-deiner-notiz.com ein (verpflichtend)"
   },
 
   "shortDescriptionMap": {
-    "active": true,
-    "prompt":"Erstelle eine inhaltliche Kurzbeschreibung (Teaser)"
+    "mandatory": false,
+    "shortDescriptionTitle": "Inhaltliche Kurzbeschreibung",
+    "shortDescriptionFieldInsert":"Erstelle eine inhaltliche Kurzbeschreibung (Teaser)"
   },
 
   "internalReferencesMap": {
-    "active": true,
-    "durability": {
-      "active": true
-    },
-    "noteMainRange": {
-      "active": true
-    },
     "noteMeta": {
-      "active": true,
       "select": [0]
     }
   },
 
   "noteMainRangePool": {
-    "label": ["Dienst", "Entwicklung", "Equipment", "IT-Umfeld", "Medien", "Person", "Sitzung", "Software"],
-    "value": ["Service", "Development", "Item", "Environment", "Medien", "Person", "Meeting", "Software"],
+    "label": ["Dienst", "Entwicklung", "Infrastruktur", "IT-Umfeld", "Medien", "Person", "Sitzung", "Software"],
+    "value": ["Service", "Development", "Infrastructure", "Environment", "Medien", "Person", "Meeting", "Software"],
     "prompt": "Wähle die benötigte Notiz Kategorie",
-    "selection": {
+    "selection0": {
       "Service": {"noteMainRangeValue": "/data/services.json"},
       "Development": {"noteMainRangeValue": "/data/development.json"},
-      "Item": {"noteMainRangeValue": "/data/item.json"},
+      "Infrastructure": {"noteMainRangeValue": "/data/cmdb_item.json"},
       "Environment": {"noteMainRangeValue": "/data/environment.json"},
       "Medien": {"noteMainRangeValue": "/data/media.json"},
       "Person": {"noteMainRangeValue": "/data/person.json"},
@@ -109,28 +90,23 @@
   },
 
   "noteMetaPool": {
-    "active": true,
     "noteMeta0": {
-      "active": true,
-      "label": ["öffentlich", "intern", "vertraulich", "persönlich", "geheim", "Andere Vertraulichkeit" , "Inexistent (kein Vermerk in der Notiz)"],
-      "value": ["öffentlich", "intern", "vertraulich", "persönlich", "geheim", "eigene", "inexistent"],
-      "manualEntryNumber": 5,
-      "unknownEntryNumber": null,
-      "nonExistEntryNumber": 6,
+      "label": ["vertraulich", "intern", "öffentlich", "Andere Vertraulichkeit" , "Inexistent (kein Vermerk in der Notiz)"],
+      "value": ["vertraulich", "intern", "öffentlich", "eigene", "inexistent"],
       "prompt": "Wähle eine Vertraulichkeitsstufe",
       "input": "Trage eine eigene Vertraulichkeitsstufe ein (verpflichtend)",
-      "printValue": "Vertraulichkeit"
+      "printValue": "Vertraulichkeit",
+      "manualEntryNumber": 3,
+      "nonExistEntryNumber": 4
     },
     "noteMeta1": {
-      "active": true,
-      "label": ["Thomas Sterchi", "Anderer Notiz Ersteller", "Inexistent (kein Vermerk in der Notiz)"],
-      "value": ["Thomas Sterchi", "anderer", "inexistent"],
-      "manualEntryNumber": 1,
-      "unknownEntryNumber": null,
-      "nonExistEntryNumber": 2,
+      "label": ["Jon Doe", "Anderer Notiz Ersteller", "Inexistent (kein Vermerk in der Notiz)"],
+      "value": ["Jon Doe", "anderer", "inexistent"],
       "prompt": "Wähle ein Notiz Ersteller",
       "input": "Trage ein Notiz Ersteller ein (verpflichtend)",
-      "printValue": "Notiz Ersteller"
+      "printValue": "Notiz Ersteller",
+      "manualEntryNumber": 1,
+      "nonExistEntryNumber": 2
     }
   }
 }

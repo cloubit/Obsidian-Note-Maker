@@ -1,0 +1,1110 @@
+{
+  "docIconMap": {
+    "mark": "🖥️"
+  },
+  "internalReferencesMap": {
+    "noteMetaDoc": {
+      "select": [0]
+    },
+    "noteMetaDocTag": {
+      "select": [0]
+    },
+    "noteExpand": {
+      "select": [0, 1, 2]
+    }
+  },
+  "noteMetaDocStaticPool": {
+    "noteMetaDocStatic0": {
+      "value": "CMDB",
+      "printValue": "Kontext"
+    }
+  },
+  "noteMetaDocPool": {
+    "noteMetaDoc0": {
+      "label": ["Arbeitsplatz-System", "Cloud-Instanz", "Gebäude-Technik", "Netzwerk-Gerät", "Peripherie-Gerät", "Server-Instanz", "Speicher-System", "Virtualisierungs-Plattform", "Anderer Gerätetyp eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Arbeitsplatz-System", "Cloud-Instanz", "Gebäude-Technik", "Netzwerk-Gerät", "Peripherie-Gerät", "Server-Instanz", "Speicher-System", "Virtualisierungs-Plattform", "anderer", "inexistent"],
+      "prompt": "Wähle eine Kategorie",
+      "input": "Trage eine Geräte Kategorie ein (Pflichtfeld)",
+      "printValue": "Geräte-Kategorie",
+      "manualEntryNumber": 8,
+      "nonExistEntryNumber": 9,
+      "selection0": {
+        "Arbeitsplatz-System": {
+          "meta": true,
+          "label": ["Desktop", "Handheld/Wearable", "Mobile-Phone", "Laptop", "Tablet", "Thin-Client", "Virtual-Desktop", "Arbeitsplatz-System eintragen", "Kein Notiz-Eintrag"],
+          "value": ["Desktop", "Handheld/Wearable", "Mobile-Phone", "Laptop", "Tablet", "Thin-Client", "Virtual-Desktop", "eintragen", "inexistent"],
+          "prompt": "Wähle das System",
+          "input": "Trage die Art des Systems ein (Pflichtfeld)",
+          "printValue": "System Typ",
+          "manualEntryNumber": 7,
+          "nonExistEntryNumber": 8
+        },
+        "Cloud-Instanz": {
+          "meta": true,
+          "label": ["Authentifizierung", "Container", "DNS", "Databases", "E-Mail", "Load-Balancer", "Speicher-System", "Virtueller-Server", "Webhosting", "Zahlungs-Service", "Cloud-Instanz eintragen", "Kein Notiz-Eintrag"],
+          "value": ["Authentifizierung", "Container", "DNS", "Databases", "E-Mail", "Load-Balancer", "Speicher-System", "Virtueller-Server", "Webhosting", "Zahlungs-Service", "eintragen", "inexistent"],
+          "prompt": "Wähle ein Cloud-Service",
+          "input": "Trage ein Cloud-Service ein (Pflichtfeld)",
+          "printValue": "Cloud-Service",
+          "manualEntryNumber": 10,
+          "nonExistEntryNumber": 11,
+          "selection1": {
+            "always": {
+              "meta": true,
+              "label": ["Community Cloud", "Hybrid-Cloud", "Multi-Cloud", "Private-Cloud", "Public-Cloud", "Bereitstellungsmodell eintragen", "Bereitstellungsmodell unbekannt", "Kein Notiz-Eintrag"],
+              "value": ["Community Cloud", "Hybrid-Cloud", "Multi-Cloud", "Private-Cloud", "Public-Cloud", "eintragen", "unbekannt", "inexistent"],
+              "prompt": "Wähle ein Bereitstellungsmodell",
+              "input": "Trage ein Bereitstellungsmodell ein (Pflichtfeld)",
+              "printValue": "Bereitstellungsmodell",
+              "manualEntryNumber": 5,
+              "unknownEntryNumber": 6,
+              "nonExistEntryNumber": 7
+            },
+            "DNS, Load-Balancer, Speicher-System, Virtueller-Server": {
+              "meta": true,
+              "value": ["IaaS"],
+              "printValue": "Servicemodell"
+            },
+            "Container, Databases, Webhosting": {
+              "meta": true,
+              "value": ["PaaS"],
+              "printValue": "Servicemodell"
+            },
+            "Authentifizierung, E-Mail, Zahlungs-Service": {
+              "meta": true,
+              "value": ["SaaS"],
+              "printValue": "Servicemodell"
+            },
+            "*": {
+              "meta": true,
+              "label": ["Infrastructure as a Service (IaaS)", "Platform as a Service (PaaS)", "Software as a Service (SaaS)", "Servicemodell eintragen", "Servicemodell unbekannt", "Kein Notiz-Eintrag"],
+              "value": ["IaaS", "PaaS", "SaaS", "eintragen", "unbekannt", "inexistent"],
+              "prompt": "Wähle ein Servicemodell",
+              "input": "Trage ein Servicemodell ein (Pflichtfeld)",
+              "printValue": "Servicemodell",
+              "manualEntryNumber": 3,
+              "unknownEntryNumber": 4,
+              "nonExistEntryNumber": 5
+            }
+          }
+        },
+        "Gebäude-Technik": {
+          "meta": true,
+          "label": ["Aktoren", "Bedien- & Anzeigegerät", "Management- & Leitsystem", "Sensoren", "Steuerungs- & Systemgerät", "Anderer Gerätetyp eintragen", "Kein Notiz-Eintrag"],
+          "value": ["Aktoren", "Bedien- & Anzeigegerät", "Management- & Leitsystem", "Sensoren", "Steuerungs- & Systemgerät", "anderer", "inexistent"],
+          "prompt": "Wähle eine Komponente",
+          "input": "Trage eine Komponente ein (Pflichtfeld)",
+          "printValue": "Komponente",
+          "manualEntryNumber": 5,
+          "nonExistEntryNumber": 6,
+          "selection1": {
+            "Aktoren": {
+              "meta": true,
+              "label": ["Heizungs- & Klimastellantrieb", "Jalousie- & Storenaktor", "Schalt- & Dimmaktor", "Tür- & Zutrittskomponente", "Aktor eintragen", "Kein Notiz-Eintrag"],
+              "value": ["Heizungs- & Klimastellantrieb", "Jalousie- & Storenaktor", "Schalt- & Dimmaktor", "Tür- & Zutrittskomponente", "eintragen", "inexistent"],
+              "prompt": "Wähle eine Unterkomponente",
+              "input": "Trage eine Unterkomponente ein (Pflichtfeld)",
+              "printValue": "Unterkomponente",
+              "manualEntryNumber": 4,
+              "nonExistEntryNumber": 5
+            },
+            "Bedien- & Anzeigegerät": {
+              "meta": true,
+              "label": ["Taster & Raumbediengerät", "Touchpanels & Visualisierung", "Zutrittsleser & Sprechanlage", "Bedien- oder Anzeigegerät eintragen", "Kein Notiz-Eintrag"],
+              "value": ["Taster & Raumbediengerät", "Touchpanels & Visualisierung", "Zutrittsleser & Sprechanlage", "eintragen", "inexistent"],
+              "prompt": "Wähle eine Unterkomponente",
+              "input": "Trage eine Unterkomponente ein (Pflichtfeld)",
+              "printValue": "Unterkomponente",
+              "manualEntryNumber": 3,
+              "nonExistEntryNumber": 4
+            },
+            "Management- & Leitsystem": {
+              "meta": true,
+              "label": ["Gebäudeleittechnik (GLT)", "Management- oder Leitsystem eintragen", "Kein Notiz-Eintrag"],
+              "value": ["Gebäudeleittechnik (GLT)", "eintragen", "inexistent"],
+              "prompt": "Wähle eine Unterkomponente",
+              "input": "Trage eine Unterkomponente ein (Pflichtfeld)",
+              "printValue": "Unterkomponente",
+              "manualEntryNumber": 1,
+              "nonExistEntryNumber": 2
+            },
+            "Sensoren": {
+              "meta": true,
+              "label": ["Bewegungs- & Präsenzmelder", "Helligkeits- & Wetterstation", "Klima- & Luftqualitätssensor", "Sicherheits- & Zustandssensor", "Zähler & Messgerät", "Sensor eintragen", "Kein Notiz-Eintrag"],
+              "value": ["Bewegungs- & Präsenzmelder", "Helligkeits- & Wetterstation", "Klima- & Luftqualitätssensor", "Sicherheits- & Zustandssensor", "Zähler & Messgerät", "eintragen", "inexistent"],
+              "prompt": "Wähle eine Unterkomponente",
+              "input": "Trage eine Unterkomponente ein (Pflichtfeld)",
+              "printValue": "Unterkomponente",
+              "manualEntryNumber": 5,
+              "nonExistEntryNumber": 6
+            },
+            "Steuerungs- & Systemgerät": {
+              "meta": true,
+              "label": ["Automationsstation / Controller", "Gateway & Schnittstelle", "Smart-Home-Server & Miniserver", "Systemkomponente", "Steuerungs- oder Systemgerät eintragen", "Kein Notiz-Eintrag"],
+              "value": ["Automationsstation / Controller", "Gateway & Schnittstelle", "Smart-Home-Server & Miniserver", "Systemkomponente", "eintragen", "inexistent"],
+              "prompt": "Wähle eine Unterkomponente",
+              "input": "Trage eine Unterkomponente ein (Pflichtfeld)",
+              "printValue": "Unterkomponente",
+              "manualEntryNumber": 4,
+              "nonExistEntryNumber": 5
+            }
+          }
+        },
+        "Netzwerk-Gerät": {
+          "meta": true,
+          "label": ["Access-Point", "Load-Balancer", "Firewall", "Router", "Switch", "Telefonie", "Netzwerk-Gerät eintragen", "Kein Notiz-Eintrag"],
+          "value": ["Access-Point", "Load-Balancer", "Firewall", "Router", "Switch", "Telefonie", "eintragen", "inexistent"],
+          "prompt": "Wähle das Netzwerk-Gerät",
+          "input": "Trage die Art des Netzwerk-Geräts ein (Pflichtfeld)",
+          "printValue": "Netzwerk-Geräte Typ",
+          "manualEntryNumber": 6,
+          "nonExistEntryNumber": 7
+        },
+        "Peripherie-Gerät": {
+          "meta": true,
+          "label": ["Dockingstation", "Drucker", "Externer Speicher", "Grafiktablett", "Headset", "Lautsprecher", "Maus", "Mikrofon", "Monitor", "Multifunktionsgerät", "Projektor", "Scanner", "Tastatur", "USV", "Webcam", "Peripherie-Gerät eintragen", "Kein Notiz-Eintrag"],
+          "value": ["Dockingstation", "Drucker", "Externer Speicher", "Grafiktablett", "Headset", "Lautsprecher", "Maus", "Mikrofon", "Monitor", "Multifunktionsgerät", "Projektor", "Scanner", "Tastatur", "USV", "Webcam", "eintragen", "inexistent"],
+          "prompt": "Wähle das Peripherie-Gerät",
+          "input": "Trage die Art des Peripherie-Gerät ein (Pflichtfeld)",
+          "printValue": "Peripherie-Geräte Typ",
+          "manualEntryNumber": 15,
+          "nonExistEntryNumber": 16
+        },
+        "Server-Instanz": {
+          "meta": true,
+          "label": ["Physischer-Server", "Virtueller-Server", "Container", "Topologie eintragen", "Kein Notiz-Eintrag"],
+          "value": ["Physischer-Server", "Virtueller-Server", "Container", "eintragen", "inexistent"],
+          "prompt": "Wähle die Topologie ein",
+          "input": "Trage die Topologie ein (Pflichtfeld)",
+          "printValue": "Topologie",
+          "manualEntryNumber": 3,
+          "nonExistEntryNumber": 4
+        },
+        "Speicher-System": {
+          "meta": true,
+          "label": ["Backup-System", "Disk-Array", "NAS", "SAN", "Speicher-System eintragen", "Kein Notiz-Eintrag"],
+          "value": ["Backup-System", "Disk-Array", "NAS", "SAN", "eintragen", "inexistent"],
+          "prompt": "Wähle das Speicher-System",
+          "input": "Trage die Art des Speicher-Systems ein (Pflichtfeld)",
+          "printValue": "Speicher-System Typ",
+          "manualEntryNumber": 4,
+          "nonExistEntryNumber": 5
+        },
+        "Virtualisierungs-Plattform": {
+          "meta": true,
+          "label": ["Hypervisor", "Container-Engine", "VDI-Plattform", "Virtualisierungs-Plattform eintragen", "Kein Notiz-Eintrag"],
+          "value": ["Hypervisor", "Container-Engine", "VDI-Plattform", "eintragen", "inexistent"],
+          "prompt": "Wähle die Virtualisierungs-Plattform",
+          "input": "Trage die Art der Virtualisierungs-Plattform ein (Pflichtfeld)",
+          "printValue": "Virtualisierungs-Plattform Typ",
+          "manualEntryNumber": 3,
+          "nonExistEntryNumber": 4
+        }
+      }
+    }
+  },
+  "noteMetaDocTagPool": {
+    "noteMetaDocTag0": {
+      "dependsOnAllLabels": "Arbeitsplatz-System",
+      "dependsOnLabel": ["Desktop", "Handheld/Wearable", "Mobile-Phone", "Laptop", "Tablet", "Thin-Client"],
+      "value": "Physisch"
+    },
+    "noteMetaDocTag1": {
+      "dependsOnAllLabels": "Arbeitsplatz-System",
+      "dependsOnLabel": "Virtual-Desktop",
+      "value": "Virtuell"
+    },
+    "noteMetaDocTag2": {
+      "dependsOnAllLabels": "Cloud-Instanz",
+      "dependsOnLabel": ["Authentifizierung", "Container", "DNS", "Databases", "E-Mail", "Load-Balancer", "Speicher-System", "Virtueller-Server", "Webhosting", "Zahlungs-Service"],
+      "value": "Virtuell"
+    },
+    "noteMetaDocTag8": {
+      "dependsOnAllLabels": "Gebäude-Technik",
+      "dependsOnLabel": ["Aktoren", "Bedien- & Anzeigegerät", "Management- & Leitsystem", "Sensoren", "Steuerungs- & Systemgerät"],
+      "label": ["Appliance", "Physisch", "Virtuell"],
+      "value": ["Appliance", "Physisch", "Virtuell"],
+      "prompt": "Wähle einen Kategorie Tag",
+      "selection0": {
+        "Appliance": {
+          "label": ["Physisch", "Virtuell"],
+          "value": ["Physisch", "Virtuell"],
+          "prompt": "Wähle einen Kategorie Tag"
+        }
+      }
+    },
+    "noteMetaDocTag3": {
+      "dependsOnAllLabels": "Peripherie-Gerät",
+      "dependsOnLabel": ["Dockingstation", "Drucker", "Externer Speicher", "Grafiktablett", "Headset", "Lautsprecher", "Maus", "Mikrofon", "Monitor", "Multifunktionsgerät", "Projektor", "Scanner", "Tastatur", "USV", "Webcam"],
+      "value": "Physisch"
+    },
+    "noteMetaDocTag4": {
+      "dependsOnAllLabels": ["Server-Instanz", "Physischer-Server"],
+      "value": "Physisch"
+    },
+    "noteMetaDocTag5": {
+      "dependsOnAllLabels": "Server-Instanz",
+      "dependsOnLabel": ["Virtueller-Server", "Container"],
+      "value": "Virtuell"
+    },
+    "noteMetaDocTag6": {
+      "dependsOnAllLabels": "Speicher-System",
+      "dependsOnLabel": ["Backup-System", "Disk-Array", "NAS", "SAN"],
+      "value": "Physisch"
+    },
+    "noteMetaDocTag7": {
+      "dependsOnAllLabels": "Netzwerk-Gerät",
+      "dependsOnLabel": ["Access-Point", "Load-Balancer", "Firewall", "Router", "Switch", "Telefonie"],
+      "label": ["Appliance", "Physisch", "Virtuell"],
+      "value": ["Appliance", "Physisch", "Virtuell"],
+      "prompt": "Wähle einen Kategorie Tag",
+      "selection0": {
+        "Appliance": {
+          "label": ["Physisch", "Virtuell"],
+          "value": ["Physisch", "Virtuell"],
+          "prompt": "Wähle einen Kategorie Tag"
+        }
+      }
+    },
+    "noteMetaDocTag9": {
+      "dependsOnAllLabels": "Virtualisierungs-Plattform",
+      "value": "Virtualisierungs-Plattform"
+    },
+    "noteMetaDocTag10": {
+      "dependsOnAllLabels": ["Virtualisierungs-Plattform", "Hypervisor"],
+      "value": "Hypervisor"
+    },
+    "noteMetaDocTag11": {
+      "dependsOnAllLabels": ["Virtualisierungs-Plattform", "Container-Engine"],
+      "value": "Container-Engine"
+    },
+    "noteMetaDocTag12": {
+      "dependsOnAllLabels": ["Virtualisierungs-Plattform", "VDI-Plattform"],
+      "value": "VDI-Plattform"
+    }
+  },
+  "noteExpandPool": {
+    "tableFirstRowTitle": "Kategorie:",
+    "tableSecondRowTitle": "Wert:",
+    "noteExpand0": {
+      "label": ["System- Hostname eintragen", "System- Hostname unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["eintragen", "unbekannt", "inexistent"],
+      "prompt": "System- Hostname eintragen",
+      "input": "System- Hostname eintragen (Pflichtfeld)",
+      "printValue": "System- Hostname",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 1,
+      "nonExistEntryNumber": 2,
+      "selection0": {
+        "*": {
+          "label": ["FQDN eintragen", "FQDN unbekannt", "Kein Notiz-Eintrag"],
+          "value": ["eintragen", "unbekannt", "inexistent"],
+          "prompt": "FQDN eintragen",
+          "input": "Trage die FQDN ein (Pflichtfeld)",
+          "printValue": "FQDN",
+          "manualEntryNumber": 0,
+          "unknownEntryNumber": 1,
+          "nonExistEntryNumber": 2
+        }
+      }
+    },
+    "noteExpand1": {
+      "label": ["Verantwortliche Person eintragen", "Verantwortliche Person unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["eintragen", "unbekannt", "inexistent"],
+      "prompt": "Verantwortlichen Person eintragen",
+      "input": "Trage die verantwortliche Person ein (Pflichtfeld)",
+      "printValue": "Verantwortliche Person",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 1,
+      "nonExistEntryNumber": 2,
+      "multipleManual": true
+    },
+    "noteExpand2": {
+      "dependsOnLabel": ["Desktop", "Handheld/Wearable", "Mobile-Phone", "Laptop", "Tablet", "Thin-Client", "Cloud-Instanz", "Gebäude-Technik", "Netzwerk-Gerät", "Peripherie-Gerät", "Physischer-Server", "Speicher-System"],
+      "label": ["Produkt Name eintragen", "Produkt Name unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["eintragen", "unbekannt", "inexistent"],
+      "prompt": "Produktname eintragen",
+      "input": "Produktname eintragen (Pflichtfeld)",
+      "printValue": "Produktname",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 1,
+      "nonExistEntryNumber": 2
+    },
+    "noteExpand3": {
+      "dependsOnLabel": ["Arbeitsplatz-System", "Cloud-Instanz", "Netzwerk-Gerät", "Server-Instanz", "Speicher-System", "Virtualisierungs-Plattform", "Drucker", "Multifunktionsgerät", "Projektor", "Scanner", "USV", "Webcam"],
+      "label": ["DHCP", "IP-Adresse eintragen", "IP-Adresse unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["DHCP", "eintragen", "unbekannt", "inexistent"],
+      "prompt": "IP Adresse eintragen",
+      "input": "Trage die IP Adresse ein (Pflichtfeld)",
+      "printValue": "IP-Adresse",
+      "manualEntryNumber": 1,
+      "unknownEntryNumber": 2,
+      "nonExistEntryNumber": 3
+    },
+    "noteExpand4": {
+      "dependsOnLabel": ["Arbeitsplatz-System", "Cloud-Instanz", "Netzwerk-Gerät", "Server-Instanz", "Speicher-System", "Virtualisierungs-Plattform", "Drucker", "Multifunktionsgerät", "Projektor", "Scanner", "USV", "Webcam"],
+      "label": ["MAC-Adresse eintragen", "MAC-Adresse unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["eintragen", "unbekannt", "inexistent"],
+      "prompt": "MAC-Adresse eintragen",
+      "input": "Trage die Mac-Adresse ein (Pflichtfeld)",
+      "printValue": "Mac-Adresse",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 1,
+      "nonExistEntryNumber": 2,
+      "multipleManual": true
+    },
+    "noteExpand5": {
+      "dependsOnLabel": ["Arbeitsplatz-System", "Cloud-Instanz", "Netzwerk-Gerät", "Server-Instanz", "Virtualisierungs-Plattform", "Speicher-System", "Drucker", "Multifunktionsgerät", "Scanner", "USV", "Webcam"],
+      "label": ["VLAN ID / Name eintragen", "VLAN unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["eintragen", "unbekannt", "inexistent"],
+      "prompt": "VLAN ID / Name",
+      "input": "Trage VLAN ID und Name ein (z. B. VLAN 20 - Server)",
+      "printValue": "VLAN",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 1,
+      "nonExistEntryNumber": 2,
+      "multipleManual": true
+    },
+    "noteExpand6": {
+      "dependsOnLabel": ["Desktop", "Thin-Client", "Physischer-Server", "Access-Point", "Firewall", "Router", "Switch", "Telefonie", "Drucker", "Multifunktionsgerät", "Scanner", "USV", "Speicher-System", "Gebäude-Technik"],
+      "label": ["Switchport / Uplink eintragen", "Switchport unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["eintragen", "unbekannt", "inexistent"],
+      "prompt": "Switch & Switchport (z. B. SW-01 / Gi1/0/24)",
+      "input": "Trage den Switch und Port ein (Pflichtfeld)",
+      "printValue": "Switchport",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 1,
+      "nonExistEntryNumber": 2,
+      "multipleManual": true
+    },
+    "noteExpand7": {
+      "dependsOnLabel": ["Desktop", "Thin-Client", "Physischer-Server", "Access-Point", "Load-Balancer", "Drucker", "Scanner", "Multifunktionsgerät", "Speicher-System"],
+      "label": ["LAN-Outlet Nr. eintragen", "LAN-Outlet unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["eintragen", "unbekannt", "inexistent"],
+      "prompt": "LAN-Outlet Nr. / Netzwerkdose",
+      "input": "Trage die LAN-Outlet Nr. ein (z. B. PP1-24 / Dose B.12)",
+      "printValue": "LAN-Outlet Nr.",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 1,
+      "nonExistEntryNumber": 2,
+      "multipleManual": true
+    },
+    "noteExpand8": {
+      "dependsOnAllLabels": ["Netzwerk-Gerät", "Access-Point"],
+      "label": ["SSID eintragen", "SSID unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["eintragen", "unbekannt", "inexistent"],
+      "prompt": "Ausgestrahlte SSID(s)",
+      "input": "Trage eine SSID ein (Pflichtfeld)",
+      "printValue": "SSID",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 1,
+      "nonExistEntryNumber": 2,
+      "multipleManual": true,
+      "selection0": {
+        "eintragen": {
+          "label": ["SSID-VLAN eintragen", "SSID-VLAN unbekannt", "Kein Notiz-Eintrag"],
+          "value": ["eintragen", "unbekannt", "inexistent"],
+          "prompt": "Zugehöriges SSID-VLAN",
+          "input": "Trage VLAN ID / Name zur SSID ein",
+          "printValue": "SSID-VLAN",
+          "manualEntryNumber": 0,
+          "unknownEntryNumber": 1,
+          "nonExistEntryNumber": 2,
+          "multipleManual": true
+        }
+      }
+    },
+    "noteExpand9": {
+      "dependsOnLabel": ["Arbeitsplatz-System", "Physischer-Server", "Virtueller-Server", "Container"],
+      "label": ["Android", "BSD", "IOS", "Linux", "MacOS", "Windows", "Diverse -Betriebssysteme", "Anderes Betriebssystem eintragen", "Betriebssystem unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["Android", "BSD", "IOS", "Linux", "MacOS", "Windows", "diverse", "eintragen", "unbekannt", "inexistent"],
+      "prompt": "Betriebssystem wählen",
+      "input": "Trage ein Betriebssystem ein (Pflichtfeld)",
+      "printValue": "Betriebssystem",
+      "manualEntryNumber": 7,
+      "unknownEntryNumber": 8,
+      "nonExistEntryNumber": 9,
+      "selection0": {
+        "Linux": {
+          "label": ["Alma Linux", "Alpine", "Arch", "Debian", "Fedora", "Kali", "Manjaro", "Linux Mint", "Opensuse Leap", "Opensuse Tumbleweed", "Pop!_OS", "RHEL", "SteamOS", "SUSE Linux Enterprise Server (SLES)", "Rocky Linux", "Ubuntu", "Zorin OS", "Distribution eintragen", "Kein Notiz-Eintrag"],
+          "value": ["Alma Linux", "Alpine", "Arch", "Debian", "Fedora", "Kali", "Manjaro", "Linux Mint", "Opensuse Leap", "Opensuse Tumbleweed", "Pop!_OS", "RHEL", "SteamOS", "SUSE Linux Enterprise Server (SLES)", "Rocky Linux", "Ubuntu", "Zorin OS", "eintragen", "inexistent"],
+          "prompt": "Distribution eintragen",
+          "input": "Trage die Distribution ein (Pflichtfeld)",
+          "printValue": "Distribution",
+          "manualEntryNumber": 17,
+          "nonExistEntryNumber": 18
+        },
+        "always": {
+          "label": ["Betriebssystem Version eintragen", "Diverse Betriebssystem-Versionen", "Betriebssystem Version unbekannt", "Kein Notiz-Eintrag"],
+          "value": ["eintragen", "diverse", "unbekannt", "inexistent"],
+          "prompt": "Betriebssystem Version eintragen",
+          "input": "Trage die Betriebssystem-Version ein (Pflichtfeld)",
+          "printValue": "Betriebssystem Version",
+          "manualEntryNumber": 0,
+          "unknownEntryNumber": 2,
+          "nonExistEntryNumber": 3
+        }
+      }
+    },
+    "noteExpand10": {
+      "dependsOnLabel": ["Desktop", "Laptop", "Thin-Client", "Virtual-Desktop", "Physischer-Server", "Virtueller-Server", "Container", "Hypervisor", "Container-Engine", "VDI-Plattform", "Cloud-Instanz"],
+      "label": ["CPU Kerne / vCPUs eintragen", "CPU unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["eintragen", "unbekannt", "inexistent"],
+      "prompt": "Anzahl CPU-Kerne / vCPUs",
+      "input": "Trage die Anzahl CPU-Kerne / vCPUs ein (Pflichtfeld)",
+      "printValue": "CPU Kerne / vCPUs",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 1,
+      "nonExistEntryNumber": 2
+    },
+    "noteExpand11": {
+      "dependsOnLabel": ["Desktop", "Laptop", "Thin-Client", "Virtual-Desktop", "Physischer-Server", "Virtueller-Server", "Container", "Hypervisor", "Container-Engine", "VDI-Plattform", "Cloud-Instanz"],
+      "label": ["4 GB", "8 GB", "16 GB", "32 GB", "64 GB", "128 GB", "256 GB", "512 GB", "1024 GB", "RAM (GB) eintragen", "RAM unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["4 GB", "8 GB", "16 GB", "32 GB", "64 GB", "128 GB", "256 GB", "512 GB", "1024 GB", "eintragen", "unbekannt", "inexistent"],
+      "prompt": "Wähle oder trage den Arbeitsspeicher (RAM) ein",
+      "input": "Trage den RAM in GB ein (z. B. 24 GB)",
+      "printValue": "RAM (GB)",
+      "manualEntryNumber": 9,
+      "unknownEntryNumber": 10,
+      "nonExistEntryNumber": 11
+    },
+    "noteExpand12": {
+      "dependsOnLabel": ["Arbeitsplatz-System", "Server-Instanz", "Speicher-System", "Virtualisierungs-Plattform", "Cloud-Instanz"],
+      "label": ["Storage Kapazität eintragen", "Storage Kapazität unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["eintragen", "unbekannt", "inexistent"],
+      "prompt": "Storage Kapazität (GB / TB)",
+      "input": "Trage die Storage Kapazität inkl. Einheit ein (z. B. 512 GB oder 4 TB)",
+      "printValue": "Storage Kapazität",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 1,
+      "nonExistEntryNumber": 2
+    },
+    "noteExpand13": {
+      "dependsOnLabel": ["Physischer-Server", "Netzwerk-Gerät", "Speicher-System", "USV", "Gebäude-Technik", "Peripherie-Gerät", "Desktop", "Laptop", "Thin-Client", "Mobile-Phone", "Tablet"],
+      "label": ["Seriennummer eintragen", "Seriennummer unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["eintragen", "unbekannt", "inexistent"],
+      "prompt": "Seriennummer",
+      "input": "Trage die Seriennummer ein (Pflichtfeld)",
+      "printValue": "Seriennummer",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 1,
+      "nonExistEntryNumber": 2
+    },
+    "noteExpand14": {
+      "dependsOnLabel": ["Physischer-Server", "Netzwerk-Gerät", "Speicher-System", "USV", "Gebäude-Technik"],
+      "label": ["Standort / Raum / Rack eintragen", "Standort unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["eintragen", "unbekannt", "inexistent"],
+      "prompt": "Standort / Raum / Rack & Höheneinheit (HE)",
+      "input": "Trage Standort, Raum, Rack und HE ein (z. B. Serverraum 1 / Rack A2 / HE 12-14)",
+      "printValue": "Standort / Rack",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 1,
+      "nonExistEntryNumber": 2
+    },
+    "noteExpand15": {
+      "dependsOnLabel": ["Desktop", "Laptop", "Thin-Client", "Physischer-Server", "Netzwerk-Gerät", "Peripherie-Gerät", "Speicher-System", "Gebäude-Technik"],
+      "label": ["Kaufdatum eintragen", "Kaufdatum unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["eintragen", "unbekannt", "inexistent"],
+      "prompt": "Kaufdatum (YYYY-MM-DD)",
+      "input": "Trage das Kaufdatum ein (YYYY-MM-DD)",
+      "printValue": "Kaufdatum",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 1,
+      "nonExistEntryNumber": 2,
+      "selection0": {
+        "always": {
+          "label": ["Support-Ende (EoSL) eintragen", "Support-Ende unbekannt", "Kein Notiz-Eintrag"],
+          "value": ["eintragen", "unbekannt", "inexistent"],
+          "prompt": "Support-Ende / Garantie-Ende (EoSL)",
+          "input": "Trage das Support-Ende (EoSL) ein (YYYY-MM-DD)",
+          "printValue": "Support-Ende (EoSL)",
+          "manualEntryNumber": 0,
+          "unknownEntryNumber": 1,
+          "nonExistEntryNumber": 2,
+          "selection1": {
+            "always": {
+              "label": ["Leasing-Vertragsnummer eintragen", "Kein Leasing / Kaufgerät", "Leasing-Vertrag unbekannt"],
+              "value": ["eintragen", "inexistent", "unbekannt"],
+              "prompt": "Leasing-Vertragsnummer",
+              "input": "Trage die Leasing-Vertragsnummer ein",
+              "printValue": "Leasing-Vertragsnummer",
+              "manualEntryNumber": 0,
+              "unknownEntryNumber": 2,
+              "nonExistEntryNumber": 1
+            }
+          }
+        }
+      }
+    },
+    "noteExpand16": {
+      "dependsOnAllLabels": "Arbeitsplatz-System",
+      "dependsOnLabel": ["Desktop", "Laptop", "Thin-Client"],
+      "label": ["Acer", "Apple", "Asus", "Dell", "HP", "Lenovo", "Microsoft", "Hersteller eintragen", "Hersteller unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["Acer", "Apple", "Asus", "Dell", "HP", "Lenovo", "Microsoft", "eintragen", "unbekannt", "inexistent"],
+      "prompt": "Wähle einen Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 7,
+      "unknownEntryNumber": 8,
+      "nonExistEntryNumber": 9
+    },
+    "noteExpand17": {
+      "dependsOnAllLabels": ["Arbeitsplatz-System", "Handheld/Wearable"],
+      "label": ["Hersteller eintragen", "Hersteller unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["eintragen", "unbekannt", "inexistent"],
+      "prompt": "Wähle einen Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 1,
+      "nonExistEntryNumber": 2
+    },
+    "noteExpand18": {
+      "dependsOnAllLabels": ["Arbeitsplatz-System", "Mobile-Phone"],
+      "label": ["Apple", "Fairphone", "Google", "Honor", "Motorolla", "Nokia", "Oppo", "One Plus", "Samsung", "Sony", "Xiaomi", "Hersteller eintragen", "Hersteller unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["Apple", "Fairphone", "Google", "Honor", "Motorolla", "Nokia", "Oppo", "One Plus", "Samsung", "Sony", "Xiaomi", "eintragen", "unbekannt", "inexistent"],
+      "prompt": "Wähle einen Hersteller",
+      "input": "Trage einen Hersteller ein (Pflichtfeld)",
+      "printValue": "Markenname",
+      "manualEntryNumber": 11,
+      "unknownEntryNumber": 12,
+      "nonExistEntryNumber": 13
+    },
+    "noteExpand19": {
+      "dependsOnAllLabels": ["Arbeitsplatz-System", "Tablet"],
+      "label": ["Apple", "Acer", "Asus", "Google", "Huawei", "Microsoft", "One Plus", "Panasonic", "Samsung", "Xiaomi", "Hersteller eintragen", "Hersteller unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["Apple", "Acer", "Asus", "Google", "Huawei", "Microsoft", "One Plus", "Panasonic", "Samsung", "Xiaomi", "eintragen", "unbekannt", "inexistent"],
+      "prompt": "Wähle einen Hersteller",
+      "input": "Trage einen Hersteller ein (Pflichtfeld)",
+      "printValue": "Markenname",
+      "manualEntryNumber": 10,
+      "unknownEntryNumber": 11,
+      "nonExistEntryNumber": 12
+    },
+    "noteExpand20": {
+      "dependsOnLabel": ["Virtual-Desktop", "Virtual-Server"],
+      "label": ["KVM", "Microsoft Hyper-V", "Proxmox VE", "VMware", "XCP-ng", "XEN", "Virtualisierungsumgebung eintragen", "Virtualisierungsumgebung unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["KVM", "Hyper-V", "Proxmox VE", "VMware", "XCP-ng", "Xen", "eintragen", "unbekannt", "inexistent"],
+      "prompt": "Wähle die Host Virtualisierungsumgebung",
+      "input": "Trage die Host Virtualisierungsumgebung ein (Pflichtfeld)",
+      "printValue": "Host VM-Plattform",
+      "manualEntryNumber": 6,
+      "unknownEntryNumber": 7,
+      "nonExistEntryNumber": 8
+    },
+    "noteExpand21": {
+      "dependsOnAllLabels": ["Server-Instanz", "Physischer-Server"],
+      "label": ["ASRock", "Asus", "Cisco", "Dell", "HPE", "Huawei", "IBM", "Lenovo", "Oracle", "Supermicro", "Thomas Krenn", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["ASRock", "Asus", "Cisco", "Dell", "HPE", "Huawei", "IBM", "Lenovo", "Oracle", "Supermicro", "Thomas Krenn", "eintragen", "inexistent"],
+      "prompt": "Wähle den Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 11,
+      "nonExistEntryNumber": 12
+    },
+    "noteExpand22": {
+      "dependsOnAllLabels": ["Virtualisierungs-Plattform", "Hypervisor"],
+      "label": ["Hyper-V", "KVM/QUEMU", "Nutanix", "OpenShift", "OpenStack", "OpenNebula", "Proxmox VE", "Virtuozzo", "VMware", "XCP-ng", "Xen-Server", "ZStack", "Hypervisor eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Hyper-V", "KVM/QUEMU", "Nutanix", "OpenShift", "OpenStack", "OpenNebula", "Proxmox VE", "Virtuozzo", "VMware", "XCP-ng", "Xen-Server", "ZStack", "eintragen", "inexistent"],
+      "prompt": "Wähle ein Hypervisor",
+      "input": "Trage ein Hypervisor ein (Pflichtfeld)",
+      "printValue": "Hypervisor",
+      "manualEntryNumber": 12,
+      "nonExistEntryNumber": 13
+    },
+    "noteExpand23": {
+      "dependsOnAllLabels": ["Virtualisierungs-Plattform", "Container-Engine"],
+      "label": ["containerd", "CRI-O", "Docker", "LXC", "Podman", "Container-Engine eintragen", "Kein Notiz-Eintrag"],
+      "value": ["containerd", "CRI-O", "Docker", "LXC", "Podman", "eintragen", "inexistent"],
+      "prompt": "Wähle die Container-Engine",
+      "input": "Trage die Container-Engine ein (Pflichtfeld)",
+      "printValue": "Container-Engine",
+      "manualEntryNumber": 5,
+      "nonExistEntryNumber": 6
+    },
+    "noteExpand24": {
+      "dependsOnAllLabels": ["Virtualisierungs-Plattform", "VDI-Plattform"],
+      "label": ["Citrix", "Omnissa", "Parallels", "Microsoft", "Leostream", "VDI-Plattform eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Citrix", "Omnissa", "Parallels", "Microsoft", "Leostream", "eintragen", "inexistent"],
+      "prompt": "Wähle die VDI-Plattform",
+      "input": "Trage die VDI-Plattform ein (Pflichtfeld)",
+      "printValue": "VDI-Plattform",
+      "manualEntryNumber": 5,
+      "nonExistEntryNumber": 6
+    },
+    "noteExpand25": {
+      "dependsOnAllLabels": ["Speicher-System", "Backup-System"],
+      "label": ["Arcserv", "Baracuda", "Cohesity", "Commvault", "Dell", "ExaGrid", "HPE", "IBM", "Rubic", "Synology", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Arcserv", "Baracuda", "Cohesity", "Commvault", "Dell", "ExaGrid", "HPE", "IBM", "Rubic", "Synology", "eintragen", "inexistent"],
+      "prompt": "Wähle ein Hersteller",
+      "input": "Trage ein Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 10,
+      "nonExistEntryNumber": 11
+    },
+    "noteExpand26": {
+      "dependsOnAllLabels": ["Speicher-System", "Disk-Array"],
+      "label": ["Dell", "HPE", "Huawei", "IBM", "Lenovo", "NetApp", "Promise Technology", "Pure Storage", "Qnap", "Synology", "Vast Data", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Dell", "HPE", "Huawei", "IBM", "Lenovo", "NetApp", "Promise Technology", "Pure Storage", "Qnap", "Synology", "Vast Data", "eintragen", "inexistent"],
+      "prompt": "Wähle ein Hersteller",
+      "input": "Trage ein Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 11,
+      "nonExistEntryNumber": 12
+    },
+    "noteExpand27": {
+      "dependsOnAllLabels": ["Speicher-System", "NAS"],
+      "label": ["Asustor", "Dell", "iXsystems", "NetApp", "Qnap", "Synology", "TerraMaster", "Ubiquiti", "Ugreen", "Zima", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Asustor", "Dell", "iXsystems", "NetApp", "Qnap", "Synology", "TerraMaster", "Ubiquiti", "Ugreen", "Zima", "eintragen", "inexistent"],
+      "prompt": "Wähle ein Hersteller",
+      "input": "Trage ein Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 10,
+      "nonExistEntryNumber": 11
+    },
+    "noteExpand28": {
+      "dependsOnAllLabels": ["Speicher-System", "SAN"],
+      "label": ["Brocade", "Cisco", "DataCore", "Dell", "HPE", "Huawei", "IBM", "Infinidat", "iXsystems", "NetApp", "Pure Storage", "Starwind", "Synology", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Brocade", "Cisco", "DataCore", "Dell", "HPE", "Huawei", "IBM", "Infinidat", "iXsystems", "NetApp", "Pure Storage", "Starwind", "Synology", "eintragen", "inexistent"],
+      "prompt": "Wähle ein Hersteller",
+      "input": "Trage ein Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 13,
+      "nonExistEntryNumber": 14
+    },
+    "noteExpand29": {
+      "dependsOnAllLabels": "Gebäude-Technik",
+      "label": ["ABB", "Belimo", "digitalStrom", "Feller", "Gira", "Hager", "Homematic", "Honeywell", "Kieback&Peter", "Loxone", "Loytec", "Sauter", "Schneider Electric", "Siemens", "Hersteller eintragen", "Hersteller unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["ABB", "Belimo", "digitalStrom", "Feller", "Gira", "Hager", "Homematic", "Honeywell", "Kieback&Peter", "Loxone", "Loytec", "Sauter", "Schneider Electric", "Siemens", "eintragen", "unbekannt", "inexistent"],
+      "prompt": "Wähle einen Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 14,
+      "unknownEntryNumber": 15,
+      "nonExistEntryNumber": 16
+    },
+    "noteExpand30": {
+      "dependsOnAllLabels": ["Netzwerk-Gerät", "Access-Point"],
+      "label": ["Alcatel-Lucent", "Arista Networks", "Aruba", "Asus", "AVM", "Cisco", "D-Link", "DrayTek", "Extreme Networks", "Fortinet", "Grandstream", "HPE", "Huawei", "Juniper", "Lancom", "Linksys", "MikroTik", "Netgear", "Ruckus Networks", "Sophos", "SonicWall", "TP-Link", "Ubiquiti", "WatchGuard", "Zyxel", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Alcatel-Lucent", "Arista Networks", "Aruba", "Asus", "AVM", "Cisco", "D-Link", "DrayTek", "Extreme Networks", "Fortinet", "Grandstream", "HPE", "Huawei", "Juniper", "Lancom", "Linksys", "MikroTik", "Netgear", "Ruckus Networks", "Sophos", "SonicWall", "TP-Link", "Ubiquiti", "WatchGuard", "Zyxel", "eintragen", "inexistent"],
+      "prompt": "Wähle den Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 25,
+      "nonExistEntryNumber": 26
+    },
+    "noteExpand31": {
+      "dependsOnAllLabels": ["Netzwerk-Gerät", "Load-Balancer"],
+      "label": ["A10 Networks", "Baracuda Networks", "Cisco", "Citrix NetScaler", "F5 Networks", "Fortinet", "HAProxy Technologies", "Progress Kemp", "Traefik Labs", "VMware (Broadcom)", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["A10 Networks", "Baracuda Networks", "Cisco", "Citrix NetScaler", "F5 Networks", "Fortinet", "HAProxy Technologies", "Progress Kemp", "Traefik Labs", "VMware (Broadcom)", "eintragen", "inexistent"],
+      "prompt": "Wähle den Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 10,
+      "nonExistEntryNumber": 11
+    },
+    "noteExpand32": {
+      "dependsOnAllLabels": ["Netzwerk-Gerät", "Firewall"],
+      "label": ["Baracuda Networks", "Check Point", "Cisco", "DrayTek", "Fortinet", "Huawei", "IPFire", "Juniper", "Lancom", "MikroTik", "OPNsense", "Palo Alto", "pfSense", "SecurePoint", "Sophos", "SonicWall", "Ubiquiti", "VMware (Broadcom)", "WatchGuard", "Zyxel", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Baracuda Networks", "Check Point", "Cisco", "DrayTek", "Fortinet", "Huawei", "IPFire", "Juniper", "Lancom", "MikroTik", "OPNsense", "Palo Alto", "pfSense", "SecurePoint", "Sophos", "SonicWall", "Ubiquiti", "VMware (Broadcom)", "WatchGuard", "Zyxel", "eintragen", "inexistent"],
+      "prompt": "Wähle den Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 20,
+      "nonExistEntryNumber": 21
+    },
+    "noteExpand33": {
+      "dependsOnAllLabels": ["Netzwerk-Gerät", "Router"],
+      "label": ["Alcatel-Lucent", "Arista Networks", "Asus", "AVM", "Cisco", "D-Link", "DrayTek", "Extreme Networks", "Fortinet", "HPE", "Huawei", "IPFire", "Juniper", "Lancom", "Linksys", "MikroTik", "Netgear", "Nokia", "OPNsense", "pfSense", "Sophos", "SonicWall", "TP-Link", "Ubiquiti", "VMware (Broadcom)", "WatchGuard", "Zyxel", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Alcatel-Lucent", "Arista Networks", "Asus", "AVM", "Cisco", "D-Link", "DrayTek", "Extreme Networks", "Fortinet", "HPE", "Huawei", "IPFire", "Juniper", "Lancom", "Linksys", "MikroTik", "Netgear", "Nokia", "OPNsense", "pfSense", "Sophos", "SonicWall", "TP-Link", "Ubiquiti", "VMware (Broadcom)", "WatchGuard", "Zyxel", "eintragen", "inexistent"],
+      "prompt": "Wähle den Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 27,
+      "nonExistEntryNumber": 28
+    },
+    "noteExpand34": {
+      "dependsOnAllLabels": ["Netzwerk-Gerät", "Switch"],
+      "label": ["Alcatel-Lucent", "Arista Networks", "Aruba", "Cisco", "D-Link", "Dell", "DrayTek", "Extreme Networks", "Fortinet", "Grandstream", "HPE", "Huawei", "Juniper", "Lancom", "Linksys", "MikroTik", "Netgear", "Nokia", "Ruckus Networks", "Sophos", "SonicWall", "TP-Link", "Ubiquiti", "Zyxel", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Alcatel-Lucent", "Arista Networks", "Aruba", "Cisco", "D-Link", "Dell", "DrayTek", "Extreme Networks", "Fortinet", "Grandstream", "HPE", "Huawei", "Juniper", "Lancom", "Linksys", "MikroTik", "Netgear", "Nokia", "Ruckus Networks", "Sophos", "SonicWall", "TP-Link", "Ubiquiti", "Zyxel", "eintragen", "inexistent"],
+      "prompt": "Wähle den Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 24,
+      "nonExistEntryNumber": 25
+    },
+    "noteExpand35": {
+      "dependsOnAllLabels": ["Netzwerk-Gerät", "Telefonie"],
+      "label": ["3CX", "Alcatel-Lucent", "Asterisk", "Auerswald", "Avaya", "AVM", "Cisco", "DrayTek", "FreePBX", "Gigaset", "Grandstream", "Huawei", "Inovaphone", "Lancom", "Mitel", "Starface", "Ubiquiti", "Yeastar", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["3CX", "Alcatel-Lucent", "Asterisk", "Auerswald", "Avaya", "AVM", "Cisco", "DrayTek", "FreePBX", "Gigaset", "Grandstream", "Huawei", "Inovaphone", "Lancom", "Mitel", "Starface", "Ubiquiti", "Yeastar", "eintragen", "inexistent"],
+      "prompt": "Wähle den Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 18,
+      "nonExistEntryNumber": 19
+    },
+    "noteExpand36": {
+      "dependsOnAllLabels": ["Peripherie-Gerät", "Dockingstation"],
+      "label": ["Anker", "Apple", "Asus", "Aukey", "Dell", "HAMA", "HP", "Kensington", "Lenovo", "Microsoft", "Razer", "Ugreen", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Anker", "Apple", "Asus", "Aukey", "Dell", "HAMA", "HP", "Kensington", "Lenovo", "Microsoft", "Razer", "Ugreen", "eintragen", "inexistent"],
+      "prompt": "Wähle den Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 12,
+      "nonExistEntryNumber": 13
+    },
+    "noteExpand37": {
+      "dependsOnAllLabels": ["Peripherie-Gerät"],
+      "dependsOnLabel": ["Drucker", "Multifunktionsgerät", "Scanner"],
+      "label": ["Anycubic", "Bambu Lab", "Brother", "Canon", "Creality", "Dymo", "Epson", "HP", "Kodak", "Kyocera", "Prusa", "Plustek", "Ricoh", "Samsung", "Toshiba", "Xerox", "Zebra", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Anycubic", "Bambu Lab", "Brother", "Canon", "Creality", "Dymo", "Epson", "HP", "Kodak", "Kyocera", "Prusa", "Plustek", "Ricoh", "Samsung", "Toshiba", "Xerox", "Zebra", "eintragen", "inexistent"],
+      "prompt": "Wähle den Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 17,
+      "nonExistEntryNumber": 18
+    },
+    "noteExpand38": {
+      "dependsOnAllLabels": ["Peripherie-Gerät", "Externer Speicher"],
+      "label": ["Adata", "Apricorn", "Crucial", "iStorage", "Kingston", "LaCie", "Lexar", "Qnap", "Samsung", "SanDisk", "Seagate", "Synology", "Toshiba", "Western Digital", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Adata", "Apricorn", "Crucial", "iStorage", "Kingston", "LaCie", "Lexar", "Qnap", "Samsung", "SanDisk", "Seagate", "Synology", "Toshiba", "Western Digital", "eintragen", "inexistent"],
+      "prompt": "Wähle den Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 14,
+      "nonExistEntryNumber": 15
+    },
+    "noteExpand39": {
+      "dependsOnAllLabels": ["Peripherie-Gerät", "Grafiktablett"],
+      "label": ["Apple", "Artisul", "Gaomon", "Huion", "Samsung", "Ugee", "Veikk", "Wakom", "Xencelabs", "XPpen", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Apple", "Artisul", "Gaomon", "Huion", "Samsung", "Ugee", "Veikk", "Wakom", "Xencelabs", "XPpen", "eintragen", "inexistent"],
+      "prompt": "Wähle den Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 10,
+      "nonExistEntryNumber": 11
+    },
+    "noteExpand40": {
+      "dependsOnAllLabels": ["Peripherie-Gerät", "Headset"],
+      "label": ["Apple", "Asus", "Audeze", "Audio-Technica", "B&O", "Bose", "Corsair", "Epos", "HAMA", "HP", "Jabra", "JBL", "Lenovo", "Logitec", "Microsoft", "Poly", "Razer", "Sennheiser", "Shokz", "Sony", "SteelSeries", "Yealink", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Apple", "Asus", "Audeze", "Audio-Technica", "B&O", "Bose", "Corsair", "Epos", "HAMA", "HP", "Jabra", "JBL", "Lenovo", "Logitec", "Microsoft", "Poly", "Razer", "Sennheiser", "Shokz", "Sony", "SteelSeries", "Yealink", "eintragen", "inexistent"],
+      "prompt": "Wähle den Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 22,
+      "nonExistEntryNumber": 23
+    },
+    "noteExpand41": {
+      "dependsOnAllLabels": ["Peripherie-Gerät", "Lautsprecher"],
+      "label": ["Adam Audio", "Anker", "Audioengine", "B&O", "Bose", "Canton", "Devialet", "Dynaudio", "Edifier", "Electro-Voice", "Genelec", "HAMA", "JBL", "Marshall", "Nubert", "Philips", "Piega", "Razer", "Sony", "Teufel", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Adam Audio", "Anker", "Audioengine", "B&O", "Bose", "Canton", "Devialet", "Dynaudio", "Edifier", "Electro-Voice", "Genelec", "HAMA", "JBL", "Marshall", "Nubert", "Philips", "Piega", "Razer", "Sony", "Teufel", "eintragen", "inexistent"],
+      "prompt": "Wähle den Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 20,
+      "nonExistEntryNumber": 21
+    },
+    "noteExpand42": {
+      "dependsOnAllLabels": "Peripherie-Gerät",
+      "dependsOnLabel": ["Maus", "Tastatur"],
+      "label": ["3Dconnexion", "Acer", "Akko", "Apple", "Asus", "Cherry", "Corsair", "Dell", "Ducky", "Evoluent", "Epomaker", "HAMA", "HP", "Kensington", "Lenovo", "Logitec", "Microsoft", "Razer", "SteelSeries", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["3Dconnexion", "Acer", "Akko", "Apple", "Asus", "Cherry", "Corsair", "Dell", "Ducky", "Evoluent", "Epomaker", "HAMA", "HP", "Kensington", "Lenovo", "Logitec", "Microsoft", "Razer", "SteelSeries", "eintragen", "inexistent"],
+      "prompt": "Wähle den Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 19,
+      "nonExistEntryNumber": 20
+    },
+    "noteExpand43": {
+      "dependsOnAllLabels": ["Peripherie-Gerät", "Mikrofon"],
+      "label": ["Aston", "Audio-Technica", "Coutryman", "DJI", "Electro-Voice", "Elgato", "Emeet", "HAMA", "JBL", "Lewitt", "Neumann", "Razer", "RØDE", "Sennheiser", "Shure", "Sony", "Warm Audio", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Aston", "Audio-Technica", "Coutryman", "DJI", "Electro-Voice", "Elgato", "Emeet", "HAMA", "JBL", "Lewitt", "Neumann", "Razer", "RØDE", "Sennheiser", "Shure", "Sony", "Warm Audio", "eintragen", "inexistent"],
+      "prompt": "Wähle den Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 17,
+      "nonExistEntryNumber": 18
+    },
+    "noteExpand44": {
+      "dependsOnAllLabels": ["Peripherie-Gerät", "Monitor"],
+      "label": ["Acer", "AOC", "Apple", "Asus", "BenQ", "Dell", "Eizo", "Hisense", "HP", "iiyama", "Lenovo", "LG", "Philips", "Razer", "Samsung", "Sony", "ViewSonic", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Acer", "AOC", "Apple", "Asus", "BenQ", "Dell", "Eizo", "Hisense", "HP", "iiyama", "Lenovo", "LG", "Philips", "Razer", "Samsung", "Sony", "ViewSonic", "eintragen", "inexistent"],
+      "prompt": "Wähle den Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 17,
+      "nonExistEntryNumber": 18
+    },
+    "noteExpand45": {
+      "dependsOnAllLabels": ["Peripherie-Gerät", "Projektor"],
+      "label": ["Acer", "Anker", "BenQ", "Epson", "Hisense", "JVC", "LG", "Optoma", "Philips", "Reflekta", "Samsung", "Sony", "ViewSonic", "XGIMI", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Acer", "Anker", "BenQ", "Epson", "Hisense", "JVC", "LG", "Optoma", "Philips", "Reflekta", "Samsung", "Sony", "ViewSonic", "XGIMI", "eintragen", "inexistent"],
+      "prompt": "Wähle den Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 14,
+      "nonExistEntryNumber": 15
+    },
+    "noteExpand46": {
+      "dependsOnAllLabels": ["Peripherie-Gerät", "USV"],
+      "label": ["ABB", "AEG", "APC", "BlueWalker", "Centiel", "CyberPower", "Eaton", "Effekta", "Phoenix Contact", "Puls", "Riello", "Siemens", "Socomec", "Vertiv", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["ABB", "AEG", "APC", "BlueWalker", "Centiel", "CyberPower", "Eaton", "Effekta", "Phoenix Contact", "Puls", "Riello", "Siemens", "Socomec", "Vertiv", "eintragen", "inexistent"],
+      "prompt": "Wähle den Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 14,
+      "nonExistEntryNumber": 15
+    },
+    "noteExpand47": {
+      "dependsOnAllLabels": ["Peripherie-Gerät", "Webcam"],
+      "label": ["Anker", "Asus", "Aukey", "Dell", "DJI", "Elgato", "Emeet", "HAMA", "HP", "Jabra", "Kensington", "Lenovo", "Logitec", "Microsoft", "OBSBot", "Poly", "Razer", "Ugreen", "Yealink", "Hersteller eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Anker", "Asus", "Aukey", "Dell", "DJI", "Elgato", "Emeet", "HAMA", "HP", "Jabra", "Kensington", "Lenovo", "Logitec", "Microsoft", "OBSBot", "Poly", "Razer", "Ugreen", "Yealink", "eintragen", "inexistent"],
+      "prompt": "Wähle den Hersteller",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller",
+      "manualEntryNumber": 19,
+      "nonExistEntryNumber": 20
+    },
+    "noteExpand48": {
+      "dependsOnAllLabels": ["Cloud-Instanz", "Authentifizierung"],
+      "label": ["Amazon Web Services", "Auth0", "Clerk", "Cloudflare", "Firebase", "Google", "Microsoft", "Okta", "OneLogin", "SwissID", "Anbieter eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Amazon Web Services", "Auth0", "Clerk", "Cloudflare", "Firebase", "Google", "Microsoft", "Okta", "OneLogin", "SwissID", "eintragen", "inexistent"],
+      "prompt": "Wähle den Anbieter",
+      "input": "Trage den Anbieter ein (Pflichtfeld)",
+      "printValue": "Anbieter",
+      "manualEntryNumber": 10,
+      "nonExistEntryNumber": 11
+    },
+    "noteExpand49": {
+      "dependsOnAllLabels": ["Cloud-Instanz", "Container"],
+      "label": ["Amazon Web Services", "Digital Ocean", "Exoscale", "Google", "Hetzner", "Infomaniak", "IONOS", "Microsoft", "OVH", "Anbieter eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Amazon Web Services", "Digital Ocean", "Exoscale", "Google", "Hetzner", "Infomaniak", "IONOS", "Microsoft", "OVH", "eintragen", "inexistent"],
+      "prompt": "Wähle den Anbieter",
+      "input": "Trage den Anbieter ein (Pflichtfeld)",
+      "printValue": "Anbieter",
+      "manualEntryNumber": 9,
+      "nonExistEntryNumber": 10
+    },
+    "noteExpand50": {
+      "dependsOnAllLabels": ["Cloud-Instanz", "DNS"],
+      "label": ["Amazon Web Services", "Cloudflare", "Cyon", "Digital Ocean", "Exoscale", "GoDaddy", "Google", "Green", "Hetzner", "Hostpoint", "Infomaniak", "IONOS", "Metanet", "Microsoft", "Netcup", "Novatrend", "OVH", "Strato", "World4You", "Anbieter eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Amazon Web Services", "Cloudflare", "Cyon", "Digital Ocean", "Exoscale", "GoDaddy", "Google", "Green", "Hetzner", "Hostpoint", "Infomaniak", "IONOS", "Metanet", "Microsoft", "Netcup", "Novatrend", "OVH", "Strato", "World4You", "eintragen", "inexistent"],
+      "prompt": "Wähle den Anbieter",
+      "input": "Trage den Anbieter ein (Pflichtfeld)",
+      "printValue": "Anbieter",
+      "manualEntryNumber": 19,
+      "nonExistEntryNumber": 20
+    },
+    "noteExpand51": {
+      "dependsOnAllLabels": ["Cloud-Instanz", "Databases"],
+      "label": ["Aiven", "Amazon Web Services", "Cloudflare", "Digital Ocean", "Exoscale", "Firebase", "Google", "Hetzner", "Infomaniak", "IONOS", "Microsoft", "OVH", "Anbieter eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Aiven", "Amazon Web Services", "Cloudflare", "Digital Ocean", "Exoscale", "Firebase", "Google", "Hetzner", "Infomaniak", "IONOS", "Microsoft", "OVH", "eintragen", "inexistent"],
+      "prompt": "Wähle den Anbieter",
+      "input": "Trage den Anbieter ein (Pflichtfeld)",
+      "printValue": "Anbieter",
+      "manualEntryNumber": 12,
+      "nonExistEntryNumber": 13
+    },
+    "noteExpand52": {
+      "dependsOnAllLabels": ["Cloud-Instanz", "E-Mail"],
+      "label": ["Amazon Web Services", "Cyon", "GoDaddy", "Google", "Green", "Hostpoint", "Infomaniak", "IONOS", "Metanet", "Microsoft", "Netcup", "Novatrend", "OVH", "Proton", "Strato", "World4You", "Anbieter eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Amazon Web Services", "Cyon", "GoDaddy", "Google", "Green", "Hostpoint", "Infomaniak", "IONOS", "Metanet", "Microsoft", "Netcup", "Novatrend", "OVH", "Proton", "Strato", "World4You", "eintragen", "inexistent"],
+      "prompt": "Wähle den Anbieter",
+      "input": "Trage den Anbieter ein (Pflichtfeld)",
+      "printValue": "Anbieter",
+      "manualEntryNumber": 16,
+      "nonExistEntryNumber": 17
+    },
+    "noteExpand53": {
+      "dependsOnAllLabels": ["Cloud-Instanz", "Load-Balancer"],
+      "label": ["Amazon Web Services", "Citrix NetScaler", "Cloudflare", "Digital Ocean", "Exoscale", "F5", "Google", "Hetzner", "Infomaniak", "IONOS", "Microsoft", "Netcup", "OVH", "Anbieter eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Amazon Web Services", "Citrix NetScaler", "Cloudflare", "Digital Ocean", "Exoscale", "F5", "Google", "Hetzner", "Infomaniak", "IONOS", "Microsoft", "Netcup", "OVH", "eintragen", "inexistent"],
+      "prompt": "Wähle den Anbieter",
+      "input": "Trage den Anbieter ein (Pflichtfeld)",
+      "printValue": "Anbieter",
+      "manualEntryNumber": 13,
+      "nonExistEntryNumber": 14
+    },
+    "noteExpand54": {
+      "dependsOnAllLabels": ["Cloud-Instanz", "Speicher-System"],
+      "label": ["Amazon Web Services", "Cloudflare", "Digital Ocean", "Exoscale", "Firebase", "Google", "Green", "Hetzner", "Infomaniak", "IONOS", "Microsoft", "Netcup", "OVH", "Proton", "Strato", "Wasabi", "Anbieter eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Amazon Web Services", "Cloudflare", "Digital Ocean", "Exoscale", "Firebase", "Google", "Green", "Hetzner", "Infomaniak", "IONOS", "Microsoft", "Netcup", "OVH", "Proton", "Strato", "Wasabi", "eintragen", "inexistent"],
+      "prompt": "Wähle den Anbieter",
+      "input": "Trage den Anbieter ein (Pflichtfeld)",
+      "printValue": "Anbieter",
+      "manualEntryNumber": 16,
+      "nonExistEntryNumber": 17
+    },
+    "noteExpand55": {
+      "dependsOnAllLabels": ["Cloud-Instanz", "Virtueller-Server"],
+      "label": ["Amazon Web Services", "Digital Ocean", "Exoscale", "GoDaddy", "Google", "Green", "Hetzner", "Hostpoint", "Infomaniak", "IONOS", "Metanet", "Microsoft", "Netcup", "Novatrend", "OVH", "Strato", "World4You", "Anbieter eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Amazon Web Services", "Digital Ocean", "Exoscale", "GoDaddy", "Google", "Green", "Hetzner", "Hostpoint", "Infomaniak", "IONOS", "Metanet", "Microsoft", "Netcup", "Novatrend", "OVH", "Strato", "World4You", "eintragen", "inexistent"],
+      "prompt": "Wähle den Anbieter",
+      "input": "Trage den Anbieter ein (Pflichtfeld)",
+      "printValue": "Anbieter",
+      "manualEntryNumber": 17,
+      "nonExistEntryNumber": 18
+    },
+    "noteExpand56": {
+      "dependsOnAllLabels": ["Cloud-Instanz", "Webhosting"],
+      "label": ["Amazon Web Services", "Cloudflare", "Cyon", "Firebase", "GoDaddy", "Google", "Green", "Hetzner", "Hostpoint", "Infomaniak", "IONOS", "Metanet", "Microsoft", "Netcup", "Novatrend", "OVH", "Raidboxes", "Strato", "World4You", "Anbieter eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Amazon Web Services", "Cloudflare", "Cyon", "Firebase", "GoDaddy", "Google", "Green", "Hetzner", "Hostpoint", "Infomaniak", "IONOS", "Metanet", "Microsoft", "Netcup", "Novatrend", "OVH", "Raidboxes", "Strato", "World4You", "eintragen", "inexistent"],
+      "prompt": "Wähle den Anbieter",
+      "input": "Trage den Anbieter ein (Pflichtfeld)",
+      "printValue": "Anbieter",
+      "manualEntryNumber": 19,
+      "nonExistEntryNumber": 20
+    },
+    "noteExpand57": {
+      "dependsOnAllLabels": ["Cloud-Instanz", "Zahlungs-Service"],
+      "label": ["Adyen", "Apple Pay", "Braintree", "CembraPay", "Datatrans", "Google Pay", "Klarna", "Mollie", "PayPal", "Payrexx", "PostFinance", "Powerpay", "Saferpay (Worldline)", "Square", "Stripe", "SumUp", "Twint", "Wallee", "Anbieter eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Adyen", "Apple Pay", "Braintree", "CembraPay", "Datatrans", "Google Pay", "Klarna", "Mollie", "PayPal", "Payrexx", "PostFinance", "Powerpay", "Saferpay (Worldline)", "Square", "Stripe", "SumUp", "Twint", "Wallee", "eintragen", "inexistent"],
+      "prompt": "Wähle ein Anbieter",
+      "input": "Trage ein Anbieter ein (Pflichtfeld)",
+      "printValue": "Anbieter",
+      "manualEntryNumber": 18,
+      "nonExistEntryNumber": 19
+    },
+    "noteExpand58": {
+      "dependsOnAllLabels": "Cloud-Instanz",
+      "label": ["Account Name eintragen", "Account Name unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["eintragen", "unbekannt", "inexistent"],
+      "prompt": "Auswahl Account Name",
+      "input": "Trage den Account Namen ein (Pflichtfeld)",
+      "printValue": "Account Name / ID",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 1,
+      "nonExistEntryNumber": 2,
+      "selection0": {
+        "always": {
+          "label": ["Account ID eintragen", "Account ID unbekannt", "Kein Notiz-Eintrag"],
+          "value": ["eintragen", "unbekannt", "inexistent"],
+          "prompt": "Auswahl Account ID",
+          "input": "Trage die Account ID ein (Pflichtfeld)",
+          "printValue": "Account Name / ID",
+          "manualEntryNumber": 0,
+          "unknownEntryNumber": 1,
+          "nonExistEntryNumber": 2
+        }
+      }
+    },
+    "noteExpand59": {
+      "dependsOnAllLabels": "Cloud-Instanz",
+      "label": ["Asien-Pazifik (APAC)", "Europa (EMEA)", "Naher Osten & Afrika", "Nord- & Südamerika (AMER)"],
+      "value": ["Asien-Pazifik (APAC)", "Europa (EMEA)", "Naher Osten & Afrika", "Nord- & Südamerika (AMER)"],
+      "prompt": "Region Auswahl",
+      "input": "Trage die Region ein (Pflichtfeld)",
+      "printValue": "Region",
+      "selection0": {
+        "Asien-Pazifik (APAC)": {
+          "label": ["Japan, Tokio", "Japan, Osaka", "Südkorea, Seoul", "Südkorea, Busan", "Singapur, Singapur", "Indien, Mumbai", "Indien, Hyderabad", "Indien, Pune", "Indonesien, Jakarta", "Malaysia, Kuala Lumpur", "Thailand, Bangkok", "Hongkong, Hongkong", "Taiwan, Changhua", "China, Peking", "China, Ningxia", "China, Shanghai", "Australien, Sydney", "Australien, Melbourne", "Australien, Canberra", "Neuseeland, Auckland", "Land, Stadt eintragen", "Land, Stadt unbekannt", "Kein Notiz-Eintrag"],
+          "value": ["Japan, Tokio", "Japan, Osaka", "Südkorea, Seoul", "Südkorea, Busan", "Singapur, Singapur", "Indien, Mumbai", "Indien, Hyderabad", "Indien, Pune", "Indonesien, Jakarta", "Malaysia, Kuala Lumpur", "Thailand, Bangkok", "Hongkong, Hongkong", "Taiwan, Changhua", "China, Peking", "China, Ningxia", "China, Shanghai", "Australien, Sydney", "Australien, Melbourne", "Australien, Canberra", "Neuseeland, Auckland", "eintragen", "unbekannt", "inexistent"],
+          "prompt": "Wähle ein Land, Stadt",
+          "input": "Trage ein Land, Stadt ein (Pflichtfeld)",
+          "printValue": "Region",
+          "manualEntryNumber": 20,
+          "unknownEntryNumber": 21,
+          "nonExistEntryNumber": 22
+        },
+        "Europa (EMEA)": {
+          "label": ["Schweiz, Zürich", "Schweiz, Genf", "Deutschland, Frankfurt", "Deutschland, Berlin", "Österreich, Wien", "Niederlande, Amsterdam", "Belgien, St. Ghislain", "Frankreich, Paris", "Frankreich, Marseille", "Großbritannien, London", "Großbritannien, Manchester", "Irland, Dublin", "Italien, Mailand", "Italien, Turin", "Spanien, Madrid", "Spanien, Aragón", "Schweden, Stockholm", "Schweden, Gävle", "Norwegen, Oslo", "Finnland, Hamina", "Polen, Warschau", "Land, Stadt eintragen", "Land, Stadt unbekannt", "Kein Notiz-Eintrag"],
+          "value": ["Schweiz, Zürich", "Schweiz, Genf", "Deutschland, Frankfurt", "Deutschland, Berlin", "Österreich, Wien", "Niederlande, Amsterdam", "Belgien, St. Ghislain", "Frankreich, Paris", "Frankreich, Marseille", "Großbritannien, London", "Großbritannien, Manchester", "Irland, Dublin", "Italien, Mailand", "Italien, Turin", "Spanien, Madrid", "Spanien, Aragón", "Schweden, Stockholm", "Schweden, Gävle", "Norwegen, Oslo", "Finnland, Hamina", "Polen, Warschau", "eintragen", "unbekannt", "inexistent"],
+          "prompt": "Wähle ein Land, Stadt",
+          "input": "Trage ein Land, Stadt ein (Pflichtfeld)",
+          "printValue": "Region",
+          "manualEntryNumber": 21,
+          "unknownEntryNumber": 22,
+          "nonExistEntryNumber": 23
+        },
+        "Naher Osten & Afrika": {
+          "label": ["Vereinigte Arabische Emirate, Dubai", "Vereinigte Arabische Emirate, Abu Dhabi", "Saudi-Arabien, Riad", "Saudi-Arabien, Dammam", "Katar, Doha", "Bahrain, Manama", "Israel, Tel Aviv", "Südafrika, Johannesburg", "Südafrika, Kapstadt", "Land, Stadt eintragen", "Land, Stadt unbekannt", "Kein Notiz-Eintrag"],
+          "value": ["Vereinigte Arabische Emirate, Dubai", "Vereinigte Arabische Emirate, Abu Dhabi", "Saudi-Arabien, Riad", "Saudi-Arabien, Dammam", "Katar, Doha", "Bahrain, Manama", "Israel, Tel Aviv", "Südafrika, Johannesburg", "Südafrika, Kapstadt", "eintragen", "unbekannt", "inexistent"],
+          "prompt": "Wähle ein Land, Stadt",
+          "input": "Trage ein Land, Stadt ein (Pflichtfeld)",
+          "printValue": "Region",
+          "manualEntryNumber": 9,
+          "unknownEntryNumber": 10,
+          "nonExistEntryNumber": 11
+        },
+        "Nord- & Südamerika (AMER)": {
+          "label": ["USA, North Virginia (Ashburn)", "USA, Ohio (Columbus)", "USA, Oregon (Boardman)", "USA, Nordkalifornien (San Francisco / San José)", "USA, Südkalifornien (Los Angeles)", "USA, Texas (Dallas / San Antonio)", "USA, Iowa (Council Bluffs)", "USA, South Carolina (Moncks Corner)", "USA, Illinois (Chicago)", "USA, Arizona (Phoenix)", "Kanada, Toronto", "Kanada, Montreal", "Kanada, Calgary", "Brasilien, São Paulo", "Chile, Santiago", "Mexiko, Querétaro", "Land, Stadt eintragen", "Land, Stadt unbekannt", "Kein Notiz-Eintrag"],
+          "value": ["USA, North Virginia (Ashburn)", "USA, Ohio (Columbus)", "USA, Oregon (Boardman)", "USA, Nordkalifornien (San Francisco / San José)", "USA, Südkalifornien (Los Angeles)", "USA, Texas (Dallas / San Antonio)", "USA, Iowa (Council Bluffs)", "USA, South Carolina (Moncks Corner)", "USA, Illinois (Chicago)", "USA, Arizona (Phoenix)", "Kanada, Toronto", "Kanada, Montreal", "Kanada, Calgary", "Brasilien, São Paulo", "Chile, Santiago", "Mexiko, Querétaro", "eintragen", "unbekannt", "inexistent"],
+          "prompt": "Wähle ein Land, Stadt",
+          "input": "Trage ein Land, Stadt ein (Pflichtfeld)",
+          "printValue": "Region",
+          "manualEntryNumber": 16,
+          "unknownEntryNumber": 17,
+          "nonExistEntryNumber": 18
+        }
+      }
+    },
+    "noteExpand60": {
+      "dependsOnAllLabels": "Cloud-Instanz",
+      "label": ["Variante / Modell / SKU eintragen", "Variante / Modell / SKU unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["eintragen", "unbekannt", "inexistent"],
+      "prompt": "Auswahl Variante / Modell / SKU",
+      "input": "Trage die Variante / Modell / SKU ein (Pflichtfeld)",
+      "printValue": "Variante / Modell / SKU",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 1,
+      "nonExistEntryNumber": 2,
+      "selection0": {
+        "always": {
+          "label": ["Resource ID / ARN eintragen", "Resource ID / ARN unbekannt", "Kein Notiz-Eintrag"],
+          "value": ["eintragen", "unbekannt", "inexistent"],
+          "prompt": "Wähle die Resource ID / ARN",
+          "input": "Trage die Resource ID / ARN ein (Pflichtfeld)",
+          "printValue": "Resource ID / ARN",
+          "manualEntryNumber": 0,
+          "unknownEntryNumber": 1,
+          "nonExistEntryNumber": 2
+        }
+      }
+    },
+    "noteExpand61": {
+      "dependsOnAllLabels": "Cloud-Instanz",
+      "label": ["Compute Optimized (Rechenoptimiert)", "General Purpose (Allzweck)", "GPU / Accelerated Computing (Grafik- & KI-optimiert)", "Memory Optimized (Speicheroptimiert)", "Storage Optimized (Speicherplatz- & I/O-optimiert)"],
+      "value": ["Compute Optimized (Rechenoptimiert)", "General Purpose (Allzweck)", "GPU / Accelerated Computing (Grafik- & KI-optimiert)", "Memory Optimized (Speicheroptimiert)", "Storage Optimized (Speicherplatz- & I/O-optimiert)"],
+      "prompt": "Auswahl Optimierung",
+      "input": "Trage die Optimierung ein (Pflichtfeld)",
+      "printValue": "Optimierung"
+    },
+    "noteExpand62": {
+      "label": ["Abhängiges System / Host / Uplink eintragen", "Keine Abhängigkeiten", "Abhängigkeiten unbekannt"],
+      "value": ["eintragen", "inexistent", "unbekannt"],
+      "prompt": "Technische Abhängigkeit (Switch, Router, Hypervisor-Host, Internet)",
+      "input": "Trage ein übergeordnetes System oder Hostnamen ein",
+      "printValue": "Dependencies",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 2,
+      "nonExistEntryNumber": 1,
+      "multipleManual": true
+    }
+  },
+  "sampleContentPool": {
+    "sampleContent0": {
+      "value": "%%Hier können ausführliche Informationen zum Equipment und deren Konfigurationen eingetragen werden.%%\n\n"
+    },
+    "sampleContent1": {
+      "value": "%%**Allgemeine Daten zum Equipment**%%\n%%Allgemeine Daten zum Equipment behandelt Themen wie:%%\n%%*Name/Bezeichnung, eindeutige ID, Version, Status (Entwurf, Freigegeben), Kategorie/Typ, Zugehörige Produktgruppe oder Modul, Gültigkeits- bzw. Verfügbarkeit Zeitraum*%%\n\n"
+    },
+    "sampleContent2": {
+      "value": "%%**Zweck und Nutzen:**%%\n%%Zweck und Nutzen behandelt Themen wie:%%\n%%*Kurzbeschreibung des Zwecks, Hauptnutzer und Anwendungsfall(n), Nutzen, Vorteile, Abnahme- oder Erfolgskriterien*%%\n\n"
+    },
+    "sampleContent3": {
+      "value": "%%**Funktionsumfang:**%%\n%%Funktionsumfang behandelt Themen wie:%%\n%%*Hauptfunktionen und Teilfunktionen (aufgelistet), Arbeitsabläufe/User Journeys, Eingaben, Verarbeitung, Ausgaben*%%\n\n"
+    },
+    "sampleContent4": {
+      "value": "%%**Abhängigkeiten und Schnittstellen:**%%\n%%Abhängigkeiten und Schnittstellen behandelt Themen wie:%%\n%%*Technische Abhängigkeiten, Plattformen, Systeme, APIs, Integrationen, Datenformate, Authentifizierung, Externe Lieferanten oder Dienste*%%\n\n"
+    },
+    "sampleContent5": {
+      "value": "%%Daten und Informationen:%%\n%%Daten und Informationen behandelt Themen wie:%%\n%%Datenarten/Kategorien, Schlüsselentitäten, Beziehungen, Speicherort, Datenhoheit, Datenschutzanforderungen, Datenfluss-Diagramm oder grobe Datenmodell-Übersicht (falls relevant)%%\n\n"
+    },
+    "sampleContent6": {
+      "value": "%%Benutzeroberfläche und UX (falls relevant):%%\n%%Benutzeroberfläche und UX (falls relevant) behandelt Themen wie:%%\n%%Screenshots oder Mockups, Terminologie, Barrierefreiheit, Konfigurierbare Einstellungen, Personalisierung%%\n\n"
+    },
+    "sampleContent7": {
+      "value": "%%Hinweise zur Anwendung:%%\n%%Passe Details an Kanal, Zielgruppe und Rechtsrahmen an. Prüfe Datenschutz und Quellenverifikation. Halte die Beschreibung konsistent, klar und objektiv.%%\n"
+    }
+  }
+}
