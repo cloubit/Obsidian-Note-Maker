@@ -14,6 +14,9 @@ const hasOwn = (obj, key) => Object.prototype.hasOwnProperty.call(obj || {}, key
 const entriesWithPrefix = (obj, prefix) => Object.keys(obj || {})
   .filter((key) => key.startsWith(prefix) && hasOwn(obj, key))
   .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+const poolKeysWithPrefix = (obj, prefix) => entriesWithPrefix(obj, prefix)
+  .filter((key) => key === prefix || /^\d+$/.test(key.slice(prefix.length)));
+
 const asText = (value) => value == null ? "" : String(value).trim();
 const indexedValue = (values, index) => Number.isInteger(index) ? (values?.[index] ?? null) : null;
 const mdCell = (value) => asText(value).replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
@@ -70,11 +73,98 @@ async function chooseRequired(pool, debugName = "Unbekannter Knoten") {
     throw new Error(`Ungültige Auswahlkonfiguration (${debugName}): Pool-Objekt fehlt.`);
   }
 
+  // NEU: Direkte Auswahl aus bestehenden Vault-Notizen
+  if (pool.vaultLookup === true) {
+    const rawQuery = pool.vaultLookupQuery ?? pool.vaultLookupRange;
+    const queries = Array.isArray(rawQuery)
+      ? rawQuery.map((q) => asText(q)).filter(Boolean)
+      : [asText(rawQuery)].filter(Boolean);
+
+    const matchesSingleQuery = (f, queryFilter) => {
+      const cache = app.metadataCache.getFileCache(f);
+      if (!cache) return false;
+
+      const fm = cache.frontmatter || {};
+      const inlineTags = (cache.tags || []).map((t) => t.tag.toLowerCase());
+
+      // Fall A: Gezieltes Frontmatter-Feld wie "Geräte-Kategorie:" oder "Bereich: Infrastruktur"
+      if (queryFilter.includes(":")) {
+        const [rawKey, ...rest] = queryFilter.split(":");
+        const key = rawKey.trim();
+        const expectedVal = rest.join(":").trim().toLowerCase();
+
+        const actualKey = Object.keys(fm).find(
+          (k) => k.toLowerCase() === key.toLowerCase()
+        );
+        if (!actualKey) return false;
+
+        const valStr = Array.isArray(fm[actualKey])
+          ? fm[actualKey].join(" ")
+          : String(fm[actualKey] ?? "");
+
+        return valStr.replace(/[\[\]]/g, "").toLowerCase().includes(expectedVal);
+      }
+
+      // Fall B: Allgemeiner Suchbegriff in Frontmatter & Tags
+      const target = queryFilter.replace(/^#/, "").toLowerCase();
+      const fmText = JSON.stringify(fm).toLowerCase();
+      const hasInlineTag = inlineTags.some((t) => t.replace(/^#/, "").includes(target));
+
+      return fmText.includes(target) || hasInlineTag;
+    };
+
+    const matchingFiles = app.vault
+      .getMarkdownFiles()
+      .filter((f) => {
+        if (queries.length === 0) return true;
+        // ODER-Verknüpfung: Mindestens eine Query aus dem Array muss zutreffen
+        return queries.some((q) => matchesSingleQuery(f, q));
+      })
+      .map((f) => f.basename)
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+    const labels = [...matchingFiles, "✏️ Neuen Namen manuell eintragen"];
+    const values = [...matchingFiles, "__MANUAL__"];
+
+    if (pool.multipleManual === true) {
+      const selectedList = [];
+      while (true) {
+        const currentLabels = selectedList.length > 0 ? ["✅ Auswahl abschließen", ...labels] : labels;
+        const currentValues = selectedList.length > 0 ? ["__DONE__", ...values] : values;
+
+        const choice = await tp.system.suggester(
+          currentLabels,
+          currentValues,
+          false,
+          `${pool.prompt} (${selectedList.length} gewählt)`
+        );
+        if (choice === null || choice === undefined) {
+          throw new Error("Notizerstellung durch den Benutzer abgebrochen.");
+        }
+        if (choice === "__DONE__") break;
+        if (choice === "__MANUAL__") {
+          selectedList.push(await askRequired(pool.input));
+        } else if (!selectedList.includes(choice)) {
+          selectedList.push(choice);
+        }
+      }
+      return selectedList;
+    }
+
+    const singleChoice = await tp.system.suggester(pool.label || labels, pool.value || values, false, pool.prompt);
+    if (singleChoice === null || singleChoice === undefined) {
+      throw new Error("Notizerstellung durch den Benutzer abgebrochen.");
+    }
+    if (singleChoice === "__MANUAL__") {
+      return await askRequired(pool.input);
+    }
+    return asText(singleChoice);
+  }
+
   // 1. Fester Einzelwert (z. B. "value": "Arbeitsplatz auf A" ohne label-Array)
   if (typeof pool.value === "string" && !Array.isArray(pool.label)) {
     return asText(pool.value);
   }
-
   // 2. Mehrere feste Einzelwerte ohne label-Array (optional, falls "value": ["Tag1", "Tag2"])
   if (Array.isArray(pool.value) && !Array.isArray(pool.label)) {
     return pool.value.map((v) => asText(v));
@@ -87,20 +177,64 @@ async function chooseRequired(pool, debugName = "Unbekannter Knoten") {
     );
   }
 
-  const selected = await tp.system.suggester(pool.label, pool.value, false, pool.prompt);
-  if (selected === null || selected === undefined) {
+  const manualIdx = typeof pool.manualEntryNumber === "number" ? pool.manualEntryNumber : -1;
+  const unknownIdx = typeof pool.unknownEntryNumber === "number" ? pool.unknownEntryNumber : -1;
+  const nonExistIdx = typeof pool.nonExistEntryNumber === "number" ? pool.nonExistEntryNumber : -1;
+
+  // NEU: Mehrfachauswahl aus Liste UND manueller Eingabe kombiniert (bei multipleManual: true)
+  if (pool.multipleManual === true) {
+    const selectedList = [];
+    const indices = pool.value.map((_, i) => i);
+
+    while (true) {
+      const currentLabels =
+        selectedList.length > 0 ? ["✅ Auswahl abschließen", ...pool.label] : pool.label;
+      const currentIndices =
+        selectedList.length > 0 ? ["__DONE__", ...indices] : indices;
+
+      const chosenIdx = await tp.system.suggester(
+        currentLabels,
+        currentIndices,
+        false,
+        `${pool.prompt} (${selectedList.length} gewählt)`
+      );
+
+      if (chosenIdx === null || chosenIdx === undefined) {
+        throw new Error("Notizerstellung durch den Benutzer abgebrochen.");
+      }
+      if (chosenIdx === "__DONE__") break;
+
+      // "unbekannt" oder "inexistent" beendet sofort und gibt den Sonderwert zurück
+      if (chosenIdx === unknownIdx || chosenIdx === nonExistIdx) {
+        return asText(pool.value[chosenIdx]);
+      }
+
+      // Manuelle Eingabe eines weiteren Namens
+      if (chosenIdx === manualIdx) {
+        const manualName = await askRequired(pool.input);
+        if (!selectedList.includes(manualName)) selectedList.push(manualName);
+        continue;
+      }
+
+      // Vordefinierter Eintrag aus der Liste (z. B. "Jon Doe")
+      const chosenVal = asText(pool.value[chosenIdx]);
+      if (!selectedList.includes(chosenVal)) {
+        selectedList.push(chosenVal);
+      }
+    }
+
+    return selectedList;
+  }
+
+  // Einzelauswahl (wenn multipleManual nicht gesetzt ist)
+  const idx = await tp.system.suggester(pool.label, pool.value.map((_, i) => i), false, pool.prompt);
+  if (idx === null || idx === undefined) {
     throw new Error("Notizerstellung durch den Benutzer abgebrochen.");
   }
-
-  // Manuelle Texteingabe: Mehrfacheingabe NUR, wenn "multipleManual": true gesetzt ist
-  if (selected === pool.value[pool.manualEntryNumber]) {
-    if (pool.multipleManual === true) {
-      return await askList(pool.input, pool.input1, true);
-    }
+  if (idx === manualIdx) {
     return await askRequired(pool.input);
   }
-
-  return asText(selected);
+  return asText(pool.value[idx]);
 }
 
 function buildRecord(config, value, extra = {}) {
@@ -114,12 +248,22 @@ function buildRecord(config, value, extra = {}) {
   };
 }
 
-function pushChosenRecords(records, config, chosen, extra = {}) {
+function pushChosenRecords(records, config, chosen, extra = {}, contextRecords = []) {
   const values = Array.isArray(chosen) ? chosen : [chosen];
+  const liveContext = typeof buildContext === "function" ? buildContext() : contextRecords;
+  const activeContext = [...liveContext, ...records];
+
+  let firstResolved = null;
+
   for (const val of values) {
-    records.push(buildRecord(config, val, extra));
+    const resolvedValues = resolveDynamicValues(val, activeContext);
+    for (const resolvedVal of resolvedValues) {
+      if (firstResolved === null) firstResolved = resolvedVal;
+      records.push(buildRecord(config, resolvedVal, extra));
+    }
   }
-  return values[0];
+
+  return firstResolved ?? values[0];
 }
 
 // Ermittelt zu den gewählten Values auch die zugehörigen Labels aus dem Pool-Objekt
@@ -142,16 +286,50 @@ function extractChosenLabels(pool, chosen) {
 // Prüft, ob ein Knoten aktiv ist und auf dependsOnLabel / dependsOnAllLabels passt
 function matchesDependency(node, contextRecords, currentRecords) {
   if (!node || !isActive(node)) return false;
-  if (!node.dependsOnLabel && !node.dependsOnAllLabels) return true;
+
+  if (
+    !node.dependsOnLabel &&
+    !node.dependsOnAllLabels &&
+    !node.excludeLabels &&
+    !node.excludeAllLabels
+  ) {
+    return true;
+  }
 
   const allRecords = [...contextRecords, ...currentRecords];
 
-  const hasMatch = (target) =>
-    allRecords.some((rec) => {
+  const hasMatch = (target) => {
+    const cleanTarget = asText(target).toLowerCase();
+    return allRecords.some((rec) => {
       const labels = Array.isArray(rec.chosenLabel) ? rec.chosenLabel : [rec.chosenLabel];
-      return labels.includes(target) || rec.value === target;
+      const values = Array.isArray(rec.value) ? rec.value : [rec.value];
+      return [...labels, ...values].some(
+        (item) => asText(item).toLowerCase() === cleanTarget
+      );
     });
+  };
 
+  // 0a. AUSSCHLUSS ODER-Prüfung (sobald EINES aus excludeLabels zutrifft -> überspringen)
+  if (node.excludeLabels) {
+    const blockedAny = Array.isArray(node.excludeLabels)
+      ? node.excludeLabels
+      : [node.excludeLabels];
+
+    if (blockedAny.some((target) => hasMatch(target))) {
+      return false;
+    }
+  }
+
+  // 0b. AUSSCHLUSS UND-Prüfung (nur wenn ALLE aus excludeAllLabels zutreffen -> überspringen)
+  if (node.excludeAllLabels) {
+    const blockedAll = Array.isArray(node.excludeAllLabels)
+      ? node.excludeAllLabels
+      : [node.excludeAllLabels];
+
+    if (blockedAll.every((target) => hasMatch(target))) {
+      return false;
+    }
+  }
   // 1. ODER-Prüfung (mindestens eines aus dependsOnLabel muss zutreffen)
   if (node.dependsOnLabel) {
     const allowedAny = Array.isArray(node.dependsOnLabel)
@@ -177,10 +355,7 @@ function matchesDependency(node, contextRecords, currentRecords) {
   return true;
 }
 
-// Findet ALLE passenden Unterzweige:
-// - Exakte Treffer & kommagetrennte Listen
-// - "always": Wird IMMER zusätzlich ausgeführt (außer bei inexistent/unbekannt)
-// - "*": Fallback nur, wenn kein spezifischer Treffer gefunden wurde
+// Findet ALLE passenden Unterzweige
 function resolveBranch(branchMap, chosenValue) {
   if (!branchMap || !isActive(branchMap) || !chosenValue) return null;
 
@@ -190,7 +365,6 @@ function resolveBranch(branchMap, chosenValue) {
 
   const matchedBranches = [];
 
-  // 1. Spezifische Treffer (exakt oder kommagetrennte Liste)
   for (const [key, config] of Object.entries(branchMap)) {
     if (key === "active" || key === "*" || key === "always") continue;
 
@@ -204,7 +378,6 @@ function resolveBranch(branchMap, chosenValue) {
     }
   }
 
-  // 2. Fallback "*", NUR wenn kein spezifischer Treffer gefunden wurde
   if (matchedBranches.length === 0 && branchMap["*"] !== undefined) {
     const fallback = branchMap["*"];
     if (Array.isArray(fallback)) {
@@ -214,7 +387,6 @@ function resolveBranch(branchMap, chosenValue) {
     }
   }
 
-  // 3. "always": Wird IMMER ausgeführt (egal ob spezifischer Treffer oder "*")
   if (branchMap["always"] !== undefined) {
     const alwaysBlock = branchMap["always"];
     if (Array.isArray(alwaysBlock)) {
@@ -227,7 +399,6 @@ function resolveBranch(branchMap, chosenValue) {
   return matchedBranches.length > 0 ? matchedBranches : null;
 }
 
-// Sucht auf einem Knoten den ersten Schlüssel, der mit "selection" beginnt (z. B. selection, selection0, selection1, ...)
 function getSelectionBranch(node) {
   if (!node || typeof node !== "object") return null;
   const selKeys = Object.keys(node)
@@ -236,21 +407,20 @@ function getSelectionBranch(node) {
   return selKeys.length > 0 ? node[selKeys[0]] : null;
 }
 
-// Prüft, ob ein Knoten selbst ein auswählbares Element ist (hat label/value-Arrays oder festen value-Wert)
 function isSelectableNode(node) {
   if (!node || typeof node !== "object") return false;
   return (
+    node.vaultLookup === true ||
     (Array.isArray(node.label) && Array.isArray(node.value)) ||
     typeof node.value === "string" ||
     (Array.isArray(node.value) && !Array.isArray(node.label))
   );
 }
 
-// Rekursive Verarbeitung eines einzelnen Knotens über beliebig viele Ebenen (selection0 -> selection1 -> selection2 ...)
+// Rekursive Verarbeitung eines einzelnen Knotens über beliebig viele Ebenen
 async function processNode(node, debugPath, records, state, allowExpansion = false, contextRecords = []) {
   if (!matchesDependency(node, contextRecords, records)) return;
 
-  // Fall A: Der Knoten ist eine direkte Abfrage oder ein fester Wert
   if (isSelectableNode(node)) {
     const chosen = await chooseRequired(node, debugPath);
     const extra = {
@@ -262,26 +432,93 @@ async function processNode(node, debugPath, records, state, allowExpansion = fal
     }
     const primaryValue = pushChosenRecords(records, node, chosen, extra);
 
-    // Prüfen, ob darunter ein weiterer selection<N>-Block hängt
-    const branchMap = getSelectionBranch(node);
-    const matchedBranches = resolveBranch(branchMap, primaryValue);
-    if (!matchedBranches) return;
+    const chosenValues = (Array.isArray(chosen) ? chosen : [chosen])
+      .map((v) => asText(v))
+      .filter(Boolean);
+    if (chosenValues.length === 0 && primaryValue) {
+      chosenValues.push(asText(primaryValue));
+    }
 
-    for (let i = 0; i < matchedBranches.length; i++) {
-      await processNode(
-        matchedBranches[i],
-        `${debugPath}.selection[${i}]`,
-        records,
-        state,
-        allowExpansion,
-        contextRecords
-      );
+    const selectionKeys = Object.keys(node)
+      .filter((k) => /^selection\d*$/.test(k))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+    for (const selKey of selectionKeys) {
+      const branchMap = node[selKey];
+      if (!branchMap || typeof branchMap !== "object") continue;
+
+      const branchesToRun = [];
+      const seenBranches = new Set();
+
+      for (const val of chosenValues) {
+        const matched = resolveBranch(branchMap, val);
+        if (Array.isArray(matched)) {
+          for (const branchNode of matched) {
+            if (branchNode && !seenBranches.has(branchNode)) {
+              seenBranches.add(branchNode);
+              branchesToRun.push(branchNode);
+            }
+          }
+        }
+      }
+
+      for (let i = 0; i < branchesToRun.length; i++) {
+        const branch = branchesToRun[i];
+
+        if (branch.perItem === true && chosenValues.length > 0) {
+          for (const singleItem of chosenValues) {
+            if (singleItem === "unbekannt" || singleItem === "inexistent") continue;
+
+            const beforeCount = records.length;
+            const itemBranch = JSON.parse(
+              JSON.stringify(branch).replace(/\{\{item\}\}/g, singleItem)
+            );
+            await processNode(
+              itemBranch,
+              `${debugPath}.${selKey}[${i}](${singleItem})`,
+              records,
+              state,
+              allowExpansion,
+              contextRecords
+            );
+
+            if (branch.combineWithParent === true && records.length > beforeCount) {
+              const versionRec = records.pop();
+              const parentRec = records.find((r) => asText(r.value) === singleItem);
+
+              if (
+                parentRec &&
+                versionRec &&
+                shouldPrint(versionRec) &&
+                versionRec.value !== versionRec.unknown
+              ) {
+                parentRec.value = `${singleItem} ${versionRec.value}`;
+              }
+            }
+          }
+        } else {
+          await processNode(
+            branch,
+            `${debugPath}.${selKey}[${i}]`,
+            records,
+            state,
+            allowExpansion,
+            contextRecords
+          );
+        }
+      }
     }
     return;
   }
 
-  // Fall B: Der Knoten ist ein Container/Gruppe mit mehreren benannten Untereinträgen
-  const reservedKeys = new Set(["active", "dependsOnLabel", "dependsOnAllLabels", "meta"]);
+  const reservedKeys = new Set([
+    "active",
+    "dependsOnLabel",
+    "dependsOnAllLabels",
+    "excludeLabels",
+    "excludeAllLabels",
+    "meta"
+  ]);
   const childKeys = Object.keys(node)
     .filter((key) => !reservedKeys.has(key) && !/^selection\d*$/.test(key))
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
@@ -300,14 +537,79 @@ async function processNode(node, debugPath, records, state, allowExpansion = fal
     }
   }
 }
+// Alle Ziel-Arrays initialisieren
+const generalMeta = [];
+const staticMeta = [];
+const docMeta = [];
+const docTags = [];
+const expansionTables = []; // Speichert pro noteExpandPool eine eigene Tabelle
+const internalRefs = [];
+
+const buildContext = (...extraArrays) => [
+  ...(durabilityValue ? [{ value: durabilityValue, chosenLabel: [durabilityValue] }] : []),
+  ...(noteMainRange ? [{ value: noteMainRange, chosenLabel: [noteMainRange] }] : []),
+  ...staticMeta,
+  ...generalMeta,
+  ...docMeta,
+  ...docTags,
+  ...expansionTables.flatMap((t) => t.records),
+  ...internalRefs,
+  ...extraArrays.flat()
+];
 
 // Sammelt hierarchische Einträge über beliebig viele Ebenen
-async function collectHierarchicalPool(pool, rootPrefix, records, allowExpansion = false, contextRecords = []) {
-  if (!isActive(pool)) return;
+async function collectHierarchicalPool(pool, arg2, arg3, arg4, arg5) {
+  let records, allowExpansion, contextRecords;
+
+  if (typeof arg2 === "string") {
+    records = arg3;
+    allowExpansion = Boolean(arg4);
+    contextRecords = Array.isArray(arg5) ? arg5 : [];
+  } else {
+    records = arg2;
+    allowExpansion = Boolean(arg3);
+    contextRecords = Array.isArray(arg4) ? arg4 : [];
+  }
+
+  if (!isActive(pool) || !Array.isArray(records)) return;
   const state = { slotIndex: 0 };
 
-  for (const key of entriesWithPrefix(pool, rootPrefix)) {
+  const keys = Object.keys(pool)
+    .filter((key) => {
+      const val = pool[key];
+      return val && typeof val === "object" && !Array.isArray(val);
+    })
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+  for (const key of keys) {
     await processNode(pool[key], key, records, state, allowExpansion, contextRecords);
+  }
+}
+
+async function collectAllPoolsWithPrefix(jsonObj, prefix, records, allowExpansion) {
+  if (!jsonObj || typeof jsonObj !== "object") return;
+
+  for (const key of poolKeysWithPrefix(jsonObj, prefix)) {
+    await collectHierarchicalPool(jsonObj[key], records, allowExpansion, buildContext());
+  }
+}
+
+async function collectExpansionTables(jsonObj) {
+  if (!jsonObj || typeof jsonObj !== "object") return;
+
+  for (const key of poolKeysWithPrefix(jsonObj, "noteExpandPool")) {
+    const pool = jsonObj[key];
+    if (!isActive(pool)) continue;
+
+    const tableGroup = {
+      title: pool.title,
+      firstTitle: pool.tableFirstRowTitle || "Kategorie",
+      secondTitle: pool.tableSecondRowTitle || "Wert",
+      records: []
+    };
+    expansionTables.push(tableGroup);
+
+    await collectHierarchicalPool(pool, tableGroup.records, true, buildContext());
   }
 }
 
@@ -321,14 +623,6 @@ function fieldLine(label, value) {
   return `${cleanLabel}${cleanLabel.endsWith(":") ? " " : ": "}${value}\n`;
 }
 
-function appendLinks(records, selectedIndexes, contentMark) {
-  if (!Array.isArray(selectedIndexes)) return "";
-  return records
-    .filter((record) => record && selectedIndexes.includes(record.slotIndex) && shouldPrint(record) && record.value !== record.unknown)
-    .map((record) => `[[${contentMark} ${record.value}]]`)
-    .join(", ");
-}
-
 function validUrl(value) {
   try {
     const parsed = new URL(value);
@@ -338,6 +632,82 @@ function validUrl(value) {
   }
 }
 
+// Löst Platzhalter wie "{{durabilityValue}}", "{{title}}", "{{date}}" oder "{{Feldname}}" auf
+function resolveDynamicValues(rawValue, contextRecords = []) {
+  const text = asText(rawValue);
+  if (!text) return [];
+  if (!text.includes("{{")) return [rawValue];
+
+  const getScriptVar = (key) => {
+    switch (key) {
+      case "durabilityValue":
+        return typeof durabilityValue !== "undefined" ? asText(durabilityValue) : "";
+      case "noteMainRange":
+        return typeof noteMainRange !== "undefined" ? asText(noteMainRange) : "";
+      case "title":
+        return typeof title !== "undefined" ? asText(title) : "";
+      case "finalName":
+        return typeof finalName !== "undefined" ? asText(finalName) : asText(tp.file.title);
+      case "date": {
+        const fmt =
+          (typeof rangeJson !== "undefined" && rangeJson?.noteBasicMap?.dateFormat) ||
+          (typeof noteBasicMap !== "undefined" && noteBasicMap?.dateFormat) ||
+          "YYYY-MM-DD";
+        return tp.date.now(fmt);
+      }
+      case "time":
+        return tp.date.now("HH:mm");
+      case "folder":
+        return asText(tp.file.folder(false));
+      case "folderPath":
+        return asText(tp.file.folder(true));
+      case "contentMark":
+        return typeof noteBasicMap !== "undefined" ? asText(noteBasicMap.contentMark) : "";
+      case "noteSign":
+        return typeof noteSign !== "undefined" ? asText(noteSign) : "";
+      case "docIcon":
+        return typeof docIconMap !== "undefined" && isActive(docIconMap) ? asText(docIconMap.mark) : "";
+      default:
+        return null;
+    }
+  };
+
+  const lookupValues = (key) => {
+    const scriptVal = getScriptVar(key);
+    if (scriptVal !== null) {
+      return scriptVal ? [scriptVal] : [];
+    }
+
+    return contextRecords
+      .filter(
+        (ctx) =>
+          ctx &&
+          shouldPrint(ctx) &&
+          ctx.value !== ctx.unknown &&
+          (asText(ctx.printValue) === key ||
+            (Array.isArray(ctx.chosenLabel) && ctx.chosenLabel.includes(key)))
+      )
+      .map((ctx) => asText(ctx.value))
+      .filter(Boolean);
+  };
+
+  const exactMatch = text.match(/^\{\{(.+?)\}\}$/);
+  if (exactMatch) {
+    return lookupValues(exactMatch[1].trim());
+  }
+
+  let unresolved = false;
+  const replaced = text.replace(/\{\{(.+?)\}\}/g, (_, rawKey) => {
+    const matches = lookupValues(rawKey.trim());
+    if (matches.length === 0) {
+      unresolved = true;
+      return "";
+    }
+    return matches.join(", ");
+  });
+
+  return unresolved ? [] : [replaced];
+}
 async function askValidUrl(promptText) {
   while (true) {
     const rawUrl = await askRequired(promptText);
@@ -359,7 +729,6 @@ const defaultJson = await readVaultJson(joinVaultPath(templatePath, jsonPath), "
 const noteBasicMap = defaultJson.noteBasicMap || {};
 const noteDateMap = defaultJson.noteDateMap || {};
 const noteTagsMap = defaultJson.noteTagsMap || {};
-const noteSubTitleMap = defaultJson.noteSubTitleMap || {};
 const noteMainRangePool = defaultJson.noteMainRangePool;
 if (!noteMainRangePool) throw new Error("noteMainRangePool fehlt in default.json.");
 
@@ -414,11 +783,40 @@ while (!title || title.startsWith("Untitled")) {
   title = await askRequired(docTitleMap.titleFieldInsert || "Notizname eingeben");
 }
 
-const nameParts = [];
-if (isActive(docIconMap) && docIconMap.mark) nameParts.push(docIconMap.mark);
-if (isActive(durabilitySignMap) && noteSign) nameParts.push(noteSign);
-nameParts.push(title);
-await tp.file.rename(nameParts.join(space));
+const buildTargetName = (rawTitle) => {
+  const parts = [];
+  if (isActive(docIconMap) && docIconMap.mark) parts.push(docIconMap.mark);
+  if (isActive(durabilitySignMap) && noteSign) parts.push(noteSign);
+  parts.push(rawTitle);
+  return parts.join(space);
+};
+
+const currentPath = tp.file.path(true);
+let finalName = buildTargetName(title);
+
+while (true) {
+  const normalizedTarget = finalName.toLowerCase();
+
+  // Alle Markdown-Dateien im gesamten Vault auf denselben Namen prüfen (ohne Groß-/Kleinschreibung)
+  const existingFile = app.vault.getMarkdownFiles().find(
+    (file) => file.path !== currentPath && file.basename.toLowerCase() === normalizedTarget
+  );
+
+  if (!existingFile) {
+    break;
+  }
+
+  new Notice(`Notiz "${finalName}" existiert bereits im Vault (${existingFile.path}).`);
+  title = await askRequired(
+    `Notiz "${finalName}" existiert bereits unter "${existingFile.path}". Bitte anderen Namen eingeben:`,
+    title
+  );
+  finalName = buildTargetName(title);
+}
+
+if (tp.file.title !== finalName) {
+  await tp.file.rename(finalName);
+}
 
 let docTitle = "";
 if (isActive(noteTitleMap)) docTitle = await askRequired(noteTitleMap.prompt);
@@ -430,29 +828,41 @@ const aliases = isActive(noteAliasMap)
 // -----------------------------------------------------------------------------
 // Metadaten, Tags und Erweiterte Informationen (rekursiv über selection0..N)
 // -----------------------------------------------------------------------------
-const generalMeta = [];
-await collectHierarchicalPool(defaultJson.noteMetaPool, "noteMeta", generalMeta, false);
+await collectAllPoolsWithPrefix(defaultJson, "noteMetaGeneralPool", generalMeta, true);
 
-const staticMeta = [];
-const staticPool = rangeJson.noteMetaDocStaticPool;
-if (isActive(staticPool)) {
-  for (const key of entriesWithPrefix(staticPool, "noteMetaDocStatic")) {
-    const item = staticPool[key];
-    if (isActive(item)) {
-      staticMeta.push({ printValue: item.printValue || "", value: item.value, nonExist: null, unknown: null });
+// Statische Metadaten (unterstützt jetzt auch noteMetaDocStaticPool0, noteMetaDocStaticPool1, ...)
+for (const jsonSrc of [defaultJson, rangeJson]) {
+  for (const poolKey of poolKeysWithPrefix(jsonSrc, "noteMetaDocStaticPool")) {
+    const staticPool = jsonSrc[poolKey];
+    if (isActive(staticPool)) {
+      for (const key of entriesWithPrefix(staticPool, "noteMetaDocStatic")) {
+        const item = staticPool[key];
+        if (isActive(item)) {
+          for (const val of resolveDynamicValues(item.value, buildContext())) {
+            staticMeta.push({ printValue: item.printValue || "", value: val, nonExist: null, unknown: null });
+          }
+        }
+      }
     }
   }
 }
 
-const docMeta = [];
-await collectHierarchicalPool(rangeJson.noteMetaDocPool, "noteMetaDoc", docMeta, true, generalMeta);
+await collectAllPoolsWithPrefix(rangeJson, "noteMetaGeneralPool", generalMeta, true);
 
-const docTags = [];
-await collectHierarchicalPool(rangeJson.noteMetaDocTagPool, "noteMetaDocTag", docTags, false, [...generalMeta, ...docMeta]);
+// Standard- & Dokument-Metadaten
+await collectAllPoolsWithPrefix(defaultJson, "noteMetaPool", docMeta, true);
+await collectAllPoolsWithPrefix(rangeJson, "noteMetaPool", docMeta, true);
 
-const expansions = [];
-await collectHierarchicalPool(rangeJson.noteExpandPool, "noteExpand", expansions, false, [...generalMeta, ...docMeta]);
+await collectAllPoolsWithPrefix(defaultJson, "noteMetaDocPool", docMeta, true);
+await collectAllPoolsWithPrefix(rangeJson, "noteMetaDocPool", docMeta, true);
 
+// Tags
+await collectAllPoolsWithPrefix(defaultJson, "noteMetaDocTagPool", docTags, false);
+await collectAllPoolsWithPrefix(rangeJson, "noteMetaDocTagPool", docTags, false);
+
+// Erweiterte Informationen (jeder noteExpandPool0, noteExpandPool1 wird eigene Tabelle)
+await collectExpansionTables(defaultJson);
+await collectExpansionTables(rangeJson);
 // -----------------------------------------------------------------------------
 // Externe Quellen (abwechselnd Name und URL)
 // -----------------------------------------------------------------------------
@@ -474,6 +884,12 @@ if (isActive(sourcesMap)) {
 }
 
 // -----------------------------------------------------------------------------
+// Interne Verweise (unterstützt Mehrfach-Pools)
+// -----------------------------------------------------------------------------
+await collectAllPoolsWithPrefix(defaultJson, "internalReferencesPool", internalRefs, false);
+await collectAllPoolsWithPrefix(rangeJson, "internalReferencesPool", internalRefs, false);
+
+// -----------------------------------------------------------------------------
 // Kurzbeschreibung
 // -----------------------------------------------------------------------------
 const shortDescriptionMap = defaultJson.shortDescriptionMap || {};
@@ -487,6 +903,23 @@ if (isActive(shortDescriptionMap)) {
 // -----------------------------------------------------------------------------
 // Markdown-Ausgabe
 // -----------------------------------------------------------------------------
+function renderSectionTitles(obj, fallbackTitles = [], contextRecords = []) {
+  if (!obj || typeof obj !== "object") return "";
+  const raw = obj.title !== undefined ? obj.title : fallbackTitles;
+  const list = Array.isArray(raw) ? raw : [raw];
+  const lines = [];
+
+  for (const entry of list) {
+    for (const resolved of resolveDynamicValues(entry, contextRecords)) {
+      const clean = asText(resolved);
+      if (!clean) continue;
+      // Wenn bereits "#" am Anfang steht (z. B. "### Untertitel"), exakt so übernehmen; sonst "## " voranstellen
+      lines.push(/^#{1,6}\s/.test(clean) ? clean : `## ${clean}`);
+    }
+  }
+  return lines.length > 0 ? `${lines.join("\n\n")}\n\n` : "";
+}
+
 function renderYamlFields(records) {
   const grouped = new Map();
   for (const record of records) {
@@ -528,103 +961,167 @@ if (isActive(noteAliasMap) && aliases.length) {
   output += `${noteAliasMap.alias || "aliases"}:\n${aliases.map((alias) => `  - ${yamlEscape(alias)}`).join("\n")}\n`;
 }
 if (isActive(noteTagsMap)) {
-  output += `${noteTagsMap.tags || "Tags"}:\n  - ${yamlEscape(noteMainRange)}\n`;
-  for (const tag of docTags) {
-    if (shouldPrint(tag)) output += `  - ${yamlEscape(tag.value)}\n`;
-  }
+  const uniqueTags = [
+    ...new Set([
+      noteMainRange,
+      ...docTags.filter(shouldPrint).map((tag) => tag.value)
+    ].filter(Boolean))
+  ];
+  output += `${noteTagsMap.tags || "Tags"}:\n${uniqueTags.map((t) => `  - ${yamlEscape(t)}`).join("\n")}\n`;
 }
+
 output += "---\n\n";
 
 // Haupttitel
 if (isActive(noteTitleMap)) output += `# ${docTitle}\n---\n\n`;
 else if (isActive(docTitleMap)) output += `# ${title}\n---\n\n`;
 
-// Erweiterte Informationen
-const visibleExpansions = expansions.filter(shouldPrint);
+const rangeBasicMap = rangeJson.noteBasicMap || {};
+const hideEmptyTitles = Boolean(
+  rangeBasicMap.hideEmptyTitles ?? noteBasicMap.hideEmptyTitles ?? false
+);
+const renderContext = buildContext();
+
+// -----------------------------------------------------------------------------
+// 1. Erweiterte Informationen (jeder Pool mit eigenem title / Untertiteln)
+// -----------------------------------------------------------------------------
 const visibleDocExpansions = docMeta.filter((record) => record.isExpansion && shouldPrint(record));
-const allExpansions = [...visibleExpansions, ...visibleDocExpansions];
+const tablesToRender = expansionTables.map((t) => ({
+  title: t.title,
+  firstTitle: t.firstTitle,
+  secondTitle: t.secondTitle,
+  records: t.records.filter(shouldPrint)
+}));
 
-if (isActive(noteSubTitleMap)) {
-  output += `## ${noteSubTitleMap.advancedInfoTitle || "Erweiterte Informationen"}\n\n`;
+if (visibleDocExpansions.length > 0) {
+  if (tablesToRender.length > 0) {
+    tablesToRender[0].records.push(...visibleDocExpansions);
+  } else {
+    const defaultExpandPool = defaultJson.noteExpandPool || defaultJson.noteExpandPool0 || {};
+    const rangeExpandPool = rangeJson.noteExpandPool || rangeJson.noteExpandPool0 || {};
+    tablesToRender.push({
+      title: rangeExpandPool.title ?? defaultExpandPool.title,
+      firstTitle: rangeExpandPool.tableFirstRowTitle || defaultExpandPool.tableFirstRowTitle || "Kategorie",
+      secondTitle: rangeExpandPool.tableSecondRowTitle || defaultExpandPool.tableSecondRowTitle || "Wert",
+      records: visibleDocExpansions
+    });
+  }
 }
-if (allExpansions.length > 0) {
-  const pool = rangeJson.noteExpandPool || {};
-  const groupedExpansions = new Map();
 
-  for (const record of allExpansions) {
-    const key = asText(record.printValue);
-    if (!groupedExpansions.has(key)) groupedExpansions.set(key, []);
-    groupedExpansions.get(key).push(mdCell(record.value));
-  }
+for (const table of tablesToRender) {
+  const hasRecords = table.records.length > 0;
+  if (!hasRecords && hideEmptyTitles) continue;
 
-  output += `| ${pool.tableFirstRowTitle || "Kategorie"} | ${pool.tableSecondRowTitle || "Wert"} |\n|---|---|\n`;
-  for (const [category, values] of groupedExpansions.entries()) {
-    output += `| ${mdCell(category)} | ${values.join("<br>")} |\n`;
+  output += renderSectionTitles(table, [], renderContext);
+
+  if (hasRecords) {
+    const groupedExpansions = new Map();
+    for (const record of table.records) {
+      const key = asText(record.printValue);
+      if (!groupedExpansions.has(key)) groupedExpansions.set(key, []);
+      groupedExpansions.get(key).push(mdCell(record.value));
+    }
+
+    output += `| ${table.firstTitle} | ${table.secondTitle} |\n|---|---|\n`;
+    for (const [category, values] of groupedExpansions.entries()) {
+      output += `| ${mdCell(category)} | ${values.join("<br>")} |\n`;
+    }
+    output += "\n";
   }
-  output += "\n";
 }
 
-// Kurzbeschreibung
-if (isActive(shortDescriptionMap)) {
-  if (shortDescriptionMap.shortDescriptionTitle) {
-    output += `## ${shortDescriptionMap.shortDescriptionTitle}\n\n`;
-  }
+// -----------------------------------------------------------------------------
+// 2. Kurzbeschreibung (Titel direkt aus shortDescriptionMap.title)
+// -----------------------------------------------------------------------------
+const activeShortDescMap = rangeJson.shortDescriptionMap || shortDescriptionMap;
+if (isActive(activeShortDescMap) && (!hideEmptyTitles || Boolean(shortDescriptionContent))) {
+  output += renderSectionTitles(activeShortDescMap, [], renderContext);
   if (shortDescriptionContent) output += `${shortDescriptionContent}\n\n`;
 }
 
-// Beispielinhalt / Ausführliche Informationen
-const samplePool = rangeJson.sampleContentPool || {};
-if (isActive(noteSubTitleMap)) {
-  output += `## ${noteSubTitleMap.detailDescriptionTitle || "Ausführliche Informationen"}\n\n`;
-}
-if (isActive(samplePool)) {
-  for (const key of entriesWithPrefix(samplePool, "sampleContent")) {
-    const item = samplePool[key];
-    if (isActive(item) && item.value) output += `${item.value}`;
-  }
-  output += "\n";
-}
+// -----------------------------------------------------------------------------
+// 3. Beispielinhalt / Ausführliche Informationen (Titel direkt pro sampleContentPool)
+// -----------------------------------------------------------------------------
+for (const jsonSrc of [defaultJson, rangeJson]) {
+  for (const poolKey of poolKeysWithPrefix(jsonSrc, "sampleContentPool")) {
+    const samplePool = jsonSrc[poolKey];
+    if (!isActive(samplePool)) continue;
 
-// Externe Quellen
-if (isActive(sourcesMap) && sourcesMap.sourceSubTitle) {
-  output += `## ${sourcesMap.sourceSubTitle}\n\n`;
-  for (const source of sources) {
-    output += `${noteBasicMap.extLink || ""}[${source.name}](${source.url})\n`;
+    const poolBlocks = [];
+    for (const key of entriesWithPrefix(samplePool, "sampleContent")) {
+      const item = samplePool[key];
+      if (isActive(item) && item.value) {
+        const rawBlocks = Array.isArray(item.value) ? item.value : [item.value];
+        for (const block of rawBlocks) {
+          for (const resolvedBlock of resolveDynamicValues(block, renderContext)) {
+            poolBlocks.push(resolvedBlock);
+          }
+        }
+      }
+    }
+
+    if (poolBlocks.length > 0 || !hideEmptyTitles) {
+      output += renderSectionTitles(samplePool, [], renderContext);
+      if (poolBlocks.length > 0) {
+        output += `${poolBlocks.join("")}\n`;
+      }
+    }
   }
-  output += "\n";
 }
 
 // -----------------------------------------------------------------------------
-// Interne Verweise
+// 4. Externe Quellen (Titel direkt aus noteSourcesMap.title)
 // -----------------------------------------------------------------------------
-const defaultRefs = defaultJson.internalReferencesMap || {};
-const rangeRefs = rangeJson.internalReferencesMap || {};
-const contentMark = noteBasicMap.contentMark || "";
-const links = [];
-
-const addRefLinks = (refNode, records) => {
-  if (!isActive(refNode)) return;
-  const selected = appendLinks(records, refNode.select, contentMark);
-  if (selected) links.push(selected);
-};
-
-if (isActive(defaultRefs)) {
-  if (isActive(defaultRefs.durability) && durabilityValue) links.push(`[[${contentMark} ${durabilityValue}]]`);
-  if (isActive(defaultRefs.noteMainRange)) links.push(`[[${contentMark} ${noteMainRange}]]`);
-  addRefLinks(defaultRefs.noteMeta, generalMeta);
+const activeSourcesMap = rangeJson.noteSourcesMap || sourcesMap;
+if (isActive(activeSourcesMap) && (!hideEmptyTitles || sources.length > 0)) {
+  output += renderSectionTitles(activeSourcesMap, [], renderContext);
+  if (sources.length > 0) {
+    for (const source of sources) {
+      output += `${noteBasicMap.extLink || ""}[${source.name}](${source.url})\n`;
+    }
+    output += "\n";
+  }
 }
 
-if (isActive(rangeRefs)) {
-  addRefLinks(rangeRefs.noteMetaDoc, docMeta);
-  addRefLinks(rangeRefs.noteMetaDocTag, docTags);
-  addRefLinks(rangeRefs.noteExpand, expansions);
-}
+// -----------------------------------------------------------------------------
+// 5. Interne Verweise (Titel direkt aus internalReferencesPool)
+// -----------------------------------------------------------------------------
+const contentMark = asText(noteBasicMap.contentMark);
+const linkPrefix = contentMark ? `${contentMark} ` : "";
+const allMarkdownFiles = app.vault.getMarkdownFiles();
 
-if (isActive(noteSubTitleMap) && (links.length || isActive(defaultRefs) || isActive(rangeRefs))) {
-  output += `## ${noteSubTitleMap.internalSourceTitle || "Interne Verweise"}\n\n`;
-}
-if (links.length) {
-  output += `${links.join(", ")}\n`;
+const links = [
+  ...new Set(
+    internalRefs
+      .filter((rec) => shouldPrint(rec) && rec.value !== rec.unknown)
+      .map((rec) => {
+        const cleanVal = asText(rec.value);
+        const rawWithPrefix = `${linkPrefix}${cleanVal}`;
+        const matchedFile = allMarkdownFiles.find(
+          (f) =>
+            f.basename === rawWithPrefix ||
+            f.basename === cleanVal ||
+            f.basename.endsWith(` ${cleanVal}`)
+        );
+        return `[[${matchedFile ? matchedFile.basename : rawWithPrefix}]]`;
+      })
+  )
+];
+
+const activeRefPools = [defaultJson, rangeJson].flatMap((src) =>
+  poolKeysWithPrefix(src, "internalReferencesPool")
+    .map((k) => src[k])
+    .filter(isActive)
+);
+
+if ((links.length > 0 || (!hideEmptyTitles && activeRefPools.length > 0))) {
+  // Gibt alle definierten "title"-Einträge der aktiven internalReferencesPools aus
+  for (const refPool of activeRefPools) {
+    output += renderSectionTitles(refPool, [], renderContext);
+  }
+  if (links.length > 0) {
+    output += `${links.join(", ")}\n`;
+  }
 }
 
 tR += output;
