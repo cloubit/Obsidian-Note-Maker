@@ -3,7 +3,8 @@
     "extLink": "",
     "contentMark":"🌐",
     "space": " ",
-    "dateFormat": "YYYY-MM-DD"
+    "dateFormat": "YYYY-MM-DD",
+    "hideEmptyTitles": true
   },
 
   "docTitleMap": {
@@ -37,12 +38,6 @@
     "prompt": "Trage einen sprechenden Notiz Titel ein (verpflichtend)"
   },
 
-  "noteSubTitleMap": {
-    "detailDescriptionTitle": "Ausführliche Informationen",
-    "advancedInfoTitle": "Erweiterte Informationen:",
-    "internalSourceTitle": "Interne Verweise:"
-  },
-
   "noteAliasMap": {
     "mandatory": false,
     "alias": "aliases",
@@ -55,7 +50,6 @@
   },
   "noteSourcesMap": {
     "mandatory": false,
-    "sourceSubTitle": "Externe Quellen und Nachweise:",
     "sourceNameFieldInsert0": "Trage den Titel der Quelle ein (verpflichtend)",
     "sourceNameFieldInsert1": "Trage den Titel der Quelle ein (optional - Abbruch mit Enter)",
     "sourceUrlFieldInsert": "Trage die URL in Form von http://www.quelle-deiner-notiz.com ein (verpflichtend)"
@@ -63,14 +57,8 @@
 
   "shortDescriptionMap": {
     "mandatory": false,
-    "shortDescriptionTitle": "Inhaltliche Kurzbeschreibung",
+    "title": "Inhaltliche Kurzbeschreibung",
     "shortDescriptionFieldInsert":"Erstelle eine inhaltliche Kurzbeschreibung (Teaser)"
-  },
-
-  "internalReferencesMap": {
-    "noteMeta": {
-      "select": [0]
-    }
   },
 
   "noteMainRangePool": {
@@ -85,7 +73,7 @@
       "Medien": {"noteMainRangeValue": "/data/media.json"},
       "Person": {"noteMainRangeValue": "/data/person.json"},
       "Meeting": {"noteMainRangeValue": "/data/meeting.json"},
-      "Software": {"noteMainRangeValue": "/data/softwares.json"}
+      "Software": {"noteMainRangeValue": "/data/cmdb_software.json"}
     }
   },
 

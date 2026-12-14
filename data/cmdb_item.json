@@ -2,17 +2,6 @@
   "docIconMap": {
     "mark": "🖥️"
   },
-  "internalReferencesMap": {
-    "noteMetaDoc": {
-      "select": [0]
-    },
-    "noteMetaDocTag": {
-      "select": [0]
-    },
-    "noteExpand": {
-      "select": [0, 1, 2]
-    }
-  },
   "noteMetaDocStaticPool": {
     "noteMetaDocStatic0": {
       "value": "CMDB",
@@ -31,8 +20,8 @@
       "selection0": {
         "Arbeitsplatz-System": {
           "meta": true,
-          "label": ["Desktop", "Handheld/Wearable", "Mobile-Phone", "Laptop", "Tablet", "Thin-Client", "Virtual-Desktop", "Arbeitsplatz-System eintragen", "Kein Notiz-Eintrag"],
-          "value": ["Desktop", "Handheld/Wearable", "Mobile-Phone", "Laptop", "Tablet", "Thin-Client", "Virtual-Desktop", "eintragen", "inexistent"],
+          "label": ["Desktop", "Handheld/Wearable", "Mobile-Phone", "Laptop", "Tablet", "Thin-Client", "Virtueller-Desktop", "Arbeitsplatz-System eintragen", "Kein Notiz-Eintrag"],
+          "value": ["Desktop", "Handheld/Wearable", "Mobile-Phone", "Laptop", "Tablet", "Thin-Client", "Virtueller-Desktop", "eintragen", "inexistent"],
           "prompt": "Wähle das System",
           "input": "Trage die Art des Systems ein (Pflichtfeld)",
           "printValue": "System Typ",
@@ -41,8 +30,8 @@
         },
         "Cloud-Instanz": {
           "meta": true,
-          "label": ["Authentifizierung", "Container", "DNS", "Databases", "E-Mail", "Load-Balancer", "Speicher-System", "Virtueller-Server", "Webhosting", "Zahlungs-Service", "Cloud-Instanz eintragen", "Kein Notiz-Eintrag"],
-          "value": ["Authentifizierung", "Container", "DNS", "Databases", "E-Mail", "Load-Balancer", "Speicher-System", "Virtueller-Server", "Webhosting", "Zahlungs-Service", "eintragen", "inexistent"],
+          "label": ["Authentifizierung", "Container", "Database", "DNS", "E-Mail", "Load-Balancer", "Speicher-System", "Virtueller-Server", "Webhosting", "Zahlungs-Service", "Cloud-Instanz eintragen", "Kein Notiz-Eintrag"],
+          "value": ["Authentifizierung", "Container", "Database", "DNS", "E-Mail", "Load-Balancer", "Speicher-System", "Virtueller-Server", "Webhosting", "Zahlungs-Service", "eintragen", "inexistent"],
           "prompt": "Wähle ein Cloud-Service",
           "input": "Trage ein Cloud-Service ein (Pflichtfeld)",
           "printValue": "Cloud-Service",
@@ -54,7 +43,7 @@
               "label": ["Community Cloud", "Hybrid-Cloud", "Multi-Cloud", "Private-Cloud", "Public-Cloud", "Bereitstellungsmodell eintragen", "Bereitstellungsmodell unbekannt", "Kein Notiz-Eintrag"],
               "value": ["Community Cloud", "Hybrid-Cloud", "Multi-Cloud", "Private-Cloud", "Public-Cloud", "eintragen", "unbekannt", "inexistent"],
               "prompt": "Wähle ein Bereitstellungsmodell",
-              "input": "Trage ein Bereitstellungsmodell ein (Pflichtfeld)",
+              "input": "Trage ein Bitstellungsmodell ein (Pflichtfeld)",
               "printValue": "Bereitstellungsmodell",
               "manualEntryNumber": 5,
               "unknownEntryNumber": 6,
@@ -65,7 +54,7 @@
               "value": ["IaaS"],
               "printValue": "Servicemodell"
             },
-            "Container, Databases, Webhosting": {
+            "Container, Database, Webhosting": {
               "meta": true,
               "value": ["PaaS"],
               "printValue": "Servicemodell"
@@ -210,13 +199,12 @@
       "value": "Physisch"
     },
     "noteMetaDocTag1": {
-      "dependsOnAllLabels": "Arbeitsplatz-System",
-      "dependsOnLabel": "Virtual-Desktop",
+      "dependsOnAllLabels": ["Arbeitsplatz-System", "Virtueller-Desktop"],
       "value": "Virtuell"
     },
     "noteMetaDocTag2": {
       "dependsOnAllLabels": "Cloud-Instanz",
-      "dependsOnLabel": ["Authentifizierung", "Container", "DNS", "Databases", "E-Mail", "Load-Balancer", "Speicher-System", "Virtueller-Server", "Webhosting", "Zahlungs-Service"],
+      "dependsOnLabel": ["Authentifizierung", "Container", "Database", "DNS", "E-Mail", "Load-Balancer", "Speicher-System", "Virtueller-Server", "Webhosting", "Zahlungs-Service"],
       "value": "Virtuell"
     },
     "noteMetaDocTag8": {
@@ -268,22 +256,26 @@
     },
     "noteMetaDocTag9": {
       "dependsOnAllLabels": "Virtualisierungs-Plattform",
-      "value": "Virtualisierungs-Plattform"
+      "dependsOnLabel": ["Hypervisor", "Container-Engine", "VDI-Plattform"],
+      "value": "Physisch"
     },
-    "noteMetaDocTag10": {
-      "dependsOnAllLabels": ["Virtualisierungs-Plattform", "Hypervisor"],
-      "value": "Hypervisor"
-    },
-    "noteMetaDocTag11": {
-      "dependsOnAllLabels": ["Virtualisierungs-Plattform", "Container-Engine"],
-      "value": "Container-Engine"
-    },
-    "noteMetaDocTag12": {
-      "dependsOnAllLabels": ["Virtualisierungs-Plattform", "VDI-Plattform"],
-      "value": "VDI-Plattform"
+     "noteMetaDocTag10": {
+      "dependsOnAllLabels": "Virtualisierungs-Plattform",
+      "dependsOnLabel": ["Hypervisor", "Container-Engine", "VDI-Plattform"],
+      "label": ["Appliance", "Physisch", "Virtuell"],
+      "value": ["Appliance", "Physisch", "Virtuell"],
+      "prompt": "Wähle einen Kategorie Tag",
+      "selection0": {
+        "Appliance": {
+          "label": ["Physisch", "Virtuell"],
+          "value": ["Physisch", "Virtuell"],
+          "prompt": "Wähle einen Kategorie Tag"
+        }
+      }
     }
   },
   "noteExpandPool": {
+    "title": ["## Erweiterte Informationen", "### Basisdaten"],
     "tableFirstRowTitle": "Kategorie:",
     "tableSecondRowTitle": "Wert:",
     "noteExpand0": {
@@ -296,7 +288,7 @@
       "unknownEntryNumber": 1,
       "nonExistEntryNumber": 2,
       "selection0": {
-        "*": {
+        "always": {
           "label": ["FQDN eintragen", "FQDN unbekannt", "Kein Notiz-Eintrag"],
           "value": ["eintragen", "unbekannt", "inexistent"],
           "prompt": "FQDN eintragen",
@@ -350,8 +342,7 @@
       "printValue": "Mac-Adresse",
       "manualEntryNumber": 0,
       "unknownEntryNumber": 1,
-      "nonExistEntryNumber": 2,
-      "multipleManual": true
+      "nonExistEntryNumber": 2
     },
     "noteExpand5": {
       "dependsOnLabel": ["Arbeitsplatz-System", "Cloud-Instanz", "Netzwerk-Gerät", "Server-Instanz", "Virtualisierungs-Plattform", "Speicher-System", "Drucker", "Multifunktionsgerät", "Scanner", "USV", "Webcam"],
@@ -362,8 +353,7 @@
       "printValue": "VLAN",
       "manualEntryNumber": 0,
       "unknownEntryNumber": 1,
-      "nonExistEntryNumber": 2,
-      "multipleManual": true
+      "nonExistEntryNumber": 2
     },
     "noteExpand6": {
       "dependsOnLabel": ["Desktop", "Thin-Client", "Physischer-Server", "Access-Point", "Firewall", "Router", "Switch", "Telefonie", "Drucker", "Multifunktionsgerät", "Scanner", "USV", "Speicher-System", "Gebäude-Technik"],
@@ -374,8 +364,7 @@
       "printValue": "Switchport",
       "manualEntryNumber": 0,
       "unknownEntryNumber": 1,
-      "nonExistEntryNumber": 2,
-      "multipleManual": true
+      "nonExistEntryNumber": 2
     },
     "noteExpand7": {
       "dependsOnLabel": ["Desktop", "Thin-Client", "Physischer-Server", "Access-Point", "Load-Balancer", "Drucker", "Scanner", "Multifunktionsgerät", "Speicher-System"],
@@ -386,8 +375,7 @@
       "printValue": "LAN-Outlet Nr.",
       "manualEntryNumber": 0,
       "unknownEntryNumber": 1,
-      "nonExistEntryNumber": 2,
-      "multipleManual": true
+      "nonExistEntryNumber": 2
     },
     "noteExpand8": {
       "dependsOnAllLabels": ["Netzwerk-Gerät", "Access-Point"],
@@ -399,7 +387,6 @@
       "manualEntryNumber": 0,
       "unknownEntryNumber": 1,
       "nonExistEntryNumber": 2,
-      "multipleManual": true,
       "selection0": {
         "eintragen": {
           "label": ["SSID-VLAN eintragen", "SSID-VLAN unbekannt", "Kein Notiz-Eintrag"],
@@ -409,21 +396,20 @@
           "printValue": "SSID-VLAN",
           "manualEntryNumber": 0,
           "unknownEntryNumber": 1,
-          "nonExistEntryNumber": 2,
-          "multipleManual": true
+          "nonExistEntryNumber": 2
         }
       }
     },
     "noteExpand9": {
       "dependsOnLabel": ["Arbeitsplatz-System", "Physischer-Server", "Virtueller-Server", "Container"],
-      "label": ["Android", "BSD", "IOS", "Linux", "MacOS", "Windows", "Diverse -Betriebssysteme", "Anderes Betriebssystem eintragen", "Betriebssystem unbekannt", "Kein Notiz-Eintrag"],
-      "value": ["Android", "BSD", "IOS", "Linux", "MacOS", "Windows", "diverse", "eintragen", "unbekannt", "inexistent"],
-      "prompt": "Betriebssystem wählen",
-      "input": "Trage ein Betriebssystem ein (Pflichtfeld)",
-      "printValue": "Betriebssystem",
-      "manualEntryNumber": 7,
-      "unknownEntryNumber": 8,
-      "nonExistEntryNumber": 9,
+      "label": ["Android", "BSD", "iOS", "iPadOS", "Linux", "MacOS", "Windows", "Windows Server", "Anderes Betriebssystem (OS) eintragen", "Betriebssystem (OS) unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["Android", "BSD", "iOS", "iPadOS", "Linux", "MacOS", "Windows", "Windows Server", "eintragen", "unbekannt", "inexistent"],
+      "prompt": "Betriebssystem (OS) wählen",
+      "input": "Trage ein Betriebssystem (OS) ein (Pflichtfeld)",
+      "printValue": "Betriebssystem (OS)",
+      "manualEntryNumber": 8,
+      "unknownEntryNumber": 9,
+      "nonExistEntryNumber": 10,
       "selection0": {
         "Linux": {
           "label": ["Alma Linux", "Alpine", "Arch", "Debian", "Fedora", "Kali", "Manjaro", "Linux Mint", "Opensuse Leap", "Opensuse Tumbleweed", "Pop!_OS", "RHEL", "SteamOS", "SUSE Linux Enterprise Server (SLES)", "Rocky Linux", "Ubuntu", "Zorin OS", "Distribution eintragen", "Kein Notiz-Eintrag"],
@@ -435,19 +421,19 @@
           "nonExistEntryNumber": 18
         },
         "always": {
-          "label": ["Betriebssystem Version eintragen", "Diverse Betriebssystem-Versionen", "Betriebssystem Version unbekannt", "Kein Notiz-Eintrag"],
-          "value": ["eintragen", "diverse", "unbekannt", "inexistent"],
-          "prompt": "Betriebssystem Version eintragen",
-          "input": "Trage die Betriebssystem-Version ein (Pflichtfeld)",
-          "printValue": "Betriebssystem Version",
+          "label": ["Betriebssystem (OS) Version eintragen", "Betriebssystem (OS) Version unbekannt", "Kein Notiz-Eintrag"],
+          "value": ["eintragen", "unbekannt", "inexistent"],
+          "prompt": "Betriebssystem (OS) Version eintragen",
+          "input": "Trage die Betriebssystem (OS)-Version ein (Pflichtfeld)",
+          "printValue": "Betriebssystem (OS) Version",
           "manualEntryNumber": 0,
-          "unknownEntryNumber": 2,
-          "nonExistEntryNumber": 3
+          "unknownEntryNumber": 1,
+          "nonExistEntryNumber": 2
         }
       }
     },
     "noteExpand10": {
-      "dependsOnLabel": ["Desktop", "Laptop", "Thin-Client", "Virtual-Desktop", "Physischer-Server", "Virtueller-Server", "Container", "Hypervisor", "Container-Engine", "VDI-Plattform", "Cloud-Instanz"],
+      "dependsOnLabel": ["Desktop", "Laptop", "Thin-Client", "Virtueller-Desktop", "Physischer-Server", "Virtueller-Server", "Container", "Hypervisor", "Container-Engine", "VDI-Plattform", "Cloud-Instanz"],
       "label": ["CPU Kerne / vCPUs eintragen", "CPU unbekannt", "Kein Notiz-Eintrag"],
       "value": ["eintragen", "unbekannt", "inexistent"],
       "prompt": "Anzahl CPU-Kerne / vCPUs",
@@ -458,7 +444,7 @@
       "nonExistEntryNumber": 2
     },
     "noteExpand11": {
-      "dependsOnLabel": ["Desktop", "Laptop", "Thin-Client", "Virtual-Desktop", "Physischer-Server", "Virtueller-Server", "Container", "Hypervisor", "Container-Engine", "VDI-Plattform", "Cloud-Instanz"],
+      "dependsOnLabel": ["Desktop", "Laptop", "Thin-Client", "Virtueller-Desktop", "Physischer-Server", "Virtueller-Server", "Container", "Hypervisor", "Container-Engine", "VDI-Plattform", "Cloud-Instanz"],
       "label": ["4 GB", "8 GB", "16 GB", "32 GB", "64 GB", "128 GB", "256 GB", "512 GB", "1024 GB", "RAM (GB) eintragen", "RAM unbekannt", "Kein Notiz-Eintrag"],
       "value": ["4 GB", "8 GB", "16 GB", "32 GB", "64 GB", "128 GB", "256 GB", "512 GB", "1024 GB", "eintragen", "unbekannt", "inexistent"],
       "prompt": "Wähle oder trage den Arbeitsspeicher (RAM) ein",
@@ -582,7 +568,7 @@
       "nonExistEntryNumber": 12
     },
     "noteExpand20": {
-      "dependsOnLabel": ["Virtual-Desktop", "Virtual-Server"],
+      "dependsOnLabel": ["Virtueller-Desktop", "Virtueller-Server"],
       "label": ["KVM", "Microsoft Hyper-V", "Proxmox VE", "VMware", "XCP-ng", "XEN", "Virtualisierungsumgebung eintragen", "Virtualisierungsumgebung unbekannt", "Kein Notiz-Eintrag"],
       "value": ["KVM", "Hyper-V", "Proxmox VE", "VMware", "XCP-ng", "Xen", "eintragen", "unbekannt", "inexistent"],
       "prompt": "Wähle die Host Virtualisierungsumgebung",
@@ -604,11 +590,11 @@
     },
     "noteExpand22": {
       "dependsOnAllLabels": ["Virtualisierungs-Plattform", "Hypervisor"],
-      "label": ["Hyper-V", "KVM/QUEMU", "Nutanix", "OpenShift", "OpenStack", "OpenNebula", "Proxmox VE", "Virtuozzo", "VMware", "XCP-ng", "Xen-Server", "ZStack", "Hypervisor eintragen", "Kein Notiz-Eintrag"],
-      "value": ["Hyper-V", "KVM/QUEMU", "Nutanix", "OpenShift", "OpenStack", "OpenNebula", "Proxmox VE", "Virtuozzo", "VMware", "XCP-ng", "Xen-Server", "ZStack", "eintragen", "inexistent"],
-      "prompt": "Wähle ein Hypervisor",
-      "input": "Trage ein Hypervisor ein (Pflichtfeld)",
-      "printValue": "Hypervisor",
+      "label": ["Citrix Xen-Server", "KVM / QUEMU", "Microsoft Hyper-V", "Nutanix AHV", "OpenShift", "OpenStack", "OpenNebula", "Proxmox VE", "Virtuozzo", "VMware ESXi / vSphere", "XCP-ng", "ZStack", "Hypervisor eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Citrix Xen-Server", "KVM / QUEMU", "Microsoft Hyper-V", "Nutanix AHV", "OpenShift", "OpenStack", "OpenNebula", "Proxmox VE", "Virtuozzo", "VMware ESXi / vSphere", "XCP-ng", "ZStack", "eintragen", "inexistent"],
+      "prompt": "Hypervisor-Produkt wählen",
+      "input": "Trage ein Hypervisor-Produkt ein (Pflichtfeld)",
+      "printValue": "Hypervisor-Produkt",
       "manualEntryNumber": 12,
       "nonExistEntryNumber": 13
     },
@@ -896,7 +882,7 @@
       "nonExistEntryNumber": 20
     },
     "noteExpand51": {
-      "dependsOnAllLabels": ["Cloud-Instanz", "Databases"],
+      "dependsOnAllLabels": ["Cloud-Instanz", "Database"],
       "label": ["Aiven", "Amazon Web Services", "Cloudflare", "Digital Ocean", "Exoscale", "Firebase", "Google", "Hetzner", "Infomaniak", "IONOS", "Microsoft", "OVH", "Anbieter eintragen", "Kein Notiz-Eintrag"],
       "value": ["Aiven", "Amazon Web Services", "Cloudflare", "Digital Ocean", "Exoscale", "Firebase", "Google", "Hetzner", "Infomaniak", "IONOS", "Microsoft", "OVH", "eintragen", "inexistent"],
       "prompt": "Wähle den Anbieter",
@@ -906,6 +892,28 @@
       "nonExistEntryNumber": 13
     },
     "noteExpand52": {
+      "dependsOnLabel": ["Cloud-Instanz", "Database"],
+      "label": ["Microsoft SQL Server", "PostgreSQL", "MySQL", "MariaDB", "Oracle Database", "MongoDB", "Redis", "SQLite", "Elasticsearch", "Andere Datenbank-Engine eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Microsoft SQL Server", "PostgreSQL", "MySQL", "MariaDB", "Oracle Database", "MongoDB", "Redis", "SQLite", "Elasticsearch", "eintragen", "inexistent"],
+      "prompt": "Datenbank-Engine wählen",
+      "input": "Trage die Datenbank-Engine ein (Pflichtfeld)",
+      "printValue": "Datenbank-Engine",
+      "manualEntryNumber": 9,
+      "nonExistEntryNumber": 10,
+      "selection0": {
+        "always": {
+          "label": ["Datenbank Version eintragen", "Datenbank Version unbekannt", "Kein Notiz-Eintrag"],
+          "value": ["eintragen", "unbekannt", "inexistent"],
+          "prompt": "Datenbank Version eintragen",
+          "input": "Trage die Datenbank Version ein (Pflichtfeld)",
+          "printValue": "Datenbank Version",
+          "manualEntryNumber": 0,
+          "unknownEntryNumber": 1,
+          "nonExistEntryNumber": 2
+        }
+      }
+    },
+    "noteExpand53": {
       "dependsOnAllLabels": ["Cloud-Instanz", "E-Mail"],
       "label": ["Amazon Web Services", "Cyon", "GoDaddy", "Google", "Green", "Hostpoint", "Infomaniak", "IONOS", "Metanet", "Microsoft", "Netcup", "Novatrend", "OVH", "Proton", "Strato", "World4You", "Anbieter eintragen", "Kein Notiz-Eintrag"],
       "value": ["Amazon Web Services", "Cyon", "GoDaddy", "Google", "Green", "Hostpoint", "Infomaniak", "IONOS", "Metanet", "Microsoft", "Netcup", "Novatrend", "OVH", "Proton", "Strato", "World4You", "eintragen", "inexistent"],
@@ -915,7 +923,7 @@
       "manualEntryNumber": 16,
       "nonExistEntryNumber": 17
     },
-    "noteExpand53": {
+    "noteExpand54": {
       "dependsOnAllLabels": ["Cloud-Instanz", "Load-Balancer"],
       "label": ["Amazon Web Services", "Citrix NetScaler", "Cloudflare", "Digital Ocean", "Exoscale", "F5", "Google", "Hetzner", "Infomaniak", "IONOS", "Microsoft", "Netcup", "OVH", "Anbieter eintragen", "Kein Notiz-Eintrag"],
       "value": ["Amazon Web Services", "Citrix NetScaler", "Cloudflare", "Digital Ocean", "Exoscale", "F5", "Google", "Hetzner", "Infomaniak", "IONOS", "Microsoft", "Netcup", "OVH", "eintragen", "inexistent"],
@@ -925,7 +933,7 @@
       "manualEntryNumber": 13,
       "nonExistEntryNumber": 14
     },
-    "noteExpand54": {
+    "noteExpand55": {
       "dependsOnAllLabels": ["Cloud-Instanz", "Speicher-System"],
       "label": ["Amazon Web Services", "Cloudflare", "Digital Ocean", "Exoscale", "Firebase", "Google", "Green", "Hetzner", "Infomaniak", "IONOS", "Microsoft", "Netcup", "OVH", "Proton", "Strato", "Wasabi", "Anbieter eintragen", "Kein Notiz-Eintrag"],
       "value": ["Amazon Web Services", "Cloudflare", "Digital Ocean", "Exoscale", "Firebase", "Google", "Green", "Hetzner", "Infomaniak", "IONOS", "Microsoft", "Netcup", "OVH", "Proton", "Strato", "Wasabi", "eintragen", "inexistent"],
@@ -935,7 +943,7 @@
       "manualEntryNumber": 16,
       "nonExistEntryNumber": 17
     },
-    "noteExpand55": {
+    "noteExpand56": {
       "dependsOnAllLabels": ["Cloud-Instanz", "Virtueller-Server"],
       "label": ["Amazon Web Services", "Digital Ocean", "Exoscale", "GoDaddy", "Google", "Green", "Hetzner", "Hostpoint", "Infomaniak", "IONOS", "Metanet", "Microsoft", "Netcup", "Novatrend", "OVH", "Strato", "World4You", "Anbieter eintragen", "Kein Notiz-Eintrag"],
       "value": ["Amazon Web Services", "Digital Ocean", "Exoscale", "GoDaddy", "Google", "Green", "Hetzner", "Hostpoint", "Infomaniak", "IONOS", "Metanet", "Microsoft", "Netcup", "Novatrend", "OVH", "Strato", "World4You", "eintragen", "inexistent"],
@@ -945,7 +953,7 @@
       "manualEntryNumber": 17,
       "nonExistEntryNumber": 18
     },
-    "noteExpand56": {
+    "noteExpand57": {
       "dependsOnAllLabels": ["Cloud-Instanz", "Webhosting"],
       "label": ["Amazon Web Services", "Cloudflare", "Cyon", "Firebase", "GoDaddy", "Google", "Green", "Hetzner", "Hostpoint", "Infomaniak", "IONOS", "Metanet", "Microsoft", "Netcup", "Novatrend", "OVH", "Raidboxes", "Strato", "World4You", "Anbieter eintragen", "Kein Notiz-Eintrag"],
       "value": ["Amazon Web Services", "Cloudflare", "Cyon", "Firebase", "GoDaddy", "Google", "Green", "Hetzner", "Hostpoint", "Infomaniak", "IONOS", "Metanet", "Microsoft", "Netcup", "Novatrend", "OVH", "Raidboxes", "Strato", "World4You", "eintragen", "inexistent"],
@@ -955,7 +963,7 @@
       "manualEntryNumber": 19,
       "nonExistEntryNumber": 20
     },
-    "noteExpand57": {
+    "noteExpand58": {
       "dependsOnAllLabels": ["Cloud-Instanz", "Zahlungs-Service"],
       "label": ["Adyen", "Apple Pay", "Braintree", "CembraPay", "Datatrans", "Google Pay", "Klarna", "Mollie", "PayPal", "Payrexx", "PostFinance", "Powerpay", "Saferpay (Worldline)", "Square", "Stripe", "SumUp", "Twint", "Wallee", "Anbieter eintragen", "Kein Notiz-Eintrag"],
       "value": ["Adyen", "Apple Pay", "Braintree", "CembraPay", "Datatrans", "Google Pay", "Klarna", "Mollie", "PayPal", "Payrexx", "PostFinance", "Powerpay", "Saferpay (Worldline)", "Square", "Stripe", "SumUp", "Twint", "Wallee", "eintragen", "inexistent"],
@@ -965,7 +973,7 @@
       "manualEntryNumber": 18,
       "nonExistEntryNumber": 19
     },
-    "noteExpand58": {
+    "noteExpand59": {
       "dependsOnAllLabels": "Cloud-Instanz",
       "label": ["Account Name eintragen", "Account Name unbekannt", "Kein Notiz-Eintrag"],
       "value": ["eintragen", "unbekannt", "inexistent"],
@@ -988,20 +996,19 @@
         }
       }
     },
-    "noteExpand59": {
+   "noteExpand60": {
       "dependsOnAllLabels": "Cloud-Instanz",
       "label": ["Asien-Pazifik (APAC)", "Europa (EMEA)", "Naher Osten & Afrika", "Nord- & Südamerika (AMER)"],
       "value": ["Asien-Pazifik (APAC)", "Europa (EMEA)", "Naher Osten & Afrika", "Nord- & Südamerika (AMER)"],
-      "prompt": "Region Auswahl",
-      "input": "Trage die Region ein (Pflichtfeld)",
-      "printValue": "Region",
+      "prompt": "Datenregion Auswahl",
+      "printValue": "Datenregion",
       "selection0": {
         "Asien-Pazifik (APAC)": {
           "label": ["Japan, Tokio", "Japan, Osaka", "Südkorea, Seoul", "Südkorea, Busan", "Singapur, Singapur", "Indien, Mumbai", "Indien, Hyderabad", "Indien, Pune", "Indonesien, Jakarta", "Malaysia, Kuala Lumpur", "Thailand, Bangkok", "Hongkong, Hongkong", "Taiwan, Changhua", "China, Peking", "China, Ningxia", "China, Shanghai", "Australien, Sydney", "Australien, Melbourne", "Australien, Canberra", "Neuseeland, Auckland", "Land, Stadt eintragen", "Land, Stadt unbekannt", "Kein Notiz-Eintrag"],
           "value": ["Japan, Tokio", "Japan, Osaka", "Südkorea, Seoul", "Südkorea, Busan", "Singapur, Singapur", "Indien, Mumbai", "Indien, Hyderabad", "Indien, Pune", "Indonesien, Jakarta", "Malaysia, Kuala Lumpur", "Thailand, Bangkok", "Hongkong, Hongkong", "Taiwan, Changhua", "China, Peking", "China, Ningxia", "China, Shanghai", "Australien, Sydney", "Australien, Melbourne", "Australien, Canberra", "Neuseeland, Auckland", "eintragen", "unbekannt", "inexistent"],
-          "prompt": "Wähle ein Land, Stadt",
-          "input": "Trage ein Land, Stadt ein (Pflichtfeld)",
-          "printValue": "Region",
+          "prompt": "Datenstandort wählen",
+          "input": "Trage den Datenstandort ein (Pflichtfeld)",
+          "printValue": "Datenstandort",
           "manualEntryNumber": 20,
           "unknownEntryNumber": 21,
           "nonExistEntryNumber": 22
@@ -1009,9 +1016,9 @@
         "Europa (EMEA)": {
           "label": ["Schweiz, Zürich", "Schweiz, Genf", "Deutschland, Frankfurt", "Deutschland, Berlin", "Österreich, Wien", "Niederlande, Amsterdam", "Belgien, St. Ghislain", "Frankreich, Paris", "Frankreich, Marseille", "Großbritannien, London", "Großbritannien, Manchester", "Irland, Dublin", "Italien, Mailand", "Italien, Turin", "Spanien, Madrid", "Spanien, Aragón", "Schweden, Stockholm", "Schweden, Gävle", "Norwegen, Oslo", "Finnland, Hamina", "Polen, Warschau", "Land, Stadt eintragen", "Land, Stadt unbekannt", "Kein Notiz-Eintrag"],
           "value": ["Schweiz, Zürich", "Schweiz, Genf", "Deutschland, Frankfurt", "Deutschland, Berlin", "Österreich, Wien", "Niederlande, Amsterdam", "Belgien, St. Ghislain", "Frankreich, Paris", "Frankreich, Marseille", "Großbritannien, London", "Großbritannien, Manchester", "Irland, Dublin", "Italien, Mailand", "Italien, Turin", "Spanien, Madrid", "Spanien, Aragón", "Schweden, Stockholm", "Schweden, Gävle", "Norwegen, Oslo", "Finnland, Hamina", "Polen, Warschau", "eintragen", "unbekannt", "inexistent"],
-          "prompt": "Wähle ein Land, Stadt",
-          "input": "Trage ein Land, Stadt ein (Pflichtfeld)",
-          "printValue": "Region",
+          "prompt": "Datenstandort wählen",
+          "input": "Trage den Datenstandort ein (Pflichtfeld)",
+          "printValue": "Datenstandort",
           "manualEntryNumber": 21,
           "unknownEntryNumber": 22,
           "nonExistEntryNumber": 23
@@ -1019,9 +1026,9 @@
         "Naher Osten & Afrika": {
           "label": ["Vereinigte Arabische Emirate, Dubai", "Vereinigte Arabische Emirate, Abu Dhabi", "Saudi-Arabien, Riad", "Saudi-Arabien, Dammam", "Katar, Doha", "Bahrain, Manama", "Israel, Tel Aviv", "Südafrika, Johannesburg", "Südafrika, Kapstadt", "Land, Stadt eintragen", "Land, Stadt unbekannt", "Kein Notiz-Eintrag"],
           "value": ["Vereinigte Arabische Emirate, Dubai", "Vereinigte Arabische Emirate, Abu Dhabi", "Saudi-Arabien, Riad", "Saudi-Arabien, Dammam", "Katar, Doha", "Bahrain, Manama", "Israel, Tel Aviv", "Südafrika, Johannesburg", "Südafrika, Kapstadt", "eintragen", "unbekannt", "inexistent"],
-          "prompt": "Wähle ein Land, Stadt",
-          "input": "Trage ein Land, Stadt ein (Pflichtfeld)",
-          "printValue": "Region",
+          "prompt": "Datenstandort wählen",
+          "input": "Trage den Datenstandort ein (Pflichtfeld)",
+          "printValue": "Datenstandort",
           "manualEntryNumber": 9,
           "unknownEntryNumber": 10,
           "nonExistEntryNumber": 11
@@ -1029,16 +1036,16 @@
         "Nord- & Südamerika (AMER)": {
           "label": ["USA, North Virginia (Ashburn)", "USA, Ohio (Columbus)", "USA, Oregon (Boardman)", "USA, Nordkalifornien (San Francisco / San José)", "USA, Südkalifornien (Los Angeles)", "USA, Texas (Dallas / San Antonio)", "USA, Iowa (Council Bluffs)", "USA, South Carolina (Moncks Corner)", "USA, Illinois (Chicago)", "USA, Arizona (Phoenix)", "Kanada, Toronto", "Kanada, Montreal", "Kanada, Calgary", "Brasilien, São Paulo", "Chile, Santiago", "Mexiko, Querétaro", "Land, Stadt eintragen", "Land, Stadt unbekannt", "Kein Notiz-Eintrag"],
           "value": ["USA, North Virginia (Ashburn)", "USA, Ohio (Columbus)", "USA, Oregon (Boardman)", "USA, Nordkalifornien (San Francisco / San José)", "USA, Südkalifornien (Los Angeles)", "USA, Texas (Dallas / San Antonio)", "USA, Iowa (Council Bluffs)", "USA, South Carolina (Moncks Corner)", "USA, Illinois (Chicago)", "USA, Arizona (Phoenix)", "Kanada, Toronto", "Kanada, Montreal", "Kanada, Calgary", "Brasilien, São Paulo", "Chile, Santiago", "Mexiko, Querétaro", "eintragen", "unbekannt", "inexistent"],
-          "prompt": "Wähle ein Land, Stadt",
-          "input": "Trage ein Land, Stadt ein (Pflichtfeld)",
-          "printValue": "Region",
+          "prompt": "Datenstandort wählen",
+          "input": "Trage den Datenstandort ein (Pflichtfeld)",
+          "printValue": "Datenstandort",
           "manualEntryNumber": 16,
           "unknownEntryNumber": 17,
           "nonExistEntryNumber": 18
         }
       }
     },
-    "noteExpand60": {
+    "noteExpand61": {
       "dependsOnAllLabels": "Cloud-Instanz",
       "label": ["Variante / Modell / SKU eintragen", "Variante / Modell / SKU unbekannt", "Kein Notiz-Eintrag"],
       "value": ["eintragen", "unbekannt", "inexistent"],
@@ -1061,7 +1068,7 @@
         }
       }
     },
-    "noteExpand61": {
+    "noteExpand62": {
       "dependsOnAllLabels": "Cloud-Instanz",
       "label": ["Compute Optimized (Rechenoptimiert)", "General Purpose (Allzweck)", "GPU / Accelerated Computing (Grafik- & KI-optimiert)", "Memory Optimized (Speicheroptimiert)", "Storage Optimized (Speicherplatz- & I/O-optimiert)"],
       "value": ["Compute Optimized (Rechenoptimiert)", "General Purpose (Allzweck)", "GPU / Accelerated Computing (Grafik- & KI-optimiert)", "Memory Optimized (Speicheroptimiert)", "Storage Optimized (Speicherplatz- & I/O-optimiert)"],
@@ -1069,12 +1076,23 @@
       "input": "Trage die Optimierung ein (Pflichtfeld)",
       "printValue": "Optimierung"
     },
-    "noteExpand62": {
+    "noteExpand63": {
+      "dependsOnAllLabels": "Cloud-Instanz",
+      "label": ["Instanz-URL / Tenant-Adresse eintragen", "URL unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["eintragen", "unbekannt", "inexistent"],
+      "prompt": "Instanz-URL / Login-Portal",
+      "input": "Trage die URL der Web-Applikation ein",
+      "printValue": "Instanz-URL",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 1,
+      "nonExistEntryNumber": 2
+    },
+    "noteExpand64": {
       "label": ["Abhängiges System / Host / Uplink eintragen", "Keine Abhängigkeiten", "Abhängigkeiten unbekannt"],
       "value": ["eintragen", "inexistent", "unbekannt"],
       "prompt": "Technische Abhängigkeit (Switch, Router, Hypervisor-Host, Internet)",
       "input": "Trage ein übergeordnetes System oder Hostnamen ein",
-      "printValue": "Dependencies",
+      "printValue": "Abhängigkeiten",
       "manualEntryNumber": 0,
       "unknownEntryNumber": 2,
       "nonExistEntryNumber": 1,
@@ -1082,6 +1100,7 @@
     }
   },
   "sampleContentPool": {
+    "title": "Ausführliche Beschreibung",
     "sampleContent0": {
       "value": "%%Hier können ausführliche Informationen zum Equipment und deren Konfigurationen eingetragen werden.%%\n\n"
     },
@@ -1106,5 +1125,17 @@
     "sampleContent7": {
       "value": "%%Hinweise zur Anwendung:%%\n%%Passe Details an Kanal, Zielgruppe und Rechtsrahmen an. Prüfe Datenschutz und Quellenverifikation. Halte die Beschreibung konsistent, klar und objektiv.%%\n"
     }
+  },
+
+  "internalReferencesPool": {
+    "title": "Interne Verweise",
+    "internalRef0": { "value": "{{Kontext}}" },
+    "internalRef1": { "value": "{{noteMainRange}}" },
+    "internalRef2": { "value": "{{durabilityValue}}" },
+    "internalRef3": { "value": "{{Geräte-Kategorie}}" },
+    "internalRef4": { "value": "{{Vertraulichkeit}}" },
+    "internalRef5": { "value": "{{Hersteller}}" },
+    "internalRef6": { "value": "{{Anbieter}}" },
+    "internalRef7": { "value": "{{Abhängigkeiten}}" }
   }
 }

@@ -1,0 +1,542 @@
+{
+  "docIconMap": {
+    "mark": "💿"
+  },
+  "noteMetaDocStaticPool": {
+    "noteMetaDocStatic0": {
+      "value": "CMDB",
+      "printValue": "Kontext"
+    }
+  },
+  "noteMetaDocPool": {
+    "noteMetaDoc0": {
+      "label": ["Systemsoftware", "Client-Server- & Desktop-Applications", "Web-Applications (Cloud)", "Infrastructure & Security-Software", "Andere Software-Klasse eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Systemsoftware", "Client-Server- & Desktop-Applications", "Web-Applications (Cloud)", "Infrastructure & Security-Software", "anderer", "inexistent"],
+      "prompt": "Wähle eine Software-Klasse",
+      "input": "Trage eine Software-Klasse ein (Pflichtfeld)",
+      "printValue": "Software-Klasse",
+      "manualEntryNumber": 4,
+      "nonExistEntryNumber": 5,
+      "selection0": {
+        "Systemsoftware": {
+          "meta": true,
+          "label": ["Betriebssystem (OS)", "Hypervisor", "Treiber", "Anderen Typ eintragen", "Kein Notiz-Eintrag"],
+          "value": ["Betriebssystem (OS)", "Hypervisor", "Treiber", "eintragen", "inexistent"],
+          "prompt": "Wähle den Systemsoftware-Typ",
+          "input": "Trage den Systemsoftware-Typ ein (Pflichtfeld)",
+          "printValue": "Software-Typ",
+          "manualEntryNumber": 3,
+          "nonExistEntryNumber": 4
+        },
+        "Client-Server- & Desktop-Applications": {
+          "meta": true,
+          "label": ["Database", "Business-Software", "Security & Admin Tools", "Anderen Typ eintragen", "Kein Notiz-Eintrag"],
+          "value": ["Database", "Business-Software", "Security & Admin Tools", "eintragen", "inexistent"],
+          "prompt": "Wähle den Applikations-Typ",
+          "input": "Trage den Applikations-Typ ein (Pflichtfeld)",
+          "printValue": "Software-Typ",
+          "manualEntryNumber": 3,
+          "nonExistEntryNumber": 4
+        },
+        "Web-Applications (Cloud)": {
+          "meta": true,
+          "label": ["Kollaboration-Software", "Business-Software", "Anderen Typ eintragen", "Kein Notiz-Eintrag"],
+          "value": ["Kollaboration-Software", "Business-Software", "eintragen", "inexistent"],
+          "prompt": "Wähle den Web-Application-Typ",
+          "input": "Trage den Web-Application-Typ ein (Pflichtfeld)",
+          "printValue": "Software-Typ",
+          "manualEntryNumber": 2,
+          "nonExistEntryNumber": 3,
+          "selection1": {
+            "always": {
+              "meta": true,
+              "label": ["Software as a Service (SaaS)", "Platform as a Service (PaaS)", "Infrastructure as a Service (IaaS)", "Servicemodell eintragen", "Servicemodell unbekannt", "Kein Notiz-Eintrag"],
+              "value": ["SaaS", "PaaS", "IaaS", "eintragen", "unbekannt", "inexistent"],
+              "prompt": "Wähle das Cloud-Servicemodell",
+              "input": "Trage das Cloud-Servicemodell ein (Pflichtfeld)",
+              "printValue": "Servicemodell",
+              "manualEntryNumber": 3,
+              "unknownEntryNumber": 4,
+              "nonExistEntryNumber": 5
+            }
+          }
+        },
+        "Infrastructure & Security-Software": {
+          "meta": true,
+          "label": ["Database", "Identity & Access Management (IAM)", "Monitoring", "Backup-Tools", "Anderen Typ eintragen", "Kein Notiz-Eintrag"],
+          "value": ["Database", "Identity & Access Management (IAM)", "Monitoring", "Backup-Tools", "eintragen", "inexistent"],
+          "prompt": "Wähle den Infrastructure- / Security-Typ",
+          "input": "Trage den Software-Typ ein (Pflichtfeld)",
+          "printValue": "Software-Typ",
+          "manualEntryNumber": 4,
+          "nonExistEntryNumber": 5
+        }
+      }
+    }
+  },
+  "noteMetaDocTagPool": {
+    "noteMetaDocTag0": { "dependsOnAllLabels": "Systemsoftware", "value": "Systemsoftware" },
+    "noteMetaDocTag1": { "dependsOnAllLabels": "Client-Server- & Desktop-Applications", "value": "On-Premise" },
+    "noteMetaDocTag2": { "dependsOnAllLabels": "Web-Applications (Cloud)", "value": "Cloud" },
+    "noteMetaDocTag3": { "dependsOnAllLabels": "Infrastructure & Security-Software", "value": "Infrastruktur-Software" },
+    "noteMetaDocTag4": { "dependsOnAllLabels": ["Infrastructure & Security-Software", "Identity & Access Management (IAM)"], "value": "Security" },
+    "noteMetaDocTag5": { "dependsOnAllLabels": ["Client-Server- & Desktop-Applications", "Security & Admin Tools"], "value": "Security" }
+  },
+  "noteExpandPool0": {
+    "title": ["## Erweiterte Informationen", "### Basisdaten"],
+    "tableFirstRowTitle": "Kategorie:",
+    "tableSecondRowTitle": "Wert:",
+    "noteExpand0": {
+      "excludeLabels": [ "Hypervisor", "Betriebssystem (OS)" ],
+      "multipleManual": true,
+      "label": ["Android", "BSD", "iOS", "iPadOS", "Linux", "MacOS", "Windows", "Windows Server", "Anderes Betriebssystem (OS) eintragen", "Betriebssystem (OS) unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["Android", "BSD", "iOS", "iPadOS", "Linux", "MacOS", "Windows", "Windows Server", "eintragen", "unbekannt", "inexistent"],
+      "prompt": "Welche Plattform wird unterstützt (Ziel-Betriebssystem / Plattform)?",
+      "input": "Supportete Plattform manuell eintragen",
+      "printValue": "Supportete Plattform",
+      "manualEntryNumber": 8,
+      "unknownEntryNumber": 9,
+      "nonExistEntryNumber": 10,
+      "selection0": {
+        "Linux": {
+          "multipleManual": true,
+          "label": ["Alma Linux", "Alpine", "Arch", "Debian", "Fedora", "Kali", "Manjaro", "Linux Mint", "Opensuse Leap", "Opensuse Tumbleweed", "Pop!_OS", "RHEL", "SteamOS", "SUSE Linux Enterprise Server (SLES)", "Rocky Linux", "Ubuntu", "Zorin OS", "Distribution eintragen", "Kein Notiz-Eintrag"],
+          "value": ["Alma Linux", "Alpine", "Arch", "Debian", "Fedora", "Kali", "Manjaro", "Linux Mint", "Opensuse Leap", "Opensuse Tumbleweed", "Pop!_OS", "RHEL", "SteamOS", "SUSE Linux Enterprise Server (SLES)", "Rocky Linux", "Ubuntu", "Zorin OS", "eintragen", "inexistent"],
+          "prompt": "Distribution eintragen",
+          "input": "Trage die Distribution ein (Pflichtfeld)",
+          "printValue": "Distribution",
+          "manualEntryNumber": 17,
+          "nonExistEntryNumber": 18,
+          "selection1": {
+            "always": {
+              "perItem": true,
+              "combineWithParent": true,
+              "label": [ "Version für {{item}} eintragen", "Version unbekannt", "Kein Notiz-Eintrag" ],
+              "value": [ "eintragen", "unbekannt", "inexistent" ],
+              "prompt": "Version für {{item}} wählen",
+              "input": "Trage die Version für {{item}} ein (z. B. 12, 45, 22.3)",
+              "printValue": "Version ({{item}})",
+              "manualEntryNumber": 0,
+              "unknownEntryNumber": 1,
+              "nonExistEntryNumber": 2
+            }
+          }
+        },
+        "Windows": {
+          "multipleManual": true,
+          "label": ["Windows 7", "Windows 10", "Windows 11", "Distribution eintragen", "Kein Notiz-Eintrag"],
+          "value": ["Windows 7", "Windows 10", "Windows 11", "eintragen", "inexistent"],
+          "prompt": "Distribution eintragen",
+          "input": "Trage die Distribution ein (Pflichtfeld)",
+          "printValue": "Distribution",
+          "manualEntryNumber": 3,
+          "nonExistEntryNumber": 4
+        }
+      }
+    },
+    "noteExpand1": {
+      "dependsOnAllLabels": "Client-Server- & Desktop-Applications",
+      "label": [ "Open Source / Community", "Hersteller eintragen", "Hersteller unbekannt", "Kein Notiz-Eintrag" ],
+      "value": [ "Open Source / Community", "eintragen", "unbekannt", "inexistent" ],
+      "prompt": "Hersteller wählen",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller / Anbieter",
+      "manualEntryNumber": 1,
+      "unknownEntryNumber": 2,
+      "nonExistEntryNumber": 3
+    },
+    "noteExpand2": {
+      "dependsOnAllLabels": "Web-Applications (Cloud)",
+      "label": ["Microsoft", "Google", "Salesforce", "Atlassian", "Slack", "Zoom", "SAP", "ServiceNow", "Workday", "Bexio", "Abacus", "HubSpot", "Anbieter eintragen", "Anbieter unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["Microsoft", "Google", "Salesforce", "Atlassian", "Slack", "Zoom", "SAP", "ServiceNow", "Workday", "Bexio", "Abacus", "HubSpot", "eintragen", "unbekannt", "inexistent"],
+      "prompt": "Cloud-Anbieter wählen",
+      "input": "Trage den Cloud-Anbieter ein (Pflichtfeld)",
+      "printValue": "Hersteller / Anbieter",
+      "manualEntryNumber": 12,
+      "unknownEntryNumber": 13,
+      "nonExistEntryNumber": 14
+    },
+    "noteExpand3": {
+      "dependsOnAllLabels": "Infrastructure & Security-Software",
+      "label": ["Microsoft", "Veeam", "Commvault", "Acronis", "Rubrik", "Cohesity", "Okta", "Paessler (PRTG)", "Zabbix", "Checkmk", "Datadog", "Splunk", "Open Source / Community", "Hersteller eintragen", "Hersteller unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["Microsoft", "Veeam", "Commvault", "Acronis", "Rubrik", "Cohesity", "Okta", "Paessler", "Zabbix", "Checkmk", "Datadog", "Splunk", "Open Source / Community", "eintragen", "unbekannt", "inexistent"],
+      "prompt": "Hersteller wählen",
+      "input": "Trage den Hersteller ein (Pflichtfeld)",
+      "printValue": "Hersteller / Anbieter",
+      "manualEntryNumber": 13,
+      "unknownEntryNumber": 14,
+      "nonExistEntryNumber": 15
+    },
+    "noteExpand4": {
+      "excludeLabels": [ "Hypervisor", "Betriebssystem (OS)" ],
+      "label": ["Version eintragen", "Rolling Release / SaaS (immer aktuell)", "Version unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["eintragen", "Rolling Release / SaaS", "unbekannt", "inexistent"],
+      "prompt": "Software-Version angeben",
+      "input": "Trage die Version ein (z. B. 24H2, 16.4, v2.1.0)",
+      "printValue": "Version",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 2,
+      "nonExistEntryNumber": 3
+    },
+    "noteExpand5": {
+      "label": ["Abonnement (Subscription)", "Concurrent User", "Core- / CPU-basiert", "Device-basiert", "Enterprise Agreement (EA)", "Freeware", "Named User", "OEM-Lizenz", "Open Source (GPL / MIT / Apache)", "Perpetual (Dauerlizenz)", "Anderen Lizenz-Typ eintragen", "Lizenz-Typ unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["Abonnement (Subscription)", "Concurrent User", "Core- / CPU-basiert", "Device-basiert", "Enterprise Agreement (EA)", "Freeware", "Named User", "OEM-Lizenz", "Open Source", "Perpetual (Dauerlizenz)", "eintragen", "unbekannt", "inexistent"],
+      "prompt": "Wähle den Lizenz-Typ",
+      "input": "Trage den Lizenz-Typ ein (Pflichtfeld)",
+      "printValue": "Lizenz-Typ",
+      "manualEntryNumber": 10,
+      "unknownEntryNumber": 11,
+      "nonExistEntryNumber": 12
+    },
+    "noteExpand6": {
+      "excludeLabels": "Open Source",
+      "label": ["Anzahl Lizenzen / Seats eintragen", "Unlimitiert / Site-Lizenz", "Anzahl unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["eintragen", "Unlimitiert / Site-Lizenz", "unbekannt", "inexistent"],
+      "prompt": "Anzahl der Lizenzen / Seats",
+      "input": "Trage die Anzahl ein (z. B. 25 User, 16 Cores, 1 Instanz)",
+      "printValue": "Anzahl",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 2,
+      "nonExistEntryNumber": 3
+    }
+  },
+  "noteExpandPool1": {
+    "title": "### Betrieb & Hosting",
+    "tableFirstRowTitle": "Kategorie:",
+    "tableSecondRowTitle": "Wert:",
+    "noteExpand7": {
+      "vaultLookup": true,
+      "vaultLookupQuery": "Infrastructure",
+      "multipleManual": true,
+      "prompt": "Auf welchem Host ist die Software installiert?",
+      "input": "Hostnamen manuell eintragen",
+      "printValue": "Installiert"
+    },
+    "noteExpand8": {
+      "dependsOnLabel": [ "Client-Server- & Desktop-Applications", "Infrastructure & Security-Software" ],
+      "label": [ "Nativ / Direkt installiert", "Docker / Container", "Kubernetes / Pod", "Terminalserver / RDS", "Andere Laufzeitumgebung eintragen", "Laufzeitumgebung unbekannt", "Kein Notiz-Eintrag" ],
+      "value": [ "Nativ / Direkt installiert", "Docker / Container", "Kubernetes / Pod", "Terminalserver / RDS", "eintragen", "unbekannt", "inexistent" ],
+      "prompt": "Wähle die Laufzeitumgebung / Deployment-Art",
+      "input": "Trage die Laufzeitumgebung ein (Pflichtfeld)",
+      "printValue": "Laufzeitumgebung",
+      "manualEntryNumber": 4,
+      "unknownEntryNumber": 5,
+      "nonExistEntryNumber": 6,
+      "selection0": {
+        "Docker / Container, Kubernetes / Pod": {
+          "label": [ "Image / Container-Name eintragen", "Image / Container-Name unbekannt", "Kein Notiz-Eintrag" ],
+          "value": [ "eintragen", "unbekannt", "inexistent" ],
+          "prompt": "Container-Image oder Pod-Name",
+          "input": "Trage das Image / den Container-Namen ein (z. B. nginx:latest oder paperless-ngx)",
+          "printValue": "Container / Image",
+          "manualEntryNumber": 0,
+          "unknownEntryNumber": 1,
+          "nonExistEntryNumber": 2
+        }
+      }
+    },
+    "noteExpand9": {
+      "label": ["Ablaufdatum / SLA eintragen", "Unbefristet / Kein Ablaufdatum", "Automatische Verlängerung (Auto-Renewal)", "Gültigkeit / SLA unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["eintragen", "Unbefristet", "Auto-Renewal", "unbekannt", "inexistent"],
+      "prompt": "Gültigkeit (Vertragsende / EoL) oder SLA",
+      "input": "Trage Ablaufdatum (YYYY-MM-DD) und/oder SLA-Level ein (z. B. 2027-12-31 / 99.9% SLA)",
+      "printValue": "Gültigkeit / SLA",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 3,
+      "nonExistEntryNumber": 4
+    },
+    "noteExpand10": {
+      "multipleManual": true,
+      "label": ["Jon Doe", "Verantwortliche Person eintragen", "Verantwortliche Person unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["Jon Doe", "eintragen", "unbekannt", "inexistent"],
+      "prompt": "Verantwortliche Person",
+      "input": "Trage die verantwortliche Person ein (Pflichtfeld)",
+      "printValue": "Verantwortliche Person",
+      "manualEntryNumber": 1,
+      "unknownEntryNumber": 2,
+      "nonExistEntryNumber": 3
+    },
+    "noteExpand11": {
+      "dependsOnAllLabels": "Web-Applications (Cloud)",
+      "label": ["Instanz-URL / Tenant-Adresse eintragen", "URL unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["eintragen", "unbekannt", "inexistent"],
+      "prompt": "Instanz-URL / Login-Portal",
+      "input": "Trage die URL der Web-Applikation ein (z. B. https://office.com)",
+      "printValue": "Instanz-URL",
+      "manualEntryNumber": 0,
+      "unknownEntryNumber": 1,
+      "nonExistEntryNumber": 2
+    },
+    "noteExpand12": {
+      "dependsOnAllLabels": "Web-Applications (Cloud)",
+      "label": ["Asien-Pazifik (APAC)", "Europa (EMEA)", "Naher Osten & Afrika", "Nord- & Südamerika (AMER)"],
+      "value": ["Asien-Pazifik (APAC)", "Europa (EMEA)", "Naher Osten & Afrika", "Nord- & Südamerika (AMER)"],
+      "prompt": "Datenregion Auswahl",
+      "printValue": "Datenregion",
+      "selection0": {
+        "Asien-Pazifik (APAC)": {
+          "label": ["Japan, Tokio", "Japan, Osaka", "Südkorea, Seoul", "Südkorea, Busan", "Singapur, Singapur", "Indien, Mumbai", "Indien, Hyderabad", "Indien, Pune", "Indonesien, Jakarta", "Malaysia, Kuala Lumpur", "Thailand, Bangkok", "Hongkong, Hongkong", "Taiwan, Changhua", "China, Peking", "China, Ningxia", "China, Shanghai", "Australien, Sydney", "Australien, Melbourne", "Australien, Canberra", "Neuseeland, Auckland", "Land, Stadt eintragen", "Land, Stadt unbekannt", "Kein Notiz-Eintrag"],
+          "value": ["Japan, Tokio", "Japan, Osaka", "Südkorea, Seoul", "Südkorea, Busan", "Singapur, Singapur", "Indien, Mumbai", "Indien, Hyderabad", "Indien, Pune", "Indonesien, Jakarta", "Malaysia, Kuala Lumpur", "Thailand, Bangkok", "Hongkong, Hongkong", "Taiwan, Changhua", "China, Peking", "China, Ningxia", "China, Shanghai", "Australien, Sydney", "Australien, Melbourne", "Australien, Canberra", "Neuseeland, Auckland", "eintragen", "unbekannt", "inexistent"],
+          "prompt": "Datenstandort wählen",
+          "input": "Trage den Datenstandort ein (Pflichtfeld)",
+          "printValue": "Datenstandort",
+          "manualEntryNumber": 20,
+          "unknownEntryNumber": 21,
+          "nonExistEntryNumber": 22
+        },
+        "Europa (EMEA)": {
+          "label": ["Schweiz, Zürich", "Schweiz, Genf", "Deutschland, Frankfurt", "Deutschland, Berlin", "Österreich, Wien", "Niederlande, Amsterdam", "Belgien, St. Ghislain", "Frankreich, Paris", "Frankreich, Marseille", "Großbritannien, London", "Großbritannien, Manchester", "Irland, Dublin", "Italien, Mailand", "Italien, Turin", "Spanien, Madrid", "Spanien, Aragón", "Schweden, Stockholm", "Schweden, Gävle", "Norwegen, Oslo", "Finnland, Hamina", "Polen, Warschau", "Land, Stadt eintragen", "Land, Stadt unbekannt", "Kein Notiz-Eintrag"],
+          "value": ["Schweiz, Zürich", "Schweiz, Genf", "Deutschland, Frankfurt", "Deutschland, Berlin", "Österreich, Wien", "Niederlande, Amsterdam", "Belgien, St. Ghislain", "Frankreich, Paris", "Frankreich, Marseille", "Großbritannien, London", "Großbritannien, Manchester", "Irland, Dublin", "Italien, Mailand", "Italien, Turin", "Spanien, Madrid", "Spanien, Aragón", "Schweden, Stockholm", "Schweden, Gävle", "Norwegen, Oslo", "Finnland, Hamina", "Polen, Warschau", "eintragen", "unbekannt", "inexistent"],
+          "prompt": "Datenstandort wählen",
+          "input": "Trage den Datenstandort ein (Pflichtfeld)",
+          "printValue": "Datenstandort",
+          "manualEntryNumber": 21,
+          "unknownEntryNumber": 22,
+          "nonExistEntryNumber": 23
+        },
+        "Naher Osten & Afrika": {
+          "label": ["Vereinigte Arabische Emirate, Dubai", "Vereinigte Arabische Emirate, Abu Dhabi", "Saudi-Arabien, Riad", "Saudi-Arabien, Dammam", "Katar, Doha", "Bahrain, Manama", "Israel, Tel Aviv", "Südafrika, Johannesburg", "Südafrika, Kapstadt", "Land, Stadt eintragen", "Land, Stadt unbekannt", "Kein Notiz-Eintrag"],
+          "value": ["Vereinigte Arabische Emirate, Dubai", "Vereinigte Arabische Emirate, Abu Dhabi", "Saudi-Arabien, Riad", "Saudi-Arabien, Dammam", "Katar, Doha", "Bahrain, Manama", "Israel, Tel Aviv", "Südafrika, Johannesburg", "Südafrika, Kapstadt", "eintragen", "unbekannt", "inexistent"],
+          "prompt": "Datenstandort wählen",
+          "input": "Trage den Datenstandort ein (Pflichtfeld)",
+          "printValue": "Datenstandort",
+          "manualEntryNumber": 9,
+          "unknownEntryNumber": 10,
+          "nonExistEntryNumber": 11
+        },
+        "Nord- & Südamerika (AMER)": {
+          "label": ["USA, North Virginia (Ashburn)", "USA, Ohio (Columbus)", "USA, Oregon (Boardman)", "USA, Nordkalifornien (San Francisco / San José)", "USA, Südkalifornien (Los Angeles)", "USA, Texas (Dallas / San Antonio)", "USA, Iowa (Council Bluffs)", "USA, South Carolina (Moncks Corner)", "USA, Illinois (Chicago)", "USA, Arizona (Phoenix)", "Kanada, Toronto", "Kanada, Montreal", "Kanada, Calgary", "Brasilien, São Paulo", "Chile, Santiago", "Mexiko, Querétaro", "Land, Stadt eintragen", "Land, Stadt unbekannt", "Kein Notiz-Eintrag"],
+          "value": ["USA, North Virginia (Ashburn)", "USA, Ohio (Columbus)", "USA, Oregon (Boardman)", "USA, Nordkalifornien (San Francisco / San José)", "USA, Südkalifornien (Los Angeles)", "USA, Texas (Dallas / San Antonio)", "USA, Iowa (Council Bluffs)", "USA, South Carolina (Moncks Corner)", "USA, Illinois (Chicago)", "USA, Arizona (Phoenix)", "Kanada, Toronto", "Kanada, Montreal", "Kanada, Calgary", "Brasilien, São Paulo", "Chile, Santiago", "Mexiko, Querétaro", "eintragen", "unbekannt", "inexistent"],
+          "prompt": "Datenstandort wählen",
+          "input": "Trage den Datenstandort ein (Pflichtfeld)",
+          "printValue": "Datenstandort",
+          "manualEntryNumber": 16,
+          "unknownEntryNumber": 17,
+          "nonExistEntryNumber": 18
+        }
+      }
+    },
+    "noteExpand13": {
+      "dependsOnAllLabels": ["Systemsoftware", "Betriebssystem (OS)"],
+      "label": ["Android", "BSD", "iOS", "iPadOS", "Linux", "MacOS", "Windows", "Windows Server", "Anderes Betriebssystem (OS) eintragen", "Betriebssystem (OS) unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["Android", "BSD", "iOS", "iPadOS", "Linux", "MacOS", "Windows", "Windows Server", "eintragen", "unbekannt", "inexistent"],
+      "prompt": "Betriebssystem (OS) wählen",
+      "input": "Trage ein Betriebssystem (OS) ein (Pflichtfeld)",
+      "printValue": "Betriebssystem (OS)",
+      "manualEntryNumber": 8,
+      "unknownEntryNumber": 9,
+      "nonExistEntryNumber": 10,
+      "selection0": {
+        "Linux": {
+          "label": ["Alma Linux", "Alpine", "Arch", "Debian", "Fedora", "Kali", "Manjaro", "Linux Mint", "Opensuse Leap", "Opensuse Tumbleweed", "Pop!_OS", "RHEL", "SteamOS", "SUSE Linux Enterprise Server (SLES)", "Rocky Linux", "Ubuntu", "Zorin OS", "Distribution eintragen", "Kein Notiz-Eintrag"],
+          "value": ["Alma Linux", "Alpine", "Arch", "Debian", "Fedora", "Kali", "Manjaro", "Linux Mint", "Opensuse Leap", "Opensuse Tumbleweed", "Pop!_OS", "RHEL", "SteamOS", "SUSE Linux Enterprise Server (SLES)", "Rocky Linux", "Ubuntu", "Zorin OS", "eintragen", "inexistent"],
+          "prompt": "Distribution eintragen",
+          "input": "Trage die Distribution ein (Pflichtfeld)",
+          "printValue": "Distribution",
+          "manualEntryNumber": 17,
+          "nonExistEntryNumber": 18
+        },
+        "always": {
+          "label": ["Betriebssystem (OS) Version eintragen", "Betriebssystem (OS) Version unbekannt", "Kein Notiz-Eintrag"],
+          "value": ["eintragen", "unbekannt", "inexistent"],
+          "prompt": "Betriebssystem (OS) Version eintragen",
+          "input": "Trage die Betriebssystem (OS)-Version ein (Pflichtfeld)",
+          "printValue": "Betriebssystem (OS) Version",
+          "manualEntryNumber": 0,
+          "unknownEntryNumber": 1,
+          "nonExistEntryNumber": 2
+        }
+      }
+    },
+    "noteExpand14": {
+      "dependsOnAllLabels": ["Systemsoftware", "Hypervisor"],
+      "label": ["Citrix Xen-Server", "KVM / QUEMU", "Microsoft Hyper-V", "Nutanix AHV", "OpenShift", "OpenStack", "OpenNebula", "Proxmox VE", "Virtuozzo", "VMware ESXi / vSphere", "XCP-ng", "ZStack", "Hypervisor eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Citrix Xen-Server", "KVM / QUEMU", "Microsoft Hyper-V", "Nutanix AHV", "OpenShift", "OpenStack", "OpenNebula", "Proxmox VE", "Virtuozzo", "VMware ESXi / vSphere", "XCP-ng", "ZStack", "eintragen", "inexistent"],
+      "prompt": "Hypervisor-Produkt wählen",
+      "input": "Trage ein Hypervisor-Produkt ein (Pflichtfeld)",
+      "printValue": "Hypervisor-Produkt",
+      "manualEntryNumber": 12,
+      "nonExistEntryNumber": 13
+    },
+
+    "noteExpand15": {
+      "dependsOnAllLabels": ["Systemsoftware", "Treiber"],
+      "label": ["GPU / Grafiktreiber", "Netzwerk / NIC-Treiber", "Storage / RAID-Controller", "Chipsatz / Firmware", "Drucker- / Peripherietreiber", "Anderen Treibertyp eintragen", "Kein Notiz-Eintrag"],
+      "value": ["GPU / Grafiktreiber", "Netzwerk / NIC-Treiber", "Storage / RAID-Controller", "Chipsatz / Firmware", "Drucker- / Peripherietreiber", "eintragen", "inexistent"],
+      "prompt": "Treiber-Kategorie wählen",
+      "input": "Trage die Treiber-Kategorie ein (Pflichtfeld)",
+      "printValue": "Treiber-Kategorie",
+      "manualEntryNumber": 5,
+      "nonExistEntryNumber": 6
+    },
+    "noteExpand16": {
+      "dependsOnLabel": ["Database"],
+      "label": ["Microsoft SQL Server", "PostgreSQL", "MySQL", "MariaDB", "Oracle Database", "MongoDB", "Redis", "SQLite", "Elasticsearch", "Andere Datenbank-Engine eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Microsoft SQL Server", "PostgreSQL", "MySQL", "MariaDB", "Oracle Database", "MongoDB", "Redis", "SQLite", "Elasticsearch", "eintragen", "inexistent"],
+      "prompt": "Datenbank-Engine wählen",
+      "input": "Trage die Datenbank-Engine ein (Pflichtfeld)",
+      "printValue": "Datenbank-Engine",
+      "manualEntryNumber": 9,
+      "nonExistEntryNumber": 10,
+      "selection0": {
+        "always": {
+          "label": ["Datenbank Version eintragen", "Datenbank Version unbekannt", "Kein Notiz-Eintrag"],
+          "value": ["eintragen", "unbekannt", "inexistent"],
+          "prompt": "Datenbank Version eintragen",
+          "input": "Trage die Datenbank Version ein (Pflichtfeld)",
+          "printValue": "Datenbank Version",
+          "manualEntryNumber": 0,
+          "unknownEntryNumber": 1,
+          "nonExistEntryNumber": 2
+        }
+      }
+    },
+    "noteExpand17": {
+      "dependsOnAllLabels": ["Client-Server- & Desktop-Applications", "Business-Software"],
+      "label": ["ERP (z. B. SAP, Abacus, Navision)", "CRM-Client", "Buchhaltung / Finanzen", "HR / Personalwesen", "DMS / Archivierung", "CAD / Konstruktion", "Office-Suite (Lokal)", "Branchensoftware / Fachapplikation", "Andere Business-Software eintragen", "Kein Notiz-Eintrag"],
+      "value": ["ERP", "CRM-Client", "Buchhaltung / Finanzen", "HR / Personalwesen", "DMS / Archivierung", "CAD / Konstruktion", "Office-Suite", "Fachapplikation", "eintragen", "inexistent"],
+      "prompt": "Bereich der Business-Software wählen",
+      "input": "Trage den Bereich ein (Pflichtfeld)",
+      "printValue": "Fachbereich / Kategorie",
+      "manualEntryNumber": 8,
+      "nonExistEntryNumber": 9
+    },
+    "noteExpand18": {
+      "dependsOnAllLabels": ["Client-Server- & Desktop-Applications", "Security & Admin Tools"],
+      "label": ["Endpoint Detection & Response (EDR)", "Antivirus / Anti-Malware", "Remote Monitoring & Management (RMM)", "Fernwartung (z. B. TeamViewer, AnyDesk)", "Passwort-Manager", "Festplattenverschlüsselung (z. B. BitLocker)", "Admin- / Netzwerk-Toolkit", "Anderes Tool eintragen", "Kein Notiz-Eintrag"],
+      "value": ["EDR", "Antivirus / Anti-Malware", "RMM", "Fernwartung", "Passwort-Manager", "Festplattenverschlüsselung", "Admin- / Netzwerk-Toolkit", "eintragen", "inexistent"],
+      "prompt": "Security- / Admin-Tool Kategorie wählen",
+      "input": "Trage die Tool-Kategorie ein (Pflichtfeld)",
+      "printValue": "Tool-Kategorie",
+      "manualEntryNumber": 7,
+      "nonExistEntryNumber": 8
+    },
+    "noteExpand19": {
+      "dependsOnAllLabels": ["Web-Applications (Cloud)", "Kollaboration-Software"],
+      "label": ["Microsoft 365 (Teams / SharePoint / Exchange)", "Google Workspace", "Slack", "Zoom", "Atlassian Confluence / Jira", "Notion", "Miro", "Nextcloud", "Andere Kollaboration-Software eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Microsoft 365", "Google Workspace", "Slack", "Zoom", "Atlassian Confluence / Jira", "Notion", "Miro", "Nextcloud", "eintragen", "inexistent"],
+      "prompt": "Kollaborations-Plattform wählen",
+      "input": "Trage die Kollaborations-Plattform ein (Pflichtfeld)",
+      "printValue": "Plattform / Produkt",
+      "manualEntryNumber": 8,
+      "nonExistEntryNumber": 9
+    },
+    "noteExpand20": {
+      "dependsOnAllLabels": ["Web-Applications (Cloud)", "Business-Software"],
+      "label": ["Salesforce", "HubSpot", "SAP S/4HANA Cloud", "Dynamics 365", "ServiceNow", "Workday", "Bexio", "Abacus Cloud", "Andere Cloud-Business-Software eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Salesforce", "HubSpot", "SAP S/4HANA Cloud", "Dynamics 365", "ServiceNow", "Workday", "Bexio", "Abacus Cloud", "eintragen", "inexistent"],
+      "prompt": "Cloud-Business-Lösung wählen",
+      "input": "Trage die Cloud-Business-Lösung ein (Pflichtfeld)",
+      "printValue": "Plattform / Produkt",
+      "manualEntryNumber": 8,
+      "nonExistEntryNumber": 9
+    },
+    "noteExpand21": {
+      "dependsOnAllLabels": ["Infrastructure & Security-Software", "Identity & Access Management (IAM)"],
+      "label": ["Microsoft Entra ID (Azure AD)", "Active Directory (On-Premise)", "Okta", "Keycloak", "Auth0", "Ping Identity", "JumpCloud", "Anderes IAM-System eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Microsoft Entra ID", "Active Directory", "Okta", "Keycloak", "Auth0", "Ping Identity", "JumpCloud", "eintragen", "inexistent"],
+      "prompt": "IAM-System wählen",
+      "input": "Trage das IAM-System ein (Pflichtfeld)",
+      "printValue": "IAM-Produkt",
+      "manualEntryNumber": 7,
+      "nonExistEntryNumber": 8,
+      "selection0": {
+        "always": {
+          "label": ["OIDC / OAuth 2.0", "SAML 2.0", "LDAP / LDAPS", "Kerberos", "RADIUS", "Anderes Protokoll eintragen", "Kein Notiz-Eintrag"],
+          "value": ["OIDC / OAuth 2.0", "SAML 2.0", "LDAP / LDAPS", "Kerberos", "RADIUS", "eintragen", "inexistent"],
+          "prompt": "Primäres Authentifizierungs-Protokoll",
+          "input": "Trage das Protokoll ein (Pflichtfeld)",
+          "printValue": "SSO / Auth-Protokoll",
+          "manualEntryNumber": 5,
+          "nonExistEntryNumber": 6,
+          "multipleManual": true
+        }
+      }
+    },
+    "noteExpand22": {
+      "dependsOnAllLabels": ["Infrastructure & Security-Software", "Monitoring"],
+      "label": ["PRTG Network Monitor", "Zabbix", "Checkmk", "Prometheus & Grafana", "Datadog", "Nagios / Icinga", "Dynatrace", "Splunk", "Anderes Monitoring-Tool eintragen", "Kein Notiz-Eintrag"],
+      "value": ["PRTG", "Zabbix", "Checkmk", "Prometheus & Grafana", "Datadog", "Nagios / Icinga", "Dynatrace", "Splunk", "eintragen", "inexistent"],
+      "prompt": "Monitoring-Lösung wählen",
+      "input": "Trage die Monitoring-Lösung ein (Pflichtfeld)",
+      "printValue": "Monitoring-Produkt",
+      "manualEntryNumber": 8,
+      "nonExistEntryNumber": 9
+    },
+    "noteExpand23": {
+      "dependsOnAllLabels": ["Infrastructure & Security-Software", "Backup-Tools"],
+      "label": ["Veeam Backup & Replication", "Commvault", "Acronis Cyber Protect", "Rubrik", "Cohesity", "Veritas NetBackup", "Proxmox Backup Server", "BorgBackup / Restic", "Anderes Backup-Tool eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Veeam Backup & Replication", "Commvault", "Acronis Cyber Protect", "Rubrik", "Cohesity", "Veritas NetBackup", "Proxmox Backup Server", "BorgBackup / Restic", "eintragen", "inexistent"],
+      "prompt": "Backup-Lösung wählen",
+      "input": "Trage die Backup-Lösung ein (Pflichtfeld)",
+      "printValue": "Backup-Produkt",
+      "manualEntryNumber": 8,
+      "nonExistEntryNumber": 9,
+      "selection0": {
+        "always": {
+          "label": ["NAS / SMB / NFS", "SAN / FC", "Cloud Object Storage (S3 / Azure Blob)", "Tape Library (LTO)", "Dedizierte Backup-Appliance", "Anderes Backup-Ziel eintragen", "Kein Notiz-Eintrag"],
+          "value": ["NAS / SMB / NFS", "SAN / FC", "Cloud Object Storage", "Tape Library (LTO)", "Backup-Appliance", "eintragen", "inexistent"],
+          "prompt": "Primäres Backup-Ziel / Repository",
+          "input": "Trage das Backup-Ziel ein (Pflichtfeld)",
+          "printValue": "Backup-Ziel",
+          "manualEntryNumber": 5,
+          "nonExistEntryNumber": 6,
+          "multipleManual": true
+        }
+      }
+    },
+    "noteExpand24": {
+      "vaultLookup": true,
+      "excludeLabels": [ "Hypervisor", "Betriebssystem (OS)" ],
+      "vaultLookupQuery": [ "Infrastructure", "Software" ],
+      "multipleManual": true,
+      "prompt": "Technische Abhängigkeit (Host-Server, Datenbank, IdP / SSO)",
+      "input": "Trage ein übergeordnetes System oder einen Dienst ein",
+      "printValue": "Abhängigkeiten"
+    }
+  },
+  "sampleContentPool": {
+    "title": "Ausführliche Beschreibung",
+    "sampleContent0": {
+      "value": "%%Hier können ausführliche Informationen zur Software und deren Konfiguration eingetragen werden.%%\n\n"
+    },
+    "sampleContent1": {
+      "value": "%%**Allgemeine Daten zur Software**%%\n%%*Name/Bezeichnung, eindeutige ID, Release-Zyklus, Status (Produktiv, Test, Abgekündigt), Lizenz- und Vertragsdetails, Support- bzw. EoL-Zeitraum*%%\n\n"
+    },
+    "sampleContent2": {
+      "value": "%%**Zweck und Nutzen:**%%\n%%*Kurzbeschreibung des Einsatzzwecks, Hauptnutzer und Fachbereiche, Anwendungsfälle, geschäftlicher oder technischer Nutzen*%%\n\n"
+    },
+    "sampleContent3": {
+      "value": "%%**Funktionsumfang & Konfiguration:**%%\n%%*Hauptfunktionen und Module, wichtige Konfigurationsparameter, Installationspfade, Ports, Dienste, Backup- und Update-Strategie*%%\n\n"
+    },
+    "sampleContent4": {
+      "value": "%%**Abhängigkeiten und Schnittstellen:**%%\n%%*Benötigte Laufzeitumgebungen, Datenbanken, APIs, SSO/IAM-Anbindung (z. B. Entra ID, LDAP), Firewall-Freigaben, externe Cloud-Dienste*%%\n\n"
+    },
+    "sampleContent5": {
+      "value": "%%**Daten, Sicherheit und Berechtigungen:**%%\n%%*Verarbeitete Datenkategorien, Speicherort, Datenschutzanforderungen (DSG/DSGVO), Rollen- und Berechtigungskonzept, Verschlüsselung*%%\n\n"
+    },
+    "sampleContent6": {
+      "value": "%%Hinweise zur Anwendung: Passe Details an Zielgruppe und Sicherheitsvorgaben an. Halte Versions- und Lizenzangaben aktuell.%%\n"
+    }
+  },
+  "internalReferencesPool": {
+    "title": "Interne Verweise",
+    "internalRef0": { "value": "{{Kontext}}" },
+    "internalRef1": { "value": "{{noteMainRange}}" },
+    "internalRef2": { "value": "{{durabilityValue}}" },
+    "internalRef3": { "value": "{{Software-Klasse}}" },
+    "internalRef4": { "value": "{{Software-Typ}}" },
+    "internalRef5": { "value": "{{Vertraulichkeit}}" },
+    "internalRef6": { "value": "{{Hersteller / Anbieter}}" },
+    "internalRef7": { "value": "{{Betriebssystem (OS)}}" },
+    "internalRef8": { "value": "{{Hypervisor-Produkt}}" },
+    "internalRef9": { "value": "{{Datenbank-Engine}}" },
+    "internalRef10": { "value": "{{Plattform / Produkt}}" },
+    "internalRef11": { "value": "{{IAM-Produkt}}" },
+    "internalRef12": { "value": "{{Monitoring-Produkt}}" },
+    "internalRef13": { "value": "{{Backup-Produkt}}" },
+    "internalRef14": { "value": "{{Installiert}}" },
+    "internalRef15": { "value": "{{Laufzeitumgebung}}" },
+    "internalRef16": { "value": "{{Abhängigkeiten}}" }
+  }
+}
