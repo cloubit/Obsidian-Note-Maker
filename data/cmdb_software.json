@@ -10,8 +10,8 @@
   },
   "noteMetaDocPool": {
     "noteMetaDoc0": {
-      "label": ["Systemsoftware", "Client-Server- & Desktop-Applications", "Web-Applications (Cloud)", "Infrastructure & Security-Software", "Andere Software-Klasse eintragen", "Kein Notiz-Eintrag"],
-      "value": ["Systemsoftware", "Client-Server- & Desktop-Applications", "Web-Applications (Cloud)", "Infrastructure & Security-Software", "anderer", "inexistent"],
+      "label": ["Systemsoftware", "Client-Server- & Desktop-Applikation", "Web-Applications (Cloud)", "Infrastruktur & Security-Software", "Andere Software-Klasse eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Systemsoftware", "Client-Server- & Desktop-Applikation", "Web-Applications (Cloud)", "Infrastruktur & Security-Software", "andere", "inexistent"],
       "prompt": "Wähle eine Software-Klasse",
       "input": "Trage eine Software-Klasse ein (Pflichtfeld)",
       "printValue": "Software-Klasse",
@@ -28,10 +28,10 @@
           "manualEntryNumber": 3,
           "nonExistEntryNumber": 4
         },
-        "Client-Server- & Desktop-Applications": {
+        "Client-Server- & Desktop-Applikation": {
           "meta": true,
-          "label": ["Database", "Business-Software", "Security & Admin Tools", "Anderen Typ eintragen", "Kein Notiz-Eintrag"],
-          "value": ["Database", "Business-Software", "Security & Admin Tools", "eintragen", "inexistent"],
+          "label": ["Datenbank", "Business-Software", "Security- & Admin Tools", "Anderen Typ eintragen", "Kein Notiz-Eintrag"],
+          "value": ["Datenbank", "Business-Software", "Security- & Admin Tools", "eintragen", "inexistent"],
           "prompt": "Wähle den Applikations-Typ",
           "input": "Trage den Applikations-Typ ein (Pflichtfeld)",
           "printValue": "Software-Typ",
@@ -40,31 +40,36 @@
         },
         "Web-Applications (Cloud)": {
           "meta": true,
-          "label": ["Kollaboration-Software", "Business-Software", "Anderen Typ eintragen", "Kein Notiz-Eintrag"],
-          "value": ["Kollaboration-Software", "Business-Software", "eintragen", "inexistent"],
+          "label": ["Authentifizierung", "Business-Software", "Dateispeicher", "E-Mail", "Kollaboration-Software", "Zahlungs-Service", "Anderen Typ eintragen", "Kein Notiz-Eintrag"],
+          "value": ["Authentifizierung", "Business-Software", "Dateispeicher", "E-Mail", "Kollaboration-Software", "Zahlungs-Service", "eintragen", "inexistent"],
           "prompt": "Wähle den Web-Application-Typ",
           "input": "Trage den Web-Application-Typ ein (Pflichtfeld)",
           "printValue": "Software-Typ",
-          "manualEntryNumber": 2,
-          "nonExistEntryNumber": 3,
+          "manualEntryNumber": 6,
+          "nonExistEntryNumber": 7,
           "selection1": {
             "always": {
               "meta": true,
-              "label": ["Software as a Service (SaaS)", "Platform as a Service (PaaS)", "Infrastructure as a Service (IaaS)", "Servicemodell eintragen", "Servicemodell unbekannt", "Kein Notiz-Eintrag"],
-              "value": ["SaaS", "PaaS", "IaaS", "eintragen", "unbekannt", "inexistent"],
-              "prompt": "Wähle das Cloud-Servicemodell",
-              "input": "Trage das Cloud-Servicemodell ein (Pflichtfeld)",
-              "printValue": "Servicemodell",
-              "manualEntryNumber": 3,
-              "unknownEntryNumber": 4,
-              "nonExistEntryNumber": 5
+              "label": ["Community Cloud", "Hybrid-Cloud", "Multi-Cloud", "Private-Cloud", "Public-Cloud", "Bereitstellungsmodell eintragen", "Bereitstellungsmodell unbekannt", "Kein Notiz-Eintrag"],
+              "value": ["Community Cloud", "Hybrid-Cloud", "Multi-Cloud", "Private-Cloud", "Public-Cloud", "eintragen", "unbekannt", "inexistent"],
+              "prompt": "Wähle ein Bereitstellungsmodell",
+              "input": "Trage ein Bitstellungsmodell ein (Pflichtfeld)",
+              "printValue": "Bereitstellungsmodell",
+              "manualEntryNumber": 5,
+              "unknownEntryNumber": 6,
+              "nonExistEntryNumber": 7
+            },
+            "*": {
+              "meta": true,
+              "value": ["SaaS"],
+              "printValue": "Servicemodell"
             }
           }
         },
-        "Infrastructure & Security-Software": {
+        "Infrastruktur & Security-Software": {
           "meta": true,
-          "label": ["Database", "Identity & Access Management (IAM)", "Monitoring", "Backup-Tools", "Anderen Typ eintragen", "Kein Notiz-Eintrag"],
-          "value": ["Database", "Identity & Access Management (IAM)", "Monitoring", "Backup-Tools", "eintragen", "inexistent"],
+          "label": ["Datenbank", "Identity & Access Management (IAM)", "Monitoring", "Backup-Software", "Anderen Typ eintragen", "Kein Notiz-Eintrag"],
+          "value": ["Datenbank", "Identity & Access Management (IAM)", "Monitoring", "Backup-Software", "eintragen", "inexistent"],
           "prompt": "Wähle den Infrastructure- / Security-Typ",
           "input": "Trage den Software-Typ ein (Pflichtfeld)",
           "printValue": "Software-Typ",
@@ -75,31 +80,25 @@
     }
   },
   "noteMetaDocTagPool": {
-    "noteMetaDocTag0": { "dependsOnAllLabels": "Systemsoftware", "value": "Systemsoftware" },
-    "noteMetaDocTag1": { "dependsOnAllLabels": "Client-Server- & Desktop-Applications", "value": "On-Premise" },
-    "noteMetaDocTag2": { "dependsOnAllLabels": "Web-Applications (Cloud)", "value": "Cloud" },
-    "noteMetaDocTag3": { "dependsOnAllLabels": "Infrastructure & Security-Software", "value": "Infrastruktur-Software" },
-    "noteMetaDocTag4": { "dependsOnAllLabels": ["Infrastructure & Security-Software", "Identity & Access Management (IAM)"], "value": "Security" },
-    "noteMetaDocTag5": { "dependsOnAllLabels": ["Client-Server- & Desktop-Applications", "Security & Admin Tools"], "value": "Security" }
+    "noteMetaDocTag0": { "excludeLabels": "Web-Applications (Cloud)", "value": "On-Premise" },
+    "noteMetaDocTag1": { "dependsOnAllLabels": "Web-Applications (Cloud)", "value": ["Cloud", "SaaS"] }
   },
   "noteExpandPool0": {
     "title": ["## Erweiterte Informationen", "### Basisdaten"],
     "tableFirstRowTitle": "Kategorie:",
     "tableSecondRowTitle": "Wert:",
     "noteExpand0": {
-      "excludeLabels": [ "Hypervisor", "Betriebssystem (OS)" ],
-      "multipleManual": true,
+      "dependsOnAllLabels": ["Systemsoftware", "Betriebssystem (OS)"],
       "label": ["Android", "BSD", "iOS", "iPadOS", "Linux", "MacOS", "Windows", "Windows Server", "Anderes Betriebssystem (OS) eintragen", "Betriebssystem (OS) unbekannt", "Kein Notiz-Eintrag"],
       "value": ["Android", "BSD", "iOS", "iPadOS", "Linux", "MacOS", "Windows", "Windows Server", "eintragen", "unbekannt", "inexistent"],
-      "prompt": "Welche Plattform wird unterstützt (Ziel-Betriebssystem / Plattform)?",
-      "input": "Supportete Plattform manuell eintragen",
-      "printValue": "Supportete Plattform",
+      "prompt": "Betriebssystem (OS) wählen",
+      "input": "Trage ein Betriebssystem (OS) ein (Pflichtfeld)",
+      "printValue": "Betriebssystem (OS)",
       "manualEntryNumber": 8,
       "unknownEntryNumber": 9,
       "nonExistEntryNumber": 10,
       "selection0": {
         "Linux": {
-          "multipleManual": true,
           "label": ["Alma Linux", "Alpine", "Arch", "Debian", "Fedora", "Kali", "Manjaro", "Linux Mint", "Opensuse Leap", "Opensuse Tumbleweed", "Pop!_OS", "RHEL", "SteamOS", "SUSE Linux Enterprise Server (SLES)", "Rocky Linux", "Ubuntu", "Zorin OS", "Distribution eintragen", "Kein Notiz-Eintrag"],
           "value": ["Alma Linux", "Alpine", "Arch", "Debian", "Fedora", "Kali", "Manjaro", "Linux Mint", "Opensuse Leap", "Opensuse Tumbleweed", "Pop!_OS", "RHEL", "SteamOS", "SUSE Linux Enterprise Server (SLES)", "Rocky Linux", "Ubuntu", "Zorin OS", "eintragen", "inexistent"],
           "prompt": "Distribution eintragen",
@@ -107,57 +106,203 @@
           "printValue": "Distribution",
           "manualEntryNumber": 17,
           "nonExistEntryNumber": 18,
+          "selection0": {
+            "Alma Linux": {
+              "printValue": "Hersteller",
+              "value": "AlmaLinux OS Foundation, Community"
+            },
+            "Alpine": {
+              "printValue": "Hersteller",
+              "value": "Alpine Linux Development Team, Community"
+            },
+            "Arch": {
+              "printValue": "Hersteller",
+              "value": "Arch Linux Developers, Community"
+            },
+            "Debian": {
+              "printValue": "Hersteller",
+              "value": "Debian-Projekt, Community"
+            },
+            "Fedora": {
+              "printValue": "Hersteller",
+              "value": "Fedora Project, Red Hat, Community"
+            },
+            "Kali": {
+              "printValue": "Hersteller",
+              "value": "OffSec"
+            },
+            "Manjaro": {
+              "printValue": "Hersteller",
+              "value": "Manjaro Project e.V., Manjaro GmbH & Co. KG, Community"
+            },
+            "Linux Mint": {
+              "printValue": "Hersteller",
+              "value": "Linux Mint Team, Community"
+            },
+            "openSUSE Leap, openSUSE Tumbleweed": {
+              "printValue": "Hersteller",
+              "value": "openSUSE-Projekt, SUSE, Community"
+            },
+            "Pop!_OS": {
+              "printValue": "Hersteller",
+              "value": "System76, Inc."
+            },
+            "RHEL": {
+              "printValue": "Hersteller",
+              "value": "Red Hat, Inc."
+            },
+            "SteamOS": {
+              "printValue": "Hersteller",
+              "value": "Valve Corporation"
+            },
+            "Rocky Linux": {
+              "printValue": "Hersteller",
+              "value": "Rocky Enterprise Software Foundation (RESF), Community"
+            },
+            "SUSE Linux Enterprise Server (SLES)": {
+              "printValue": "Hersteller",
+              "value": "SUSE Software Solutions Germany GmbH"
+            },
+            "Ubuntu": {
+              "printValue": "Hersteller",
+              "value": "Canonical Ltd."
+            },
+            "Zorin OS": {
+              "printValue": "Hersteller",
+              "value": "Zorin OS Technologies Ltd. (Zorin Group)"
+            },
+            "*": {
+              "prompt": "Hersteller eintragen (Pflichtfeld)",
+              "printValue": "Hersteller",
+              "manualEntryNumber": 0,
+              "nonExistEntryNumber": 1
+            }
+          },
           "selection1": {
             "always": {
               "perItem": true,
               "combineWithParent": true,
-              "label": [ "Version für {{item}} eintragen", "Version unbekannt", "Kein Notiz-Eintrag" ],
-              "value": [ "eintragen", "unbekannt", "inexistent" ],
-              "prompt": "Version für {{item}} wählen",
-              "input": "Trage die Version für {{item}} ein (z. B. 12, 45, 22.3)",
-              "printValue": "Version ({{item}})",
-              "manualEntryNumber": 0,
-              "unknownEntryNumber": 1,
-              "nonExistEntryNumber": 2
+              "mandatory": false,
+              "prompt": "Version für {{item}} wählen (Freiwillig)",
+              "printValue": "Version ({{item}})"
             }
           }
-        },
-        "Windows": {
-          "multipleManual": true,
-          "label": ["Windows 7", "Windows 10", "Windows 11", "Distribution eintragen", "Kein Notiz-Eintrag"],
-          "value": ["Windows 7", "Windows 10", "Windows 11", "eintragen", "inexistent"],
-          "prompt": "Distribution eintragen",
-          "input": "Trage die Distribution ein (Pflichtfeld)",
-          "printValue": "Distribution",
-          "manualEntryNumber": 3,
-          "nonExistEntryNumber": 4
         }
       }
     },
     "noteExpand1": {
-      "dependsOnAllLabels": "Client-Server- & Desktop-Applications",
-      "label": [ "Open Source / Community", "Hersteller eintragen", "Hersteller unbekannt", "Kein Notiz-Eintrag" ],
-      "value": [ "Open Source / Community", "eintragen", "unbekannt", "inexistent" ],
-      "prompt": "Hersteller wählen",
-      "input": "Trage den Hersteller ein (Pflichtfeld)",
-      "printValue": "Hersteller / Anbieter",
-      "manualEntryNumber": 1,
-      "unknownEntryNumber": 2,
-      "nonExistEntryNumber": 3
+      "dependsOnAllLabels": ["Systemsoftware", "Hypervisor"],
+      "label": ["Citrix Xen-Server", "KVM / QUEMU", "Microsoft Hyper-V", "Nutanix AHV", "OpenShift", "OpenStack", "OpenNebula", "Proxmox VE", "Virtuozzo", "VMware ESXi / vSphere", "XCP-ng", "ZStack", "Hypervisor eintragen", "Kein Notiz-Eintrag"],
+      "value": ["Citrix Xen-Server", "KVM / QUEMU", "Microsoft Hyper-V", "Nutanix AHV", "OpenShift", "OpenStack", "OpenNebula", "Proxmox VE", "Virtuozzo", "VMware ESXi / vSphere", "XCP-ng", "ZStack", "eintragen", "inexistent"],
+      "prompt": "Hypervisor-Produkt wählen",
+      "input": "Trage ein Hypervisor-Produkt ein (Pflichtfeld)",
+      "printValue": "Hypervisor-Produkt",
+      "manualEntryNumber": 12,
+      "nonExistEntryNumber": 13,
+      "selection0": {
+        "always": {
+          "perItem": true,
+          "combineWithParent": true,
+          "label": [ "Version für {{item}} eintragen", "Version unbekannt", "Kein Notiz-Eintrag" ],
+          "value": [ "eintragen", "unbekannt", "inexistent" ],
+          "prompt": "Version für {{item}} wählen",
+          "input": "Trage die Version für {{item}} ein (z. B. 12, 45, 22.3)",
+          "printValue": "Version ({{item}})",
+          "manualEntryNumber": 0,
+          "unknownEntryNumber": 1,
+          "nonExistEntryNumber": 2
+        }
+      }
     },
     "noteExpand2": {
-      "dependsOnAllLabels": "Web-Applications (Cloud)",
-      "label": ["Microsoft", "Google", "Salesforce", "Atlassian", "Slack", "Zoom", "SAP", "ServiceNow", "Workday", "Bexio", "Abacus", "HubSpot", "Anbieter eintragen", "Anbieter unbekannt", "Kein Notiz-Eintrag"],
-      "value": ["Microsoft", "Google", "Salesforce", "Atlassian", "Slack", "Zoom", "SAP", "ServiceNow", "Workday", "Bexio", "Abacus", "HubSpot", "eintragen", "unbekannt", "inexistent"],
-      "prompt": "Cloud-Anbieter wählen",
-      "input": "Trage den Cloud-Anbieter ein (Pflichtfeld)",
-      "printValue": "Hersteller / Anbieter",
-      "manualEntryNumber": 12,
-      "unknownEntryNumber": 13,
-      "nonExistEntryNumber": 14
+      "dependsOnAllLabels": ["Systemsoftware", "Treiber"],
+      "label": ["GPU / Grafiktreiber", "Netzwerk / NIC-Treiber", "Storage / RAID-Controller", "Chipsatz / Firmware", "Drucker- / Peripherietreiber", "Anderen Treibertyp eintragen", "Kein Notiz-Eintrag"],
+      "value": ["GPU / Grafiktreiber", "Netzwerk / NIC-Treiber", "Storage / RAID-Controller", "Chipsatz / Firmware", "Drucker- / Peripherietreiber", "eintragen", "inexistent"],
+      "prompt": "Treiber-Kategorie wählen",
+      "input": "Trage die Treiber-Kategorie ein (Pflichtfeld)",
+      "printValue": "Treiber-Kategorie",
+      "manualEntryNumber": 5,
+      "nonExistEntryNumber": 6,
+      "selection0": {
+        "always": {
+          "label": ["Treiber-Name eintragen", "Treiber-Name unbekannt", "Kein Notiz-Eintrag"],
+          "value": ["eintragen", "unbekannt", "inexistent"],
+          "prompt": "Treiber-Name eintragen",
+          "input": "Trage den Treiber-Name ein (Pflichtfeld)",
+          "printValue": "Treiber-Name",
+          "manualEntryNumber": 0,
+          "unknownEntryNumber": 1,
+          "nonExistEntryNumber": 2
+        },
+        "selection1": {
+          "always": {
+            "perItem": true,
+            "combineWithParent": true,
+            "label": [ "Version für {{item}} eintragen", "Version unbekannt", "Kein Notiz-Eintrag" ],
+            "value": [ "eintragen", "unbekannt", "inexistent" ],
+            "prompt": "Version für {{item}} wählen",
+            "input": "Trage die Version für {{item}} ein (z. B. 12, 45, 22.3)",
+            "printValue": "Version ({{item}})",
+            "manualEntryNumber": 0,
+            "unknownEntryNumber": 1,
+            "nonExistEntryNumber": 2
+          }
+        }
+      }
     },
     "noteExpand3": {
-      "dependsOnAllLabels": "Infrastructure & Security-Software",
+      "dependsOnAllLabels": ["Client-Server- & Desktop-Applikation"],
+      "prompt": "Trage den Software Name ein (Pflichtfeld)",
+      "printValue": "Software Name",
+      "selection0": {
+        "always": {
+          "perItem": true,
+          "combineWithParent": true,
+          "prompt": "Trage die Version für {{item}} ein (z. B. 12, 45, 22.3)",
+          "printValue": "Version ({{item}})"
+        }
+      },
+      "selection1": {
+        "always": {
+          "label": ["Hersteller / Herausgeber Name eintragen", "Hersteller / Herausgeber unbekannt", "Kein Notiz-Eintrag"],
+          "value": ["eintragen", "unbekannt", "inexistent"],
+          "prompt": "Hersteller / Herausgeber Name eintragen",
+          "input": "Trage den Hersteller  /Herausgeber Name ein (Pflichtfeld)",
+          "printValue": "Hersteller / Anbieter",
+          "manualEntryNumber": 0,
+          "unknownEntryNumber": 1,
+          "nonExistEntryNumber": 2
+        }
+      }
+    },
+
+    "noteExpand4": {
+      "dependsOnAllLabels": "Web-Applications (Cloud)",
+      "label": ["Cloud-Anwendung", "Cloud-Dienst", "Cloud-Service", "Cloud-Software", "Web-App", "Web-Anwendung", "Anwendung eintragen", "Anbieter unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["Cloud-Anwendung", "Cloud-Dienst", "Cloud-Service", "Cloud-Software", "Web-App", "Web-Anwendung", "eintragen", "unbekannt", "inexistent"],
+      "prompt": "Cloud-Anwendung wählen",
+      "input": "Trage die Cloud Anwendung ein (Pflichtfeld)",
+      "printValue": "{{value}}",
+      "manualEntryNumber": 6,
+      "unknownEntryNumber": 7,
+      "nonExistEntryNumber": 8,
+      "selection0": {
+        "always": {
+          "label": ["Microsoft", "Google", "Salesforce", "Atlassian", "Slack", "Zoom", "SAP", "ServiceNow", "Workday", "Bexio", "Abacus", "HubSpot", "Anbieter eintragen", "Anbieter unbekannt", "Kein Notiz-Eintrag"],
+          "value": ["Microsoft", "Google", "Salesforce", "Atlassian", "Slack", "Zoom", "SAP", "ServiceNow", "Workday", "Bexio", "Abacus", "HubSpot", "eintragen", "unbekannt", "inexistent"],
+          "prompt": "Cloud-Anbieter wählen",
+          "input": "Trage den Cloud-Anbieter ein (Pflichtfeld)",
+          "printValue": "{{value}}",
+          "manualEntryNumber": 12,
+          "unknownEntryNumber": 13,
+          "nonExistEntryNumber": 14
+        }
+      }
+    },
+
+
+    "noteExpand58": {
+      "dependsOnAllLabels": ["Infrastruktur", "Security-Software"],
       "label": ["Microsoft", "Veeam", "Commvault", "Acronis", "Rubrik", "Cohesity", "Okta", "Paessler (PRTG)", "Zabbix", "Checkmk", "Datadog", "Splunk", "Open Source / Community", "Hersteller eintragen", "Hersteller unbekannt", "Kein Notiz-Eintrag"],
       "value": ["Microsoft", "Veeam", "Commvault", "Acronis", "Rubrik", "Cohesity", "Okta", "Paessler", "Zabbix", "Checkmk", "Datadog", "Splunk", "Open Source / Community", "eintragen", "unbekannt", "inexistent"],
       "prompt": "Hersteller wählen",
@@ -167,7 +312,7 @@
       "unknownEntryNumber": 14,
       "nonExistEntryNumber": 15
     },
-    "noteExpand4": {
+    "noteExpand54": {
       "excludeLabels": [ "Hypervisor", "Betriebssystem (OS)" ],
       "label": ["Version eintragen", "Rolling Release / SaaS (immer aktuell)", "Version unbekannt", "Kein Notiz-Eintrag"],
       "value": ["eintragen", "Rolling Release / SaaS", "unbekannt", "inexistent"],
@@ -198,8 +343,28 @@
       "manualEntryNumber": 0,
       "unknownEntryNumber": 2,
       "nonExistEntryNumber": 3
+    },
+    "noteExpand34": {
+      "multipleManual": true,
+      "label": ["Jon Doe", "Verantwortliche Person eintragen", "Verantwortliche Person unbekannt", "Kein Notiz-Eintrag"],
+      "value": ["Jon Doe", "eintragen", "unbekannt", "inexistent"],
+      "prompt": "Verantwortliche Person",
+      "input": "Trage die verantwortliche Person ein (Pflichtfeld)",
+      "printValue": "Verantwortliche Person",
+      "manualEntryNumber": 1,
+      "unknownEntryNumber": 2,
+      "nonExistEntryNumber": 3
     }
   },
+
+
+
+
+
+
+
+
+
   "noteExpandPool1": {
     "title": "### Betrieb & Hosting",
     "tableFirstRowTitle": "Kategorie:",
@@ -213,7 +378,7 @@
       "printValue": "Installiert"
     },
     "noteExpand8": {
-      "dependsOnLabel": [ "Client-Server- & Desktop-Applications", "Infrastructure & Security-Software" ],
+      "dependsOnLabel": [ "Client-Server-Applikation", "Infrastruktur", "Security-Software" ],
       "label": [ "Nativ / Direkt installiert", "Docker / Container", "Kubernetes / Pod", "Terminalserver / RDS", "Andere Laufzeitumgebung eintragen", "Laufzeitumgebung unbekannt", "Kein Notiz-Eintrag" ],
       "value": [ "Nativ / Direkt installiert", "Docker / Container", "Kubernetes / Pod", "Terminalserver / RDS", "eintragen", "unbekannt", "inexistent" ],
       "prompt": "Wähle die Laufzeitumgebung / Deployment-Art",
@@ -316,59 +481,7 @@
         }
       }
     },
-    "noteExpand13": {
-      "dependsOnAllLabels": ["Systemsoftware", "Betriebssystem (OS)"],
-      "label": ["Android", "BSD", "iOS", "iPadOS", "Linux", "MacOS", "Windows", "Windows Server", "Anderes Betriebssystem (OS) eintragen", "Betriebssystem (OS) unbekannt", "Kein Notiz-Eintrag"],
-      "value": ["Android", "BSD", "iOS", "iPadOS", "Linux", "MacOS", "Windows", "Windows Server", "eintragen", "unbekannt", "inexistent"],
-      "prompt": "Betriebssystem (OS) wählen",
-      "input": "Trage ein Betriebssystem (OS) ein (Pflichtfeld)",
-      "printValue": "Betriebssystem (OS)",
-      "manualEntryNumber": 8,
-      "unknownEntryNumber": 9,
-      "nonExistEntryNumber": 10,
-      "selection0": {
-        "Linux": {
-          "label": ["Alma Linux", "Alpine", "Arch", "Debian", "Fedora", "Kali", "Manjaro", "Linux Mint", "Opensuse Leap", "Opensuse Tumbleweed", "Pop!_OS", "RHEL", "SteamOS", "SUSE Linux Enterprise Server (SLES)", "Rocky Linux", "Ubuntu", "Zorin OS", "Distribution eintragen", "Kein Notiz-Eintrag"],
-          "value": ["Alma Linux", "Alpine", "Arch", "Debian", "Fedora", "Kali", "Manjaro", "Linux Mint", "Opensuse Leap", "Opensuse Tumbleweed", "Pop!_OS", "RHEL", "SteamOS", "SUSE Linux Enterprise Server (SLES)", "Rocky Linux", "Ubuntu", "Zorin OS", "eintragen", "inexistent"],
-          "prompt": "Distribution eintragen",
-          "input": "Trage die Distribution ein (Pflichtfeld)",
-          "printValue": "Distribution",
-          "manualEntryNumber": 17,
-          "nonExistEntryNumber": 18
-        },
-        "always": {
-          "label": ["Betriebssystem (OS) Version eintragen", "Betriebssystem (OS) Version unbekannt", "Kein Notiz-Eintrag"],
-          "value": ["eintragen", "unbekannt", "inexistent"],
-          "prompt": "Betriebssystem (OS) Version eintragen",
-          "input": "Trage die Betriebssystem (OS)-Version ein (Pflichtfeld)",
-          "printValue": "Betriebssystem (OS) Version",
-          "manualEntryNumber": 0,
-          "unknownEntryNumber": 1,
-          "nonExistEntryNumber": 2
-        }
-      }
-    },
-    "noteExpand14": {
-      "dependsOnAllLabels": ["Systemsoftware", "Hypervisor"],
-      "label": ["Citrix Xen-Server", "KVM / QUEMU", "Microsoft Hyper-V", "Nutanix AHV", "OpenShift", "OpenStack", "OpenNebula", "Proxmox VE", "Virtuozzo", "VMware ESXi / vSphere", "XCP-ng", "ZStack", "Hypervisor eintragen", "Kein Notiz-Eintrag"],
-      "value": ["Citrix Xen-Server", "KVM / QUEMU", "Microsoft Hyper-V", "Nutanix AHV", "OpenShift", "OpenStack", "OpenNebula", "Proxmox VE", "Virtuozzo", "VMware ESXi / vSphere", "XCP-ng", "ZStack", "eintragen", "inexistent"],
-      "prompt": "Hypervisor-Produkt wählen",
-      "input": "Trage ein Hypervisor-Produkt ein (Pflichtfeld)",
-      "printValue": "Hypervisor-Produkt",
-      "manualEntryNumber": 12,
-      "nonExistEntryNumber": 13
-    },
 
-    "noteExpand15": {
-      "dependsOnAllLabels": ["Systemsoftware", "Treiber"],
-      "label": ["GPU / Grafiktreiber", "Netzwerk / NIC-Treiber", "Storage / RAID-Controller", "Chipsatz / Firmware", "Drucker- / Peripherietreiber", "Anderen Treibertyp eintragen", "Kein Notiz-Eintrag"],
-      "value": ["GPU / Grafiktreiber", "Netzwerk / NIC-Treiber", "Storage / RAID-Controller", "Chipsatz / Firmware", "Drucker- / Peripherietreiber", "eintragen", "inexistent"],
-      "prompt": "Treiber-Kategorie wählen",
-      "input": "Trage die Treiber-Kategorie ein (Pflichtfeld)",
-      "printValue": "Treiber-Kategorie",
-      "manualEntryNumber": 5,
-      "nonExistEntryNumber": 6
-    },
     "noteExpand16": {
       "dependsOnLabel": ["Database"],
       "label": ["Microsoft SQL Server", "PostgreSQL", "MySQL", "MariaDB", "Oracle Database", "MongoDB", "Redis", "SQLite", "Elasticsearch", "Andere Datenbank-Engine eintragen", "Kein Notiz-Eintrag"],
@@ -392,7 +505,7 @@
       }
     },
     "noteExpand17": {
-      "dependsOnAllLabels": ["Client-Server- & Desktop-Applications", "Business-Software"],
+      "dependsOnAllLabels": ["Business-Software"],
       "label": ["ERP (z. B. SAP, Abacus, Navision)", "CRM-Client", "Buchhaltung / Finanzen", "HR / Personalwesen", "DMS / Archivierung", "CAD / Konstruktion", "Office-Suite (Lokal)", "Branchensoftware / Fachapplikation", "Andere Business-Software eintragen", "Kein Notiz-Eintrag"],
       "value": ["ERP", "CRM-Client", "Buchhaltung / Finanzen", "HR / Personalwesen", "DMS / Archivierung", "CAD / Konstruktion", "Office-Suite", "Fachapplikation", "eintragen", "inexistent"],
       "prompt": "Bereich der Business-Software wählen",
@@ -402,7 +515,7 @@
       "nonExistEntryNumber": 9
     },
     "noteExpand18": {
-      "dependsOnAllLabels": ["Client-Server- & Desktop-Applications", "Security & Admin Tools"],
+      "dependsOnAllLabels": ["Security & Admin Tools"],
       "label": ["Endpoint Detection & Response (EDR)", "Antivirus / Anti-Malware", "Remote Monitoring & Management (RMM)", "Fernwartung (z. B. TeamViewer, AnyDesk)", "Passwort-Manager", "Festplattenverschlüsselung (z. B. BitLocker)", "Admin- / Netzwerk-Toolkit", "Anderes Tool eintragen", "Kein Notiz-Eintrag"],
       "value": ["EDR", "Antivirus / Anti-Malware", "RMM", "Fernwartung", "Passwort-Manager", "Festplattenverschlüsselung", "Admin- / Netzwerk-Toolkit", "eintragen", "inexistent"],
       "prompt": "Security- / Admin-Tool Kategorie wählen",
@@ -432,7 +545,7 @@
       "nonExistEntryNumber": 9
     },
     "noteExpand21": {
-      "dependsOnAllLabels": ["Infrastructure & Security-Software", "Identity & Access Management (IAM)"],
+      "dependsOnAllLabels": "Identity & Access Management (IAM)",
       "label": ["Microsoft Entra ID (Azure AD)", "Active Directory (On-Premise)", "Okta", "Keycloak", "Auth0", "Ping Identity", "JumpCloud", "Anderes IAM-System eintragen", "Kein Notiz-Eintrag"],
       "value": ["Microsoft Entra ID", "Active Directory", "Okta", "Keycloak", "Auth0", "Ping Identity", "JumpCloud", "eintragen", "inexistent"],
       "prompt": "IAM-System wählen",
@@ -454,7 +567,7 @@
       }
     },
     "noteExpand22": {
-      "dependsOnAllLabels": ["Infrastructure & Security-Software", "Monitoring"],
+      "dependsOnAllLabels": ["Monitoring"],
       "label": ["PRTG Network Monitor", "Zabbix", "Checkmk", "Prometheus & Grafana", "Datadog", "Nagios / Icinga", "Dynatrace", "Splunk", "Anderes Monitoring-Tool eintragen", "Kein Notiz-Eintrag"],
       "value": ["PRTG", "Zabbix", "Checkmk", "Prometheus & Grafana", "Datadog", "Nagios / Icinga", "Dynatrace", "Splunk", "eintragen", "inexistent"],
       "prompt": "Monitoring-Lösung wählen",
@@ -464,7 +577,7 @@
       "nonExistEntryNumber": 9
     },
     "noteExpand23": {
-      "dependsOnAllLabels": ["Infrastructure & Security-Software", "Backup-Tools"],
+      "dependsOnAllLabels": ["Backup-Tools"],
       "label": ["Veeam Backup & Replication", "Commvault", "Acronis Cyber Protect", "Rubrik", "Cohesity", "Veritas NetBackup", "Proxmox Backup Server", "BorgBackup / Restic", "Anderes Backup-Tool eintragen", "Kein Notiz-Eintrag"],
       "value": ["Veeam Backup & Replication", "Commvault", "Acronis Cyber Protect", "Rubrik", "Cohesity", "Veritas NetBackup", "Proxmox Backup Server", "BorgBackup / Restic", "eintragen", "inexistent"],
       "prompt": "Backup-Lösung wählen",
