@@ -74,7 +74,7 @@ async function chooseRequired(pool, debugName = "Unbekannter Knoten") {
   }
 
   // NEU: Direkte Auswahl aus bestehenden Vault-Notizen
-  if (pool.vaultLookup === true) {
+    if (pool.vaultLookup === true) {
     const rawQuery = pool.vaultLookupQuery ?? pool.vaultLookupRange;
     const queries = Array.isArray(rawQuery)
       ? rawQuery.map((q) => asText(q)).filter(Boolean)
@@ -126,36 +126,86 @@ async function chooseRequired(pool, debugName = "Unbekannter Knoten") {
     const labels = [...matchingFiles, "✏️ Neuen Namen manuell eintragen"];
     const values = [...matchingFiles, "__MANUAL__"];
 
+        // 1. Mehrfachauswahl im Vault-Lookup
     if (pool.multipleManual === true) {
-      const selectedList = [];
-      while (true) {
-        const currentLabels = selectedList.length > 0 ? ["✅ Auswahl abschließen", ...labels] : labels;
-        const currentValues = selectedList.length > 0 ? ["__DONE__", ...values] : values;
+      const selectedValues = [];
+      const remainingLabels = [...(pool.label || labels)];
+      const remainingValues = [...(pool.value || values)];
 
-        const choice = await tp.system.suggester(
-          currentLabels,
-          currentValues,
+      while (remainingLabels.length > 0) {
+        const canSkip = selectedValues.length === 0 && pool.mandatory === false;
+        const doneLabel = canSkip ? "⏭️ Überspringen (leer lassen)" : "✅ Auswahl abschließen";
+        const displayLabels = [doneLabel, ...remainingLabels];
+        const displayValues = ["__DONE__", ...remainingValues];
+
+        const chosen = await tp.system.suggester(
+          displayLabels,
+          displayValues,
           false,
-          `${pool.prompt} (${selectedList.length} gewählt)`
+          `${pool.prompt} (${selectedValues.length} ausgewählt)`
         );
-        if (choice === null || choice === undefined) {
+
+        if (chosen === null || chosen === undefined) {
           throw new Error("Notizerstellung durch den Benutzer abgebrochen.");
         }
-        if (choice === "__DONE__") break;
-        if (choice === "__MANUAL__") {
-          selectedList.push(await askRequired(pool.input));
-        } else if (!selectedList.includes(choice)) {
-          selectedList.push(choice);
+
+        if (chosen === "__DONE__") {
+          if (selectedValues.length === 0 && pool.mandatory !== false) {
+            new Notice("Bitte mindestens einen Eintrag auswählen!");
+            continue;
+          }
+          break;
+        }
+
+        let val = "";
+        if (chosen === "__MANUAL__") {
+          if (pool.mandatory === false) {
+            const answer = await tp.system.prompt(pool.input);
+            if (answer === null) throw new Error("Notizerstellung durch den Benutzer abgebrochen.");
+            val = asText(answer);
+          } else {
+            val = await askRequired(pool.input);
+          }
+        } else {
+          val = asText(chosen);
+        }
+
+        if (val && !selectedValues.includes(val)) {
+          selectedValues.push(val);
+        }
+
+        if (chosen !== "__MANUAL__") {
+          const pos = remainingValues.indexOf(chosen);
+          if (pos !== -1) {
+            remainingLabels.splice(pos, 1);
+            remainingValues.splice(pos, 1);
+          }
         }
       }
-      return selectedList;
+
+      return selectedValues;
     }
 
-    const singleChoice = await tp.system.suggester(pool.label || labels, pool.value || values, false, pool.prompt);
+    // 2. Einzelauswahl im Vault-Lookup
+    const isOptional = pool.mandatory === false;
+    const baseLabels = pool.label || labels;
+    const baseValues = pool.value || values;
+    const displayLabels = isOptional ? ["⏭️ Überspringen (leer lassen)", ...baseLabels] : baseLabels;
+    const displayValues = isOptional ? ["__SKIP__", ...baseValues] : baseValues;
+
+    const singleChoice = await tp.system.suggester(displayLabels, displayValues, false, pool.prompt);
     if (singleChoice === null || singleChoice === undefined) {
       throw new Error("Notizerstellung durch den Benutzer abgebrochen.");
     }
+    if (singleChoice === "__SKIP__") {
+      return "";
+    }
     if (singleChoice === "__MANUAL__") {
+      if (pool.mandatory === false) {
+        const answer = await tp.system.prompt(pool.input);
+        if (answer === null) throw new Error("Notizerstellung durch den Benutzer abgebrochen.");
+        return asText(answer);
+      }
       return await askRequired(pool.input);
     }
     return asText(singleChoice);
@@ -169,8 +219,17 @@ async function chooseRequired(pool, debugName = "Unbekannter Knoten") {
   if (Array.isArray(pool.value) && !Array.isArray(pool.label)) {
     return pool.value.map((v) => asText(v));
   }
+  // 3. Direkte Texteingabe, wenn nur "prompt" definiert ist (ohne label/value)
+    if (typeof pool.prompt === "string" && !Array.isArray(pool.label) && pool.value === undefined) {
+    if (pool.mandatory === false) {
+      const answer = await tp.system.prompt(pool.prompt);
+      if (answer === null) throw new Error("Notizerstellung durch den Benutzer abgebrochen.");
+      return asText(answer);
+    }
+    return await askRequired(pool.prompt);
+  }
 
-  // 3. Reguläre Auswahl über Suggester
+  // 4. Reguläre Auswahl über Suggester
   if (!Array.isArray(pool.value) || !Array.isArray(pool.label)) {
     throw new Error(
       `Ungültige Auswahlkonfiguration in "${debugName}": label/value müssen Arrays sein (gefunden: value=${typeof pool.value}, label=${typeof pool.label}).`
@@ -227,15 +286,30 @@ async function chooseRequired(pool, debugName = "Unbekannter Knoten") {
   }
 
   // Einzelauswahl (wenn multipleManual nicht gesetzt ist)
-  const idx = await tp.system.suggester(pool.label, pool.value.map((_, i) => i), false, pool.prompt);
+  const isOptional = pool.mandatory === false;
+  const displayLabels = isOptional ? ["⏭️ Überspringen (leer lassen)", ...pool.label] : pool.label;
+  const displayIndices = isOptional ? ["__SKIP__", ...pool.value.map((_, i) => i)] : pool.value.map((_, i) => i);
+
+  const idx = await tp.system.suggester(displayLabels, displayIndices, false, pool.prompt);
   if (idx === null || idx === undefined) {
     throw new Error("Notizerstellung durch den Benutzer abgebrochen.");
   }
+  if (idx === "__SKIP__") {
+    return "";
+  }
+
   if (idx === manualIdx) {
+    if (pool.mandatory === false) {
+      const answer = await tp.system.prompt(pool.input);
+      if (answer === null) throw new Error("Notizerstellung durch den Benutzer abgebrochen.");
+      return asText(answer);
+    }
     return await askRequired(pool.input);
   }
+
   return asText(pool.value[idx]);
-}
+} // <--- Ende von chooseRequired
+
 
 function buildRecord(config, value, extra = {}) {
   return {
@@ -413,7 +487,8 @@ function isSelectableNode(node) {
     node.vaultLookup === true ||
     (Array.isArray(node.label) && Array.isArray(node.value)) ||
     typeof node.value === "string" ||
-    (Array.isArray(node.value) && !Array.isArray(node.label))
+    (Array.isArray(node.value) && !Array.isArray(node.label)) ||
+    typeof node.prompt === "string"
   );
 }
 
@@ -819,8 +894,11 @@ if (tp.file.title !== finalName) {
 }
 
 let docTitle = "";
-if (isActive(noteTitleMap)) docTitle = await askRequired(noteTitleMap.prompt);
-
+if (isActive(noteTitleMap)) {
+  docTitle = noteTitleMap.mandatory === false
+    ? asText(await tp.system.prompt(noteTitleMap.prompt))
+    : await askRequired(noteTitleMap.prompt);
+}
 const aliases = isActive(noteAliasMap)
   ? await askList(noteAliasMap.prompt0, noteAliasMap.prompt1, noteAliasMap.mandatory)
   : [];
